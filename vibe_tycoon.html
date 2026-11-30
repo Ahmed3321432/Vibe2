@@ -2300,15 +2300,6 @@
           if (!state.marketNews) state.marketNews = base.marketNews;
           if (typeof state.nextRivalEventSec !== "number") state.nextRivalEventSec = 42;
           if (typeof state.priceWarDay !== "number") state.priceWarDay = 0;
-          if (!state.draftProduct || !CONFIG.COLORS[state.draftProduct.color]) {
-            state.draftProduct = Object.assign({}, base.draftProduct);
-          }
-          if (!state.launchedProduct || !CONFIG.COLORS[state.launchedProduct.color]) {
-            state.launchedProduct = Object.assign({}, base.launchedProduct);
-          }
-          if (!["home", "orders", "design", "social", "rivals", "upgrades"].includes(state.activeTab)) {
-            state.activeTab = "home";
-          }
         } catch (err) {
           state = createInitialState();
         }
@@ -3800,15 +3791,8 @@
       // =========================================================================
       loadGame();
       bindInputs();
-      try {
-        switchTab(state.activeTab || "home");
-        renderAll();
-      } catch (err) {
-        state = createInitialState();
-        saveGame();
-        switchTab("home");
-        renderAll();
-      }
+      switchTab(state.activeTab || "home");
+      renderAll();
 
       let lastTickMs = Date.now();
       setInterval(() => {
