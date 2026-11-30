@@ -1481,6 +1481,114 @@
       justify-content: space-between;
       align-items: center;
     }
+
+    /* === GEMINI AI ADVISOR MODAL === */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-btn-small {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: rgba(245, 196, 67, 0.16);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .ai-modal-card {
+      max-width: 390px;
+      max-height: 84vh;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .ai-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-chip-btn {
+      flex: 1 1 auto;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(245, 196, 67, 0.45);
+      background: rgba(122, 31, 43, 0.42);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ai-chip-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 196, 67, 0.45);
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .ai-input::placeholder {
+      color: rgba(255, 247, 235, 0.45);
+    }
+
+    .ai-response-box {
+      min-height: 110px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(245, 196, 67, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--cream);
+      white-space: pre-wrap;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .ai-response-box.loading {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ai-response-box.error {
+      border-color: var(--red);
+      color: #ff9fa3;
+      background: rgba(255, 90, 95, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -1528,7 +1636,13 @@
             <span class="brand-logo-chip">VIBE</span>
             <span class="tier-pill" id="homeTierBadge">Street Stall</span>
           </div>
-          <button class="reset-btn-small" id="btnResetAsk">RESET</button>
+          <div class="header-actions">
+            <button class="ai-btn-small" id="btnOpenAi" aria-label="Open Gemini AI Coach">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/></svg>
+              <span>AI COACH</span>
+            </button>
+            <button class="reset-btn-small" id="btnResetAsk">RESET</button>
+          </div>
         </div>
 
         <div class="card studio-scene-card">
@@ -1965,6 +2079,30 @@
         </div>
       </div>
     </div>
+
+    <!-- GEMINI AI ADVISOR MODAL -->
+    <div class="modal-backdrop" id="aiAdvisorModal">
+      <div class="modal-card ai-modal-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h2 class="modal-title" style="font-size:18px;">VIBE AI COACH</h2>
+          <span id="aiStatusBadge" style="font-size:10.5px;font-weight:800;color:var(--gold);background:rgba(245,196,67,0.14);border:1px solid rgba(245,196,67,0.45);padding:3px 8px;border-radius:999px;">GEMINI</span>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--cream-soft);font-weight:700;line-height:1.35;">
+          Ask Gemini for live pricing advice, social hooks, or ways to beat Cairo rivals based on your current stats.
+        </p>
+        <div class="ai-chip-row">
+          <button class="ai-chip-btn" data-ai-preset="analyze" id="btnAiAnalyze">Analyze Brand</button>
+          <button class="ai-chip-btn" data-ai-preset="viral" id="btnAiViral">Viral Reel Hook</button>
+          <button class="ai-chip-btn" data-ai-preset="rivals" id="btnAiRivals">Beat Top Rival</button>
+        </div>
+        <div class="ai-input-row">
+          <input class="ai-input" id="aiPromptInput" type="text" maxlength="180" placeholder="Ask anything about VIBE..." />
+          <button class="btn btn-gold" id="btnAiSend" style="min-height:44px;padding:0 14px;width:auto;flex-shrink:0;">ASK</button>
+        </div>
+        <div class="ai-response-box" id="aiResponseBox">Tap a quick topic above or ask a question to get live Gemini strategy for VIBE.</div>
+        <button class="btn btn-ghost" id="btnAiClose">CLOSE</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -2162,6 +2300,15 @@
           if (!state.marketNews) state.marketNews = base.marketNews;
           if (typeof state.nextRivalEventSec !== "number") state.nextRivalEventSec = 42;
           if (typeof state.priceWarDay !== "number") state.priceWarDay = 0;
+          if (!state.draftProduct || !CONFIG.COLORS[state.draftProduct.color]) {
+            state.draftProduct = Object.assign({}, base.draftProduct);
+          }
+          if (!state.launchedProduct || !CONFIG.COLORS[state.launchedProduct.color]) {
+            state.launchedProduct = Object.assign({}, base.launchedProduct);
+          }
+          if (!["home", "orders", "design", "social", "rivals", "upgrades"].includes(state.activeTab)) {
+            state.activeTab = "home";
+          }
         } catch (err) {
           state = createInitialState();
         }
@@ -3502,7 +3649,139 @@
 
         document.getElementById("btnNextDay").addEventListener("click", startNextDay);
 
+        // =========================================================================
+        // GEMINI AI COACH (Firebase AI Logic Bridge)
+        // =========================================================================
+        let aiBusy = false;
+
+        function buildAiContextPrompt(kind, customQuestion) {
+          const mInfo = getMyRankAndShare();
+          const tier = getCurrentMilestone();
+          const topRival = state.rivals
+            .slice()
+            .sort((a, b) => b.followers - a.followers)[0];
+          const prod = state.launchedProduct;
+          const effPrice = getEffectiveMyPrice();
+          const blankCost = getBlankCost();
+          const snapshot =
+            "Game snapshot for VIBE (Egyptian streetwear hoodie brand): " +
+            "Day " + state.day + " (" + tier.name + ", rent " + tier.rent + " EGP/day), " +
+            "Cash " + Math.round(state.cash) + " EGP, " +
+            "Reputation " + state.reputation.toFixed(1) + "/5 stars, " +
+            "Followers " + state.followers + ", " +
+            "Stock: " + state.blanks + " blanks (" + blankCost + " EGP/blank) and " + state.printed + " printed hoodies, " +
+            "Current drop: " + CONFIG.COLORS[prod.color].name + " " + prod.logo + " hoodie at " + effPrice + " EGP, " +
+            "Market rank #" + mInfo.myRank + "/5 (" + Math.round(mInfo.myShare) + "% share), " +
+            "Top rival: " + (topRival ? topRival.name + " (" + topRival.followers + " followers, " + topRival.price + " EGP, quality " + topRival.quality + ")" : "none") +
+            (state.rivalSaleEvent ? ", Active rival sale: " + state.rivalSaleEvent.brandName + " (-20% orders)" : "") + ".";
+
+          let task = customQuestion;
+          if (kind === "analyze") {
+            task = "Give me 3 concise tactical steps right now for pricing, printing stock, and cash management.";
+          } else if (kind === "viral") {
+            task = "Write 2 short, catchy Egyptian streetwear TikTok/Reels video hooks and a caption for this exact hoodie drop.";
+          } else if (kind === "rivals") {
+            task = "How should I overtake the top rival brand using followers, price wars, or spying given my current cash?";
+          }
+
+          return snapshot + "\n\nQuestion: " + task + "\nRespond in plain text (no markdown headers), max 95 words, sharp and practical.";
+        }
+
+        function updateAiControls(status, text) {
+          const box = document.getElementById("aiResponseBox");
+          const badge = document.getElementById("aiStatusBadge");
+          const sendBtn = document.getElementById("btnAiSend");
+          const presetBtns = document.querySelectorAll(".ai-chip-btn");
+          aiBusy = status === "loading" || status === "streaming";
+
+          sendBtn.disabled = aiBusy;
+          presetBtns.forEach(b => { b.disabled = aiBusy; });
+
+          box.classList.remove("loading", "error");
+          if (status === "idle") {
+            badge.textContent = "GEMINI";
+            box.textContent = "Tap a quick topic above or ask a question to get live Gemini strategy for VIBE.";
+          } else if (status === "loading") {
+            badge.textContent = "THINKING";
+            box.classList.add("loading");
+            box.textContent = "Consulting Gemini AI...";
+          } else if (status === "streaming") {
+            badge.textContent = "LIVE";
+            box.textContent = text || "Streaming...";
+            box.scrollTop = box.scrollHeight;
+          } else if (status === "success") {
+            badge.textContent = "READY";
+            box.textContent = text;
+          } else if (status === "error") {
+            badge.textContent = "ERROR";
+            box.classList.add("error");
+            box.textContent = text || "Gemini request failed.";
+          }
+        }
+
+        window.__onVibeAiState = function (status, text) {
+          updateAiControls(status, text);
+        };
+
+        function sendAiPrompt(promptText) {
+          if (aiBusy) return;
+          if (window.VibeAiBridge && typeof window.VibeAiBridge.askGemini === "function" && window.VibeAiBridge.isAvailable()) {
+            updateAiControls("loading", "");
+            window.VibeAiBridge.askGemini(promptText);
+          } else {
+            updateAiControls("error", "Gemini AI requires running VIBE Tycoon inside the Android app with Firebase AI Logic.");
+          }
+        }
+
+        function openAiModal() {
+          playSound("accept");
+          document.getElementById("aiAdvisorModal").classList.add("open");
+        }
+
+        function closeAiModal() {
+          document.getElementById("aiAdvisorModal").classList.remove("open");
+          if (window.VibeAiBridge && typeof window.VibeAiBridge.resetAi === "function") {
+            window.VibeAiBridge.resetAi();
+          }
+          updateAiControls("idle", "");
+        }
+
+        document.getElementById("btnOpenAi").addEventListener("click", openAiModal);
+        document.getElementById("btnAiClose").addEventListener("click", closeAiModal);
+
+        document.querySelectorAll(".ai-chip-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            playSound("accept");
+            const kind = btn.getAttribute("data-ai-preset");
+            sendAiPrompt(buildAiContextPrompt(kind, ""));
+          });
+        });
+
+        document.getElementById("btnAiSend").addEventListener("click", () => {
+          const input = document.getElementById("aiPromptInput");
+          const q = (input.value || "").trim();
+          if (!q) {
+            showToast("Type a question for Gemini first!", "info");
+            return;
+          }
+          playSound("accept");
+          sendAiPrompt(buildAiContextPrompt("custom", q));
+          input.value = "";
+        });
+
+        document.getElementById("aiPromptInput").addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("btnAiSend").click();
+          }
+        });
+
         window.__vibeBackPress = function () {
+          const aiModal = document.getElementById("aiAdvisorModal");
+          if (aiModal.classList.contains("open")) {
+            closeAiModal();
+            return true;
+          }
           const resetModal = document.getElementById("resetConfirmModal");
           if (resetModal.classList.contains("open")) {
             resetModal.classList.remove("open");
@@ -3521,8 +3800,15 @@
       // =========================================================================
       loadGame();
       bindInputs();
-      switchTab(state.activeTab || "home");
-      renderAll();
+      try {
+        switchTab(state.activeTab || "home");
+        renderAll();
+      } catch (err) {
+        state = createInitialState();
+        saveGame();
+        switchTab("home");
+        renderAll();
+      }
 
       let lastTickMs = Date.now();
       setInterval(() => {
