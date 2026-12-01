@@ -1605,13 +1605,13 @@
       color: var(--gold);
     }
 
-    /* === BOTTOM NAVIGATION BAR (7 TABS) === */
+    /* === BOTTOM NAVIGATION BAR (8 TABS) === */
     .bottom-nav {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, 1fr);
       background: #140d10;
       border-top: 3px solid var(--burgundy-light);
-      padding: 5px 2px calc(5px + var(--safe-bottom)) 2px;
+      padding: 4px 2px calc(4px + var(--safe-bottom)) 2px;
       flex-shrink: 0;
       z-index: 20;
     }
@@ -1627,12 +1627,12 @@
       justify-content: center;
       gap: 3px;
       font-family: inherit;
-      font-size: 8.2px;
+      font-size: 7.3px;
       font-weight: 900;
       letter-spacing: 0px;
       cursor: pointer;
       position: relative;
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 4px 1px;
       transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
@@ -1647,8 +1647,8 @@
     }
 
     .nav-item svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
 
     .nav-badge {
@@ -2124,6 +2124,467 @@
       min-height: 42px;
       flex: 1;
     }
+
+    /* === STORY INTRO & STARTING GOVERNORATE === */
+    .story-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(170deg, #58131f 0%, #220f15 55%, #110b0e 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      z-index: 92;
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+
+    .story-overlay.open {
+      display: flex;
+    }
+
+    .story-card {
+      width: 100%;
+      max-width: 365px;
+      background: linear-gradient(175deg, #32161f 0%, #160f12 100%);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .story-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .story-emblem {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+      background: rgba(122, 31, 43, 0.72);
+      border: 1.5px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .story-step-pill {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--black);
+      background: var(--gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .story-text-stage {
+      min-height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .story-text-stage.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .story-text {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 900;
+      line-height: 1.48;
+      color: var(--cream);
+    }
+
+    .story-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 247, 235, 0.24);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .story-dot.active {
+      width: 22px;
+      background: var(--gold);
+    }
+
+    .story-actions {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+
+    .story-actions .btn {
+      flex: 1;
+      min-height: 46px;
+    }
+
+    .start-city-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(170deg, #4b121c 0%, #1d0e13 55%, #110b0e 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    .start-city-overlay.open {
+      display: flex;
+    }
+
+    .start-city-card {
+      width: 100%;
+      max-width: 380px;
+      max-height: 90vh;
+      background: linear-gradient(175deg, #2d161e 0%, #150e11 100%);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .start-city-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .city-choice-btn {
+      width: 100%;
+      background: linear-gradient(160deg, #331821 0%, #191014 100%);
+      border: 1.5px solid rgba(245, 196, 67, 0.45);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: start;
+      color: var(--cream);
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .city-choice-btn:active {
+      transform: translateY(2px) scale(0.985);
+      border-color: var(--gold);
+    }
+
+    .city-choice-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .city-choice-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cream-soft);
+      margin-top: 2px;
+    }
+
+    .city-choice-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(245, 196, 67, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* === EGYPT MAP, SOCIAL FEED & NEWS === */
+    .egypt-map-card {
+      background: linear-gradient(165deg, #2b131b 0%, #140d10 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .egypt-map-svg {
+      width: 100%;
+      height: 190px;
+      display: block;
+      background: radial-gradient(circle at 50% 30%, #2a151c 0%, #120c0f 100%);
+      border-radius: 13px;
+      border: 1px solid rgba(245, 196, 67, 0.28);
+    }
+
+    .map-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cream-soft);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .map-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .map-dot-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .social-trend-banner {
+      background: linear-gradient(155deg, #3c1722 0%, #1b1115 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-pop);
+      flex-shrink: 0;
+    }
+
+    .social-trend-banner.bad {
+      border-color: var(--red);
+      background: linear-gradient(155deg, #3f151b 0%, #191012 100%);
+    }
+
+    .social-feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1 0 auto;
+    }
+
+    .social-post-card {
+      background: var(--card-surface);
+      border: 2px solid #3f272e;
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: var(--shadow-pop);
+    }
+
+    .social-post-card.is-me {
+      border-color: rgba(245, 196, 67, 0.65);
+      background: linear-gradient(160deg, #2d171f 0%, #181014 100%);
+    }
+
+    .social-post-card.is-trending {
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(245, 196, 67, 0.16);
+    }
+
+    .social-post-card.is-angry {
+      border-color: rgba(255, 90, 95, 0.6);
+    }
+
+    .social-post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .social-post-user {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .social-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .social-username {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-brand-tag {
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .social-post-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--cream);
+    }
+
+    .social-post-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cream-soft);
+    }
+
+    .social-counts {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-like-btn {
+      background: rgba(255, 90, 95, 0.14);
+      border: 1px solid rgba(255, 90, 95, 0.45);
+      color: #ffb2b5;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+    }
+
+    .social-like-btn.liked {
+      background: rgba(255, 90, 95, 0.3);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 0 auto;
+    }
+
+    .news-card {
+      background: var(--card-surface);
+      border: 2px solid #3f272e;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: var(--shadow-pop);
+    }
+
+    .news-card.breaking {
+      border-color: var(--gold);
+      background: linear-gradient(155deg, #3c1823 0%, #191014 100%);
+    }
+
+    .news-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .news-tag {
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 196, 67, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .news-tag.new-brand {
+      background: rgba(46, 204, 113, 0.22);
+      border-color: var(--green);
+      color: #9bf7c1;
+    }
+
+    .news-tag.rival {
+      background: rgba(255, 90, 95, 0.22);
+      border-color: var(--red);
+      color: #ffb2b5;
+    }
+
+    .news-headline {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.32;
+    }
+
+    .news-effect {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cream-soft);
+      opacity: 0.9;
+    }
   </style>
 </head>
 <body>
@@ -2322,7 +2783,7 @@
             <span data-i18n="printAndOrders">PRINT & ORDERS</span>
           </button>
           <button class="btn btn-burgundy" id="btnHomeGoSocial">
-            <span data-i18n="postVideoBtn">POST VIDEO</span>
+            <span data-i18n="socialFeedBtn">SOCIAL FEED</span>
           </button>
         </div>
 
@@ -2341,7 +2802,7 @@
               <strong id="homeMarketShare">10%</strong>
             </div>
           </div>
-          <div class="market-news-line" id="homeMarketNews">Rival brands are fighting for Cairo street wearers!</div>
+          <div class="market-news-line" id="homeMarketNews" style="cursor:pointer;">Rival brands are fighting for street wearers!</div>
         </div>
       </section>
 
@@ -2476,58 +2937,67 @@
         <button class="btn btn-gold" id="btnLaunchProduct" style="width:100%;" data-i18n="launchProduct">LAUNCH PRODUCT</button>
       </section>
 
-      <!-- 4. SOCIAL -->
+      <!-- 4. SOCIAL FEED -->
       <section class="screen" id="screen-social">
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="tiktok-stage" id="tiktokStage">
-            <div class="tiktok-overlay-top">
-              <span class="tiktok-handle">@vibe.cairo</span>
-              <span class="tiktok-followers-chip" id="socialFollowersChip">20 followers</span>
+        <div class="social-trend-banner" id="socialTrendBanner">
+          <div>
+            <div class="section-title" style="margin:0 0 2px 0;">
+              <span data-i18n="socialFeedTitle">Customer Buzz</span>
             </div>
-
-            <svg viewBox="0 0 220 175" width="210" height="170" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="110" cy="95" r="72" fill="#f5c443" opacity="0.1"/>
-              <circle cx="110" cy="48" r="21" fill="#d99b6c" stroke="#120a0d" stroke-width="2.5"/>
-              <path d="M89 44 C89 24, 131 24, 131 44 C124 34, 96 34, 89 44 Z" fill="#181316" stroke="#120a0d" stroke-width="2"/>
-              <rect x="95" y="43" width="12" height="8" rx="2" fill="#120a0d"/>
-              <rect x="113" y="43" width="12" height="8" rx="2" fill="#120a0d"/>
-              <line x1="107" y1="46" x2="113" y2="46" stroke="#f5c443" stroke-width="2"/>
-              <path d="M103 58 Q110 64 117 58" fill="none" stroke="#120a0d" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M62 84 L38 145 L56 150 L74 108 L74 175 L146 175 L146 108 L164 150 L182 145 L158 84 Q110 72 62 84 Z" id="socialHoodieBody" fill="#18181c" stroke="#120a0d" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M82 78 Q110 95 138 78" fill="none" stroke="#120a0d" stroke-width="3"/>
-              <text id="socialHoodieLogo" x="110" y="124" text-anchor="middle" font-size="18" font-weight="900" letter-spacing="1.5" fill="#f5c443">VIBE</text>
-            </svg>
-
-            <div class="tiktok-side-stats">
-              <div class="tiktok-stat-item">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="#ff5a5f"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span id="socialLikes">142</span>
-              </div>
-              <div class="tiktok-stat-item">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff7eb"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
-                <span id="socialComments">19</span>
-              </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--cream-soft);line-height:1.3;" id="socialTrendText">
+              Quality & fair pricing drive trending customer posts!
             </div>
-
-            <div class="tiktok-caption" id="socialCaption">Fresh Cairo drop just landed! 🔥 #VIBE</div>
-            <div class="floating-hearts" id="floatingHearts"></div>
           </div>
+          <span class="tiktok-followers-chip" id="socialFollowersChip" style="flex-shrink:0;">20 followers</span>
         </div>
 
         <div class="section-title" style="margin:2px 0 0 0;">
-          <span data-i18n="createVideo">Create Video</span>
-          <span style="font-size:11px;color:var(--cream-soft);font-weight:700;" data-i18n="viralOddsHint">10% Viral (×5) · Beats Rival Sales</span>
+          <span data-i18n="latestPostsTitle">Live Social Feed</span>
+          <span style="font-size:11px;color:var(--cream-soft);font-weight:700;" id="socialSentimentBadge">Steady Buzz</span>
         </div>
 
-        <div class="video-ideas-list" id="videoIdeasList"></div>
+        <div class="social-feed-list" id="socialFeedList"></div>
+      </section>
+
+      <!-- 4B. NEWS -->
+      <section class="screen" id="screen-news">
+        <div class="social-trend-banner" id="newsTrendBanner">
+          <div>
+            <div class="section-title" style="margin:0 0 2px 0;">
+              <span data-i18n="newsScreenTitle">Egypt Streetwear News</span>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--cream-soft);line-height:1.3;" id="newsDemandSummary">
+              Market demand is steady across governorates.
+            </div>
+          </div>
+          <span class="news-tag" id="newsDemandBadge">NORMAL</span>
+        </div>
+
+        <div class="section-title" style="margin:2px 0 0 0;">
+          <span data-i18n="latestHeadlinesTitle">Latest Headlines</span>
+          <span style="font-size:11px;color:var(--cream-soft);font-weight:700;" data-i18n="newBrandsAppearHere">New brands appear here first</span>
+        </div>
+
+        <div class="news-list" id="newsList"></div>
       </section>
 
       <!-- 5. RIVALS & EXPANSION -->
       <section class="screen" id="screen-rivals">
+        <div class="egypt-map-card">
+          <div class="section-title" style="margin:0;">
+            <span data-i18n="egyptMapTitle">Egypt Brand Map</span>
+            <span style="font-size:11px;color:var(--cream-soft);font-weight:700;" id="mapBrandsCountLabel">5 Governorates</span>
+          </div>
+          <div id="egyptMapContainer"></div>
+          <div class="map-legend-row">
+            <span class="map-legend-item"><span class="map-dot-swatch" style="background:#f5c443;border:1px solid #fff;"></span> <span data-i18n="mapLegendYou">Gold = VIBE Branch</span></span>
+            <span class="map-legend-item"><span class="map-dot-swatch" style="background:#38d399;"></span> <span data-i18n="mapLegendNew">Colored = Rival / New Brand</span></span>
+          </div>
+        </div>
+
         <div class="branches-section">
           <div class="section-title" style="margin:0;">
-            <span data-i18n="branchesTitle">Districts & Branches</span>
+            <span data-i18n="branchesTitle">Governorates & Branches</span>
             <span id="branchesSummaryLabel" style="font-size:11px;color:var(--cream-soft);font-weight:800;">Cairo (HQ)</span>
           </div>
           <div class="branches-grid" id="branchesGrid"></div>
@@ -2619,8 +3089,13 @@
         <span data-i18n="navDesign">DESIGN</span>
       </button>
       <button class="nav-item" data-tab="social" id="nav-social">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-6-4l5-3-5-3v6z"/></svg>
-        <span data-i18n="navSocial">SOCIAL</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span data-i18n="navSocial">FEED</span>
+      </button>
+      <button class="nav-item" data-tab="news" id="nav-news">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm14 0h2v2h-2zM2 3v18h20V3H2zm18 16H4V5h16v14z"/></svg>
+        <span data-i18n="navNews">NEWS</span>
+        <span class="nav-dot" id="newsNavDot" style="display:none"></span>
       </button>
       <button class="nav-item" data-tab="rivals" id="nav-rivals">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
@@ -2743,6 +3218,7 @@
             <button class="lang-switch-btn" id="btnSettingsLangAr" data-lang="ar">العربية</button>
           </div>
         </div>
+        <button class="btn btn-burgundy" id="btnSettingsReplayStory">Replay story</button>
         <button class="btn btn-burgundy" id="btnSettingsReplayTut">Replay Tutorial</button>
         <button class="btn btn-ghost" id="btnSettingsSound">Sound: ON</button>
         <button class="btn btn-gold" id="btnSettingsClose">CLOSE</button>
@@ -2756,6 +3232,39 @@
         <h1 class="lang-title">Choose your language<br>اختر لغتك</h1>
         <button class="btn btn-gold lang-big-btn" id="btnChooseEn">English</button>
         <button class="btn btn-burgundy lang-big-btn" id="btnChooseAr" style="border-color:var(--gold);color:var(--gold);">العربية</button>
+      </div>
+    </div>
+
+    <!-- STORY INTRO OVERLAY -->
+    <div class="story-overlay" id="storyOverlay">
+      <div class="story-card">
+        <div class="story-top-row">
+          <span class="story-emblem">VIBE STORY</span>
+          <span class="story-step-pill" id="storyStepCounter">1 / 3</span>
+        </div>
+        <div class="story-text-stage" id="storyTextStage">
+          <p class="story-text" id="storyText">This game was made by the owner of a real clothing brand.</p>
+        </div>
+        <div class="story-dots" id="storyDots">
+          <span class="story-dot active"></span>
+          <span class="story-dot"></span>
+          <span class="story-dot"></span>
+        </div>
+        <div class="story-actions">
+          <button class="btn btn-ghost" id="btnStorySkip">Skip</button>
+          <button class="btn btn-gold" id="btnStoryNext">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STARTING GOVERNORATE PICKER -->
+    <div class="start-city-overlay" id="startCityOverlay">
+      <div class="start-city-card">
+        <h2 class="modal-title" id="startCityTitle">Pick Your Starting Governorate</h2>
+        <p id="startCitySub" style="margin:0;font-size:12px;color:var(--cream-soft);font-weight:700;line-height:1.4;text-align:center;">
+          Big cities have more customers and stronger rivals. Choose where VIBE opens its first branch!
+        </p>
+        <div class="start-city-list" id="startCityList"></div>
       </div>
     </div>
 
@@ -2847,6 +3356,10 @@
         DISTRICTS: [
           {
             id: "cairo",
+            sizeKey: "sizeHuge",
+            demandMult: 1.24,
+            mapX: 174,
+            mapY: 96,
             openCost: 0,
             branchRent: 0,
             staffCost: 0,
@@ -2859,6 +3372,10 @@
           },
           {
             id: "giza",
+            sizeKey: "sizeLarge",
+            demandMult: 1.14,
+            mapX: 142,
+            mapY: 118,
             openCost: 3500,
             branchRent: 120,
             staffCost: 80,
@@ -2871,6 +3388,10 @@
           },
           {
             id: "alexandria",
+            sizeKey: "sizeLarge",
+            demandMult: 1.12,
+            mapX: 84,
+            mapY: 42,
             openCost: 8500,
             branchRent: 210,
             staffCost: 140,
@@ -2882,17 +3403,49 @@
             ]
           },
           {
+            id: "mansoura",
+            sizeKey: "sizeMedium",
+            demandMult: 0.96,
+            mapX: 204,
+            mapY: 46,
+            openCost: 5500,
+            branchRent: 150,
+            staffCost: 100,
+            rivals: [
+              { id: "niledelta", name: "NILE DELTA", color: "#1d6b57", accent: "#80ed99", followers: 140, price: 490, quality: 2.9, sharePrice: 95 },
+              { id: "mansourast", name: "MANSOURA ST.", color: "#7f4f24", accent: "#ffd166", followers: 390, price: 570, quality: 3.5, sharePrice: 148 },
+              { id: "dakahlia", name: "DAKAHLIA FIT", color: "#3b2868", accent: "#b8c0ff", followers: 760, price: 650, quality: 4.0, sharePrice: 215 }
+            ]
+          },
+          {
             id: "portsaid",
+            sizeKey: "sizeMedium",
+            demandMult: 0.92,
+            mapX: 268,
+            mapY: 40,
             openCost: 16000,
             branchRent: 320,
             staffCost: 220,
             rivals: [
-              { id: "canal", name: "CANAL CREW", color: "#1a535c", accent: "#4ecdc4", followers: 900, price: 560, quality: 3.6, sharePrice: 195 },
-              { id: "fouad", name: "PORT FOUAD", color: "#6b2737", accent: "#f5c443", followers: 2200, price: 650, quality: 4.1, sharePrice: 285 },
-              { id: "freezone", name: "FREEZONE WEAR", color: "#3d348b", accent: "#ffd166", followers: 4500, price: 760, quality: 4.5, sharePrice: 390 },
-              { id: "med", name: "MEDITERRANEAN", color: "#1b4332", accent: "#95d5b2", followers: 7200, price: 890, quality: 4.8, sharePrice: 495 }
+              { id: "canal", name: "CANAL CREW", color: "#1a535c", accent: "#4ecdc4", followers: 420, price: 540, quality: 3.4, sharePrice: 145 },
+              { id: "fouad", name: "PORT FOUAD", color: "#6b2737", accent: "#f5c443", followers: 1200, price: 640, quality: 4.0, sharePrice: 235 },
+              { id: "freezone", name: "FREEZONE WEAR", color: "#3d348b", accent: "#ffd166", followers: 2900, price: 760, quality: 4.5, sharePrice: 350 }
             ]
           }
+        ],
+        NEW_BRAND_POOL: [
+          { id: "delta_denim", cityId: "mansoura", name: "Delta Denim", color: "#1d4ed8", accent: "#93c5fd", followers: 170, price: 530, quality: 3.4, sharePrice: 120 },
+          { id: "zamalek_co", cityId: "cairo", name: "Zamalek Co.", color: "#0f766e", accent: "#5eead4", followers: 260, price: 610, quality: 3.7, sharePrice: 145 },
+          { id: "dokki_club", cityId: "giza", name: "Dokki Club", color: "#7c2d12", accent: "#fdba74", followers: 240, price: 560, quality: 3.5, sharePrice: 135 },
+          { id: "sahel_drop", cityId: "alexandria", name: "Sahel Drop", color: "#0369a1", accent: "#7dd3fc", followers: 320, price: 630, quality: 3.8, sharePrice: 165 },
+          { id: "suez_st", cityId: "portsaid", name: "Suez Street", color: "#4338ca", accent: "#a5b4fc", followers: 210, price: 550, quality: 3.5, sharePrice: 130 },
+          { id: "maadi_hood", cityId: "cairo", name: "Maadi Hood", color: "#6d28d9", accent: "#ddd6fe", followers: 350, price: 670, quality: 4.0, sharePrice: 185 },
+          { id: "delta_pulse", cityId: "mansoura", name: "Delta Pulse", color: "#15803d", accent: "#86efac", followers: 290, price: 590, quality: 3.7, sharePrice: 150 },
+          { id: "sheikh_drip", cityId: "giza", name: "Sheikh Drip", color: "#9f1239", accent: "#fda4af", followers: 410, price: 720, quality: 4.1, sharePrice: 210 }
+        ],
+        SOCIAL_HANDLES: [
+          "@omar.fit", "@salma_cairo", "@youssef.drip", "@nour.wears", "@karim.street",
+          "@hana.hoodie", "@tarek_alex", "@mariam.style", "@ziad_eg", "@farah.fits"
         ],
         WORLD_BRANDS: [
           { id: "urban_z", name: "URBAN Z", origin: "Spain", color: "#222629", accent: "#e0e1dd", followers: 18000, price: 780, quality: 4.6, sharePrice: 420 },
@@ -2936,13 +3489,13 @@
           editBtn: "Edit",
           logoWord: "Logo",
           printAndOrders: "PRINT & ORDERS",
-          postVideoBtn: "POST VIDEO",
+          socialFeedBtn: "SOCIAL FEED",
           marketToday: "MARKET TODAY",
           rivalsBtn: "Rivals",
           myRank: "My Rank",
           marketShare: "Market Share",
           rankOfFive: "#{rank} of 5",
-          defaultMarketNews: "NILE WEAR & SPHINX STREET lead the Cairo hoodie scene.",
+          defaultMarketNews: "NILE WEAR & SPHINX STREET lead the hoodie scene.",
           printStation: "Print Station",
           instantPrinter: "Instant (Better Printer!)",
           printTimeNormal: "3.0s / hoodie",
@@ -2956,11 +3509,11 @@
           fiveBlanksBtn: "5 BLANKS · {n}",
           rescueHustle: "Street Side-Hustle (+200 EGP) — Out of cash & stock",
           rivalSaleBanner: "{name} {pct}% OFF (-20% orders)",
-          counterSaleHint: "Video / Price War!",
+          counterSaleHint: "Price War / Good Buzz!",
           customerOrders: "Customer Orders",
           shareShort: "Share:",
-          emptyOrdersMain: "Waiting for Cairo shoppers to DM you...",
-          emptyOrdersTip: "Tip: Post videos or start a Price War to steal market share!",
+          emptyOrdersMain: "Waiting for local shoppers to DM you...",
+          emptyOrdersTip: "Tip: Keep quality high, price fairly, or launch a Price War!",
           acceptDeliver: "ACCEPT & DELIVER (+{n} EGP)",
           needPrintedOne: "NEED 1 PRINTED HOODIE",
           needPrintedMany: "NEED {n} PRINTED HOODIES",
@@ -3009,7 +3562,8 @@
           navHome: "HOME",
           navOrders: "ORDERS",
           navDesign: "DESIGN",
-          navSocial: "SOCIAL",
+          navSocial: "FEED",
+          navNews: "NEWS",
           navRivals: "RIVALS",
           navMarket: "MARKET",
           navUpgrades: "UPGRADES",
@@ -3045,6 +3599,7 @@
           aiUnavailableErr: "Gemini AI requires running VIBE Tycoon inside the Android app with Firebase AI Logic.",
           settingsTitle: "SETTINGS",
           settingsLangLabel: "Language / اللغة",
+          replayStoryBtn: "Replay story",
           replayTutorialBtn: "Replay Tutorial",
           soundOnText: "Sound: ON",
           soundOffText: "Sound: OFF",
@@ -3052,8 +3607,8 @@
           skipBtn: "Skip",
           nextBtn: "Next",
           finishTutBtn: "Start Playing!",
-          branchesTitle: "Districts & Branches",
-          branchesSummary: "{open}/4 Open · Active: {city}",
+          branchesTitle: "Governorates & Branches",
+          branchesSummary: "{open}/5 Open · Active: {city}",
           branchActiveBtn: "ACTIVE",
           branchSwitchBtn: "MANAGE",
           branchOpenBtn: "OPEN · {cost}",
@@ -3157,7 +3712,89 @@
           newsPriceWar: "VIBE launched a Price War & stole {n} followers from {name}!",
           newsSaleEnded: "Rival promo ended. Demand is stabilizing!",
           defaultSocialCaption: "Fresh Cairo drop just landed! 🔥 #VIBE",
-          districts: { cairo: "Cairo", giza: "Giza", alexandria: "Alexandria", portsaid: "Port Said" },
+          districts: { cairo: "Cairo", giza: "Giza", alexandria: "Alexandria", mansoura: "Mansoura", portsaid: "Port Said" },
+          storyCards: [
+            "This game was made by the owner of a real clothing brand.",
+            "He tried to make his brand succeed... but it failed.",
+            "Now it's your mission: build the brand and make it succeed. Beat the rivals, grow your shops, and survive the market."
+          ],
+          storyStartMissionBtn: "Start your mission",
+          startCityTitle: "Pick Your Starting Governorate",
+          startCitySub: "Big cities bring more customers, but more rival brands already compete there.",
+          sizeHuge: "Huge City",
+          sizeLarge: "Large City",
+          sizeMedium: "Medium City",
+          cityChoiceMeta: "{size} · {rivals} rival brands",
+          cityStartPill: "START HERE",
+          toastStartCityPicked: "VIBE HQ opened in {city}!",
+          egyptMapTitle: "Egypt Brand Map",
+          mapLegendYou: "Gold = VIBE Branch",
+          mapLegendNew: "Colored = Rival / New Brand",
+          mapGovernoratesCount: "{n} Brands Live",
+          socialFeedTitle: "Customer Buzz",
+          latestPostsTitle: "Live Social Feed",
+          socialTrendNeutral: "Quality & fair pricing earn positive posts and higher sales.",
+          socialTrendHot: "TRENDING UP: {name} buzz is booming! (+25% orders)",
+          socialTrendBad: "TRENDING DOWN: Angry posts hurt VIBE sales! (-22% orders)",
+          socialBadgeSteady: "Steady Buzz",
+          socialBadgeHot: "TRENDING 🔥",
+          socialBadgeBad: "BACKLASH ⚠️",
+          trendingPostTag: "TRENDING 🔥",
+          angryPostTag: "ANGRY ⚠️",
+          justNow: "Just now",
+          socialVibeGood: [
+            "Honestly this {brand} hoodie feels crazy heavy for {price} EGP 🔥",
+            "Best value streetwear drop right now! {brand} quality is 10/10 ❤️",
+            "Ordered {brand} yesterday and the stitching + print are super clean!",
+            "Everyone at campus is asking where my {brand} hoodie is from 😍"
+          ],
+          socialVibeBad: [
+            "{price} EGP for {brand}?! Way too overpriced for this quality 😤",
+            "Delayed order and rough fabric from {brand}... never again 👎",
+            "Why did {brand} raise prices like this? Rivals are cheaper!",
+            "Not worth {price} EGP at all. Disappointed with {brand} 😡"
+          ],
+          socialRivalGood: [
+            "{brand} hoodies are actually fire for {price} EGP right now 🔥",
+            "Picked up a {brand} drop today — super soft cotton and great price!",
+            "Lowkey {brand} is taking over the street scene lately 👀"
+          ],
+          socialRivalBad: [
+            "{brand} charging {price} EGP is wild... VIBE is way better value.",
+            "Tried {brand} and the print cracked already 😒"
+          ],
+          newsScreenTitle: "Egypt Streetwear News",
+          latestHeadlinesTitle: "Latest Headlines",
+          newBrandsAppearHere: "New brands appear here first",
+          newsTagNewBrand: "NEW BRAND",
+          newsTagTrend: "TREND",
+          newsTagRival: "RIVAL",
+          newsTagMarket: "MARKET",
+          newsDemandNormal: "Market demand is steady across governorates.",
+          newsDemandHot: "{headline} (+22% market orders!)",
+          newsDemandCool: "{headline} (-15% market demand)",
+          newsDemandBadgeNormal: "NORMAL",
+          newsDemandBadgeHot: "BOOM +22%",
+          newsDemandBadgeCool: "SLOW -15%",
+          newsHeadlineNewBrand: "New brand {name} opens in {city}",
+          newsEffectNewBrand: "{name} entered {city} and started taking local customers!",
+          newsHeadlineOversized: "Oversized hoodies are trending",
+          newsEffectOversized: "Shoppers across Egypt want oversized fits (+22% orders!).",
+          newsHeadlineRivalCut: "{name} cuts prices",
+          newsEffectRivalCut: "{name} dropped hoodie price to {price} EGP in {city}!",
+          newsHeadlineWinterChill: "Cold evening breeze boosts hoodie sales",
+          newsEffectWinterChill: "Customers are buying warm hoodies faster (+18% orders!).",
+          newsHeadlineCottonBoom: "Campus hoodie season kicks off",
+          newsEffectCottonBoom: "University shoppers spike demand across cities (+20% orders!).",
+          newsHeadlineBudgetCrunch: "Shoppers tighten budgets this week",
+          newsEffectBudgetCrunch: "Customers wait for deals (-15% orders unless priced fairly).",
+          newsHeadlineRivalGeneric: "{text}",
+          newsEffectRivalGeneric: "Rival competition shifted in {city}.",
+          toastNewBrandEntered: "New brand {name} opened in {city}!",
+          toastSocialTrendUp: "VIBE is TRENDING on Social Feed! +25% orders!",
+          toastSocialTrendDown: "Angry posts about VIBE are trending! Fix quality/price!",
+          toastNewsOversized: "NEWS: Oversized hoodies are trending! (+22% orders)",
+          toastNewsRivalCut: "NEWS: {name} cut hoodie prices to {price} EGP!",
           origins: { Spain: "Spain", UK: "UK", USA: "USA", Japan: "Japan" },
           colors: { black: "Black", burgundy: "Burgundy", cream: "Cream", white: "White" },
           logos: { BOLD: "BOLD", OUTLINE: "OUTLINE", STREET: "STREET" },
@@ -3194,14 +3831,14 @@
             "Getting this as a gift for my friend.",
             "Love the Egyptian streetwear energy!",
             "Please pack with extra VIBE stickers!",
-            "Cleanest hoodie drop in Cairo right now."
+            "Cleanest hoodie drop in Egypt right now."
           ],
           tutorial: [
             {
               tab: "home",
               target: ".studio-scene-card",
               title: "1. Your Brand Goal",
-              body: "Welcome to VIBE! Grow your Egyptian streetwear stall into a Famous Brand (60,000 EGP revenue) and climb to Rank #1 in Cairo."
+              body: "Welcome to VIBE! Grow your Egyptian streetwear stall into a Famous Brand (60,000 EGP revenue) and climb to Rank #1."
             },
             {
               tab: "home",
@@ -3217,21 +3854,21 @@
             },
             {
               tab: "social",
-              target: "#videoIdeasList",
-              title: "4. Paid Ads & Promo Videos",
-              body: "Pay EGP to shoot videos and gain followers fast. Every video has a 10% chance to go Viral (×5 followers + order burst) and cancels rival sales!"
+              target: "#socialFeedList",
+              title: "4. Customer Social Feed",
+              body: "Shoppers post reviews about VIBE & rivals! Good quality and fair prices earn positive posts and Trending boosts (+25% sales). High prices or bad stars trigger backlash!"
             },
             {
               tab: "rivals",
               target: "#rivalsList",
-              title: "5. Rivals & Competition",
-              body: "Compete with 4 Egyptian brands. Followers, price & rating decide your Market Share. Use SPY (100 EGP) for intel or launch a PRICE WAR (-15% price) to steal followers!"
+              title: "5. Egypt Map, Rivals & Expansion",
+              body: "Watch the Egypt Map as new brands enter governorates! Open new branches, use SPY (100 EGP), or launch a PRICE WAR (-15% price) to steal followers."
             },
             {
               tab: "home",
               target: ".market-today-card",
-              title: "6. Market Share & Daily Costs",
-              body: "Watch MARKET TODAY for your live rank, market share %, and rival news. Blank costs rise +2% daily with inflation until you buy Bulk Blanks."
+              title: "6. Market, News & Stock Market",
+              body: "Tap NEWS for demand trends & new brand openings, and check MARKET to trade brand shares. Blank costs rise +2% daily until you buy Bulk Blanks."
             },
             {
               tab: "upgrades",
@@ -3261,13 +3898,13 @@
           editBtn: "تعديل",
           logoWord: "لوجو",
           printAndOrders: "الطباعة والطلبات",
-          postVideoBtn: "نشر فيديو",
+          socialFeedBtn: "السوشيال فيد",
           marketToday: "السوق اليوم",
           rivalsBtn: "المنافسون",
           myRank: "ترتيبي",
           marketShare: "حصتي بالسوق",
           rankOfFive: "#{rank} من ٥",
-          defaultMarketNews: "NILE WEAR و SPHINX STREET يتصدران سوق الهوديز في القاهرة.",
+          defaultMarketNews: "NILE WEAR و SPHINX STREET يتصدران سوق الهوديز.",
           printStation: "محطة الطباعة",
           instantPrinter: "طباعة فورية (طابعة مطوّرة!)",
           printTimeNormal: "٣.٠ ث / هودي",
@@ -3281,11 +3918,11 @@
           fiveBlanksBtn: "٥ سادة · {n}",
           rescueHustle: "شغل جانبي (+٢٠٠ ج.م) — نفاد الكاش والمخزون",
           rivalSaleBanner: "{name} خصم {pct}% (-٢٠٪ طلبات)",
-          counterSaleHint: "فيديو أو حرب أسعار!",
+          counterSaleHint: "حرب أسعار أو ترند إيجابي!",
           customerOrders: "طلبات العملاء",
           shareShort: "الحصة:",
-          emptyOrdersMain: "في انتظار رسائل عملاء القاهرة...",
-          emptyOrdersTip: "نصيحة: انشر فيديوهات أو ابدأ حرب أسعار لجذب السوق!",
+          emptyOrdersMain: "في انتظار رسائل عملاء المحافظة...",
+          emptyOrdersTip: "نصيحة: حافظ على الجودة والسعر أو ابدأ حرب أسعار!",
           acceptDeliver: "قبول وتسليم (+{n} ج.م)",
           needPrintedOne: "تحتاج ١ هودي مطبوع",
           needPrintedMany: "تحتاج {n} هوديز مطبوعة",
@@ -3334,7 +3971,8 @@
           navHome: "الرئيسية",
           navOrders: "الطلبات",
           navDesign: "التصميم",
-          navSocial: "السوشيال",
+          navSocial: "الفيد",
+          navNews: "الأخبار",
           navRivals: "المنافسون",
           navMarket: "البورصة",
           navUpgrades: "التطويرات",
@@ -3370,6 +4008,7 @@
           aiUnavailableErr: "ميزة Gemini AI تعمل داخل تطبيق الأندرويد عبر Firebase AI Logic.",
           settingsTitle: "الإعدادات",
           settingsLangLabel: "اللغة / Language",
+          replayStoryBtn: "إعادة القصة",
           replayTutorialBtn: "إعادة الشرح التعليمي",
           soundOnText: "الصوت: مفعّل",
           soundOffText: "الصوت: مكتوم",
@@ -3378,7 +4017,7 @@
           nextBtn: "التالي",
           finishTutBtn: "ابدأ اللعب!",
           branchesTitle: "المحافظات والفروع",
-          branchesSummary: "{open}/٤ مفتوح · الحالي: {city}",
+          branchesSummary: "{open}/٥ مفتوح · الحالي: {city}",
           branchActiveBtn: "نشط",
           branchSwitchBtn: "إدارة",
           branchOpenBtn: "فتح · {cost}",
@@ -3482,7 +4121,89 @@
           newsPriceWar: "أطلق VIBE حرب أسعار وسحب {n} متابع من {name}!",
           newsSaleEnded: "انتهى عرض المنافس. الطلب يستقر الآن!",
           defaultSocialCaption: "كولكشن القاهرة الجديد نزل! 🔥 #VIBE",
-          districts: { cairo: "القاهرة", giza: "الجيزة", alexandria: "الإسكندرية", portsaid: "بورسعيد" },
+          districts: { cairo: "القاهرة", giza: "الجيزة", alexandria: "الإسكندرية", mansoura: "المنصورة", portsaid: "بورسعيد" },
+          storyCards: [
+            "هذه اللعبة صُنعت بواسطة صاحب براند ملابس حقيقي.",
+            "حاول أن ينجح برانده... لكنه فشل.",
+            "الآن هذه مهمتك: ابنِ البراند واجعله ينجح. اهزم المنافسين، كبّر محلاتك، وانجُ في السوق."
+          ],
+          storyStartMissionBtn: "ابدأ مهمتك",
+          startCityTitle: "اختر محافظة البداية",
+          startCitySub: "المدن الكبيرة فيها عملاء أكثر لكن منافسين أقوى. اختر أين يبدأ فرع VIBE الأول!",
+          sizeHuge: "مدينة ضخمة",
+          sizeLarge: "مدينة كبيرة",
+          sizeMedium: "مدينة متوسطة",
+          cityChoiceMeta: "{size} · {rivals} براندات منافسة",
+          cityStartPill: "ابدأ هنا",
+          toastStartCityPicked: "تم افتتاح مقر VIBE في {city}!",
+          egyptMapTitle: "خريطة براندات مصر",
+          mapLegendYou: "ذهبي = فرع VIBE",
+          mapLegendNew: "ملوّن = منافس / براند جديد",
+          mapGovernoratesCount: "{n} براند نشط",
+          socialFeedTitle: "نبض السوشيال",
+          latestPostsTitle: "منشورات العملاء",
+          socialTrendNeutral: "الجودة والسعر العادل يجلبان منشورات إيجابية ومبيعات أعلى.",
+          socialTrendHot: "ترند إيجابي: تفاعل قوي مع {name}! (+٢٥٪ طلبات)",
+          socialTrendBad: "موجة غضب: الشكاوى تقلل مبيعات VIBE! (-٢٢٪ طلبات)",
+          socialBadgeSteady: "تفاعل مستقر",
+          socialBadgeHot: "ترند 🔥",
+          socialBadgeBad: "غضب ⚠️",
+          trendingPostTag: "ترند 🔥",
+          angryPostTag: "غاضب ⚠️",
+          justNow: "الآن",
+          socialVibeGood: [
+            "هودي {brand} خامته تقيلة وممتازة جدًا مقابل {price} ج.م 🔥",
+            "أفضل قيمة مقابل سعر حاليًا! جودة {brand} ١٠/١٠ ❤️",
+            "طلبت من {brand} إمبارح والتقفيل والطباعة نضاف جدًا!",
+            "كل صحابي بيسألوني هودي {brand} ده منين 😍"
+          ],
+          socialVibeBad: [
+            "{price} ج.م على {brand}؟! السعر مبالغ فيه جدًا 😤",
+            "تأخير في الطلب وخامة ضعيفة من {brand}... مش هكررها 👎",
+            "ليه {brand} رافع الأسعار كده؟ المنافسين أرخص!",
+            "غير مستحق {price} ج.م خالص. إحباط من {brand} 😡"
+          ],
+          socialRivalGood: [
+            "هوديز {brand} جامدة جدًا بسعر {price} ج.م دلوقتي 🔥",
+            "اشتريت من {brand} النهاردة — قطن ناعم وسعر ممتاز!",
+            "بصراحة {brand} مسيطر على الشارع اليومين دول 👀"
+          ],
+          socialRivalBad: [
+            "أسعار {brand} ({price} ج.م) مبالغ فيها جدًا مقارنة بـ VIBE.",
+            "جربت {brand} والطباعة قشّرت بسرعة 😒"
+          ],
+          newsScreenTitle: "أخبار سوق الملابس",
+          latestHeadlinesTitle: "أحدث العناوين",
+          newBrandsAppearHere: "البراندات الجديدة تظهر هنا أولاً",
+          newsTagNewBrand: "براند جديد",
+          newsTagTrend: "ترند",
+          newsTagRival: "منافس",
+          newsTagMarket: "السوق",
+          newsDemandNormal: "الطلب في السوق مستقر بجميع المحافظات.",
+          newsDemandHot: "{headline} (+٢٢٪ طلب بالسوق!)",
+          newsDemandCool: "{headline} (-١٥٪ طلب بالسوق)",
+          newsDemandBadgeNormal: "مستقر",
+          newsDemandBadgeHot: "انتعاش +٢٢٪",
+          newsDemandBadgeCool: "هدوء -١٥٪",
+          newsHeadlineNewBrand: "براند جديد {name} يفتتح في {city}",
+          newsEffectNewBrand: "دخل {name} سوق {city} وبدأ يجذب العملاء المحليين!",
+          newsHeadlineOversized: "الهوديز الأوفر سايز أصبحت ترند",
+          newsEffectOversized: "إقبال كبير في مصر على الأوفر سايز (+٢٢٪ طلبات!).",
+          newsHeadlineRivalCut: "{name} يخفض أسعاره",
+          newsEffectRivalCut: "خفض {name} سعر الهودي إلى {price} ج.م في {city}!",
+          newsHeadlineWinterChill: "برودة المساء ترفع مبيعات الهوديز",
+          newsEffectWinterChill: "العملاء يطلبون الهوديز أسرع (+١٨٪ طلبات!).",
+          newsHeadlineCottonBoom: "بداية موسم هوديز الجامعات",
+          newsEffectCottonBoom: "طلبات الطلاب ترفع المبيعات بالمحافظات (+٢٠٪!).",
+          newsHeadlineBudgetCrunch: "تراجع مؤقت في إنفاق العملاء",
+          newsEffectBudgetCrunch: "العملاء يبحثون عن أسعار أقل (-١٥٪ طلبات).",
+          newsHeadlineRivalGeneric: "{text}",
+          newsEffectRivalGeneric: "تحرك تنافسي جديد في {city}.",
+          toastNewBrandEntered: "براند جديد {name} فتح في {city}!",
+          toastSocialTrendUp: "VIBE طلع ترند في السوشيال! +٢٥٪ طلبات!",
+          toastSocialTrendDown: "منشورات غاضبة عن VIBE تقلل المبيعات! حسّن السعر أو الجودة!",
+          toastNewsOversized: "خبر عاجل: الهوديز الأوفر سايز ترند! (+٢٢٪ طلبات)",
+          toastNewsRivalCut: "خبر: {name} خفّض سعره إلى {price} ج.م!",
           origins: { Spain: "إسبانيا", UK: "بريطانيا", USA: "أمريكا", Japan: "اليابان" },
           colors: { black: "أسود", burgundy: "نبيتي", cream: "كريمي", white: "أبيض" },
           logos: { BOLD: "عريض", OUTLINE: "مفرّغ", STREET: "ستريت" },
@@ -3519,7 +4240,7 @@
             "بشتريه هدية لواحد صاحبي.",
             "عجباني طاقة الستريت وير المصري!",
             "لو سمحت حط ستيكرز VIBE زيادة!",
-            "أشيك دروب هوديز في القاهرة دلوقتي."
+            "أشيك دروب هوديز في مصر دلوقتي."
           ],
           tutorial: [
             {
@@ -3542,21 +4263,21 @@
             },
             {
               tab: "social",
-              target: "#videoIdeasList",
-              title: "٤. الإعلانات والفيديوهات",
-              body: "ادفع مبلغًا لتصوير فيديو إعلاني وزيادة المتابعين بسرعة. كل فيديو له فرصة ١٠٪ يطلع ترند (٥ أضعاف المتابعين + موجة طلبات) ويلغي خصومات المنافسين!"
+              target: "#socialFeedList",
+              title: "٤. السوشيال فيد وآراء العملاء",
+              body: "شاهد منشورات العملاء الحقيقية عن VIBE والمنافسين! الجودة العالية والسعر العادل يجلبان منشورات ترند (+٢٥٪ مبيعات)، والغلاء يسبب غضبًا!"
             },
             {
               tab: "rivals",
               target: "#rivalsList",
-              title: "٥. المنافسون والمنافسة",
-              body: "بتنافس ٤ براندات مصرية. حصتك في السوق بتعتمد على المتابعين والسعر والتقييم. استخدم التجسس (١٠٠ ج.م) أو حرب الأسعار (-١٥٪) لسحب متابعي أقرب منافس!"
+              title: "٥. الخريطة والمنافسون والتوسع",
+              body: "تابع خريطة مصر عند دخول براندات جديدة! افتح فروعًا بالمحافظات واستخدم التجسس (١٠٠ ج.م) أو حرب الأسعار (-١٥٪) لسحب متابعي أقرب منافس."
             },
             {
               tab: "home",
               target: ".market-today-card",
-              title: "٦. حركة السوق والتكاليف",
-              body: "تابع هنا ترتيبك وحصتك في السوق وأخبار المنافسين لحظة بلحظة. سعر الخامة السادة بيزيد ٢٪ يوميًا مع التضخم لحد ما تشتري ترقية شراء الجملة."
+              title: "٦. حركة السوق والأخبار والبورصة",
+              body: "تابع الأخبار لمعرفة الترندات والبراندات الجديدة، وتداول أسهم البراندات في البورصة. سعر الخامة السادة بيزيد ٢٪ يوميًا حتى تشتري ترقية الجملة."
             },
             {
               tab: "upgrades",
@@ -3639,11 +4360,14 @@
 
         document.getElementById("settingsModalTitle").textContent = t("settingsTitle");
         document.getElementById("settingsLangLabel").textContent = t("settingsLangLabel");
+        document.getElementById("btnSettingsReplayStory").textContent = t("replayStoryBtn");
         document.getElementById("btnSettingsReplayTut").textContent = t("replayTutorialBtn");
         document.getElementById("btnSettingsSound").textContent = state.muted ? t("soundOffText") : t("soundOnText");
         document.getElementById("btnSettingsClose").textContent = t("closeBtn");
         document.getElementById("btnSettingsLangEn").classList.toggle("active", !isAr);
         document.getElementById("btnSettingsLangAr").classList.toggle("active", isAr);
+        document.getElementById("startCityTitle").textContent = t("startCityTitle");
+        document.getElementById("startCitySub").textContent = t("startCitySub");
       }
 
       function getDistrictConfig(cityId) {
@@ -3658,9 +4382,14 @@
         return (dict().origins && dict().origins[origin]) || origin;
       }
 
+      function getHqCityId() {
+        return state.chosenStartCity || "cairo";
+      }
+
       function getActiveBranch() {
+        const hq = getHqCityId();
         if (!state.branches || !state.branches[state.activeCityId]) {
-          return { id: "cairo", open: true, failed: false, followers: state.followers, reputation: state.reputation, dailyRevenue: 0, neglectedDays: 0, managedToday: true };
+          return { id: hq, open: true, failed: false, followers: state.followers, reputation: state.reputation, dailyRevenue: 0, neglectedDays: 0, managedToday: true };
         }
         return state.branches[state.activeCityId];
       }
@@ -3678,9 +4407,10 @@
 
       function getTotalBranchesDailyCost() {
         if (!state.branches) return 0;
+        const hq = getHqCityId();
         return CONFIG.DISTRICTS.reduce((sum, d) => {
           const b = state.branches[d.id];
-          if (b && b.open && d.id !== "cairo") {
+          if (b && b.open && d.id !== hq) {
             return sum + d.branchRent + d.staffCost;
           }
           return sum;
@@ -3796,18 +4526,19 @@
         return map;
       }
 
-      function createDefaultBranches() {
+      function createDefaultBranches(hqCity) {
+        const hq = hqCity || "cairo";
         const map = {};
         CONFIG.DISTRICTS.forEach(dist => {
           map[dist.id] = {
             id: dist.id,
-            open: dist.id === "cairo",
+            open: dist.id === hq,
             failed: false,
             followers: CONFIG.START_FOLLOWERS,
             reputation: 3.0,
             dailyRevenue: 0,
             neglectedDays: 0,
-            managedToday: dist.id === "cairo"
+            managedToday: dist.id === hq
           };
         });
         return map;
@@ -3828,6 +4559,89 @@
           prevDayPrice: wb.sharePrice,
           priceHistory: makeInitialHistory(wb.sharePrice)
         }));
+      }
+
+      function createStarterSocialPosts() {
+        return [
+          {
+            id: 1,
+            handle: "@omar.fit",
+            avatarColor: "#7a1f2b",
+            brandId: "me",
+            brandName: "VIBE",
+            brandColor: "#7a1f2b",
+            brandAccent: "#f5c443",
+            isMe: true,
+            sentiment: "good",
+            isTrending: false,
+            tplKey: "socialVibeGood",
+            tplIdx: 0,
+            priceSnap: 550,
+            hearts: 148,
+            comments: 19,
+            liked: false
+          },
+          {
+            id: 2,
+            handle: "@salma_cairo",
+            avatarColor: "#145c4b",
+            brandId: "nile",
+            brandName: "NILE WEAR",
+            brandColor: "#145c4b",
+            brandAccent: "#f5c443",
+            isMe: false,
+            sentiment: "good",
+            isTrending: false,
+            tplKey: "socialRivalGood",
+            tplIdx: 0,
+            priceSnap: 600,
+            hearts: 214,
+            comments: 27,
+            liked: false
+          },
+          {
+            id: 3,
+            handle: "@youssef.drip",
+            avatarColor: "#9b6b18",
+            brandId: "me",
+            brandName: "VIBE",
+            brandColor: "#7a1f2b",
+            brandAccent: "#f5c443",
+            isMe: true,
+            sentiment: "good",
+            isTrending: false,
+            tplKey: "socialVibeGood",
+            tplIdx: 2,
+            priceSnap: 550,
+            hearts: 112,
+            comments: 14,
+            liked: false
+          }
+        ];
+      }
+
+      function createStarterNewsFeed(cityId) {
+        const cid = cityId || "cairo";
+        return [
+          {
+            id: 1,
+            tagType: "trend",
+            tagKey: "newsTagMarket",
+            headlineKey: "newsHeadlineCottonBoom",
+            effectKey: "newsEffectCottonBoom",
+            vars: { cityId: cid },
+            breaking: false
+          },
+          {
+            id: 2,
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalGeneric",
+            effectKey: "newsEffectRivalGeneric",
+            vars: { textKey: "defaultMarketNews", cityId: cid },
+            breaking: false
+          }
+        ];
       }
 
       function createInitialState() {
@@ -3859,10 +4673,23 @@
           nextOrderInSec: 3.5,
           printing: { active: false, progressSec: 0 },
           autoSaleTimerSec: 0,
-          socialStats: { likes: 94, comments: 11, videoId: null, caption: "Fresh Cairo drop just landed! 🔥 #VIBE" },
+          socialStats: { likes: 94, comments: 11, videoId: null, caption: "Fresh drop just landed! 🔥 #VIBE" },
+          socialPosts: createStarterSocialPosts(),
+          nextSocialPostId: 10,
+          nextSocialPostSec: 26,
+          socialTrendEffect: null,
+          newsFeed: createStarterNewsFeed("cairo"),
+          nextNewsId: 10,
+          nextNewsEventSec: 46,
+          newsUnread: false,
+          newsDemandEffect: null,
+          enteredNewBrandIds: [],
+          nextNewBrandSec: 125,
+          chosenStartCity: null,
+          storyDone: false,
           activeCityId: "cairo",
           marketCityId: "cairo",
-          branches: createDefaultBranches(),
+          branches: createDefaultBranches("cairo"),
           cityRivals: cityRivals,
           rivals: cityRivals.cairo,
           worldBrands: createDefaultWorldBrands(),
@@ -3880,7 +4707,7 @@
           priceWarDay: 0,
           lastRank: 5,
           marketNewsSpec: { key: "defaultMarketNews", vars: {} },
-          marketNews: "NILE WEAR & SPHINX STREET lead the Cairo hoodie scene.",
+          marketNews: "NILE WEAR & SPHINX STREET lead the hoodie scene.",
           muted: false,
           activeTab: "home",
           nextOrderId: 1,
@@ -3894,11 +4721,15 @@
       let audioCtx = null;
       let tutorialActive = false;
       let tutorialStepIdx = 0;
+      let storyStepIdx = 0;
+      let storyReplayMode = false;
       let openStockKey = null;
 
       function isGamePaused() {
         const langOpen = document.getElementById("languageOverlay").classList.contains("open");
-        return !!(state.daySummaryOpen || tutorialActive || langOpen);
+        const storyOpen = document.getElementById("storyOverlay").classList.contains("open");
+        const startCityOpen = document.getElementById("startCityOverlay").classList.contains("open");
+        return !!(state.daySummaryOpen || tutorialActive || langOpen || storyOpen || startCityOpen);
       }
 
       // =========================================================================
@@ -3907,7 +4738,7 @@
       function saveGame() {
         try {
           syncActiveBranchFromState();
-          state.rivals = state.cityRivals ? state.cityRivals.cairo : state.rivals;
+          state.rivals = state.cityRivals ? (state.cityRivals[getHqCityId()] || state.cityRivals.cairo) : state.rivals;
           const payload = JSON.stringify(state);
           memoryFallbackStore = payload;
           if (typeof window !== "undefined" && window.localStorage) {
@@ -3932,7 +4763,7 @@
           if (!savedList) {
             result[dist.id] = defList;
           } else {
-            result[dist.id] = defList.map(def => {
+            const baseMerged = defList.map(def => {
               const match = savedList.find(r => r && r.id === def.id);
               if (!match) return def;
               const merged = Object.assign({}, def, match);
@@ -3945,13 +4776,35 @@
               if (typeof merged.branchesCount !== "number") merged.branchesCount = 1;
               return merged;
             });
+            // Keep dynamically entered rival brands from saved games
+            savedList.forEach(r => {
+              if (r && r.isDynamic && !baseMerged.some(x => x.id === r.id)) {
+                const dyn = Object.assign({
+                  cityId: dist.id,
+                  branchesCount: 1,
+                  spiedDay: 0,
+                  adBoostDay: 0,
+                  copiedStyle: null,
+                  plannedMoveIdx: 0,
+                  plannedMove: CONFIG.RIVAL_MOVES[0],
+                  sharePrice: 120,
+                  prevDayPrice: 120
+                }, r);
+                if (!Array.isArray(dyn.priceHistory) || dyn.priceHistory.length < 2) {
+                  dyn.priceHistory = makeInitialHistory(dyn.sharePrice);
+                }
+                baseMerged.push(dyn);
+              }
+            });
+            result[dist.id] = baseMerged;
           }
         });
         return result;
       }
 
-      function normalizeBranches(savedBranches, fallbackFollowers, fallbackRep) {
-        const defaults = createDefaultBranches();
+      function normalizeBranches(savedBranches, fallbackFollowers, fallbackRep, hqCity) {
+        const hq = hqCity || "cairo";
+        const defaults = createDefaultBranches(hq);
         const result = {};
         CONFIG.DISTRICTS.forEach(dist => {
           const def = defaults[dist.id];
@@ -3960,14 +4813,15 @@
             result[dist.id] = Object.assign({}, def, match);
           } else {
             result[dist.id] = Object.assign({}, def);
-            if (dist.id === "cairo") {
+            if (dist.id === hq) {
               result[dist.id].followers = typeof fallbackFollowers === "number" ? fallbackFollowers : CONFIG.START_FOLLOWERS;
               result[dist.id].reputation = typeof fallbackRep === "number" ? fallbackRep : 3.0;
             }
           }
         });
-        result.cairo.open = true;
-        result.cairo.failed = false;
+        if (!result[hq]) result[hq] = defaults[hq];
+        result[hq].open = true;
+        result[hq].failed = false;
         return result;
       }
 
@@ -4014,13 +4868,17 @@
           state.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
           state.unlockedMilestones = Array.isArray(parsed.unlockedMilestones) ? parsed.unlockedMilestones : [0];
 
+          const migratedStartCity = parsed.chosenStartCity || (parsed.day > 1 || parsed.lifetimeRevenue > 0 || parsed.tutorialDone ? (parsed.activeCityId || "cairo") : null);
+          state.chosenStartCity = migratedStartCity;
+          const hq = migratedStartCity || "cairo";
+
           state.cityRivals = normalizeCityRivals(parsed.cityRivals, parsed.rivals);
-          state.rivals = state.cityRivals.cairo;
-          state.branches = normalizeBranches(parsed.branches, parsed.followers, parsed.reputation);
+          state.rivals = state.cityRivals[hq] || state.cityRivals.cairo;
+          state.branches = normalizeBranches(parsed.branches, parsed.followers, parsed.reputation, hq);
           state.worldBrands = normalizeWorldBrands(parsed.worldBrands);
 
           if (!parsed.activeCityId || !state.branches[parsed.activeCityId] || !state.branches[parsed.activeCityId].open) {
-            state.activeCityId = "cairo";
+            state.activeCityId = hq;
           }
           if (!parsed.marketCityId || !state.cityRivals[parsed.marketCityId]) {
             state.marketCityId = state.activeCityId;
@@ -4034,6 +4892,20 @@
             state.myStock.history = makeInitialHistory(state.myStock.price || 100);
           }
           state.portfolio = (parsed.portfolio && typeof parsed.portfolio === "object") ? parsed.portfolio : {};
+
+          if (!Array.isArray(parsed.socialPosts) || parsed.socialPosts.length === 0) {
+            state.socialPosts = createStarterSocialPosts();
+          }
+          if (!Array.isArray(parsed.newsFeed) || parsed.newsFeed.length === 0) {
+            state.newsFeed = createStarterNewsFeed(state.activeCityId);
+          }
+          if (!Array.isArray(parsed.enteredNewBrandIds)) state.enteredNewBrandIds = [];
+          if (typeof state.nextNewBrandSec !== "number") state.nextNewBrandSec = 125;
+          if (typeof state.nextSocialPostSec !== "number") state.nextSocialPostSec = 26;
+          if (typeof state.nextNewsEventSec !== "number") state.nextNewsEventSec = 46;
+          if (typeof state.nextSocialPostId !== "number") state.nextSocialPostId = 10;
+          if (typeof state.nextNewsId !== "number") state.nextNewsId = 10;
+          state.storyDone = typeof parsed.storyDone === "boolean" ? parsed.storyDone : true;
 
           if (typeof state.lastRank !== "number" || isNaN(state.lastRank)) {
             state.lastRank = getMyRankAndShare().myRank;
@@ -4049,7 +4921,7 @@
           if (!state.launchedProduct || !CONFIG.COLORS[state.launchedProduct.color]) {
             state.launchedProduct = Object.assign({}, base.launchedProduct);
           }
-          if (!["home", "orders", "design", "social", "rivals", "market", "upgrades"].includes(state.activeTab)) {
+          if (!["home", "orders", "design", "social", "news", "rivals", "market", "upgrades"].includes(state.activeTab)) {
             state.activeTab = "home";
           }
           const savedLang = parsed.language || getSavedLang();
@@ -4075,6 +4947,8 @@
         if (stockModal) stockModal.classList.remove("open");
         state = createInitialState();
         state.language = preservedLang;
+        state.storyDone = true;
+        state.chosenStartCity = null;
         state.tutorialDone = false;
         saveLangChoice(preservedLang);
         saveGame();
@@ -4082,7 +4956,15 @@
         switchTab("home");
         renderAll();
         showToast(t("toastFreshStudio"), "info");
-        startTutorial();
+        openStartCityPicker();
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       // =========================================================================
@@ -4388,6 +5270,14 @@
                 nudgeStock(wb, 0.05);
                 state.marketNewsSpec = { key: "newsIntlEnter", vars: { name: wb.name, cityId: targetCity } };
                 state.marketNews = t("newsIntlEnter", { name: wb.name, city: getDistrictName(targetCity) });
+                pushNewsItem({
+                  tagType: "rival",
+                  tagKey: "newsTagRival",
+                  headlineKey: "newsIntlEnter",
+                  effectKey: "newsEffectRivalGeneric",
+                  vars: { name: wb.name, cityId: targetCity },
+                  breaking: true
+                });
                 showToast(t("toastIntlEnter", { name: wb.name, city: getDistrictName(targetCity) }), "bad");
               }
             }
@@ -4489,6 +5379,14 @@
           nudgeStock(rival, 0.03);
           state.marketNewsSpec = { key: "newsRivalSale", vars: { name: rival.name } };
           state.marketNews = t("newsRivalSale", { name: rival.name });
+          pushNewsItem({
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalGeneric",
+            effectKey: "newsEffectRivalGeneric",
+            vars: { textKey: "newsRivalSale", name: rival.name, cityId: state.activeCityId },
+            breaking: false
+          });
           showToast(t("toastRivalSale", { name: rival.name }), "bad");
           playSound("error");
         } else if (roll < 0.48) {
@@ -4498,6 +5396,14 @@
           nudgeStock(rival, 0.06);
           state.marketNewsSpec = { key: "newsRivalViral", vars: { name: rival.name, n: formatNum(boost) } };
           state.marketNews = t("newsRivalViral", { name: rival.name, n: formatNum(boost) });
+          pushNewsItem({
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalGeneric",
+            effectKey: "newsEffectRivalGeneric",
+            vars: { textKey: "newsRivalViral", name: rival.name, n: formatNum(boost), cityId: state.activeCityId },
+            breaking: false
+          });
           showToast(t("toastRivalViral", { name: rival.name, n: formatNum(boost) }), "bad");
         } else if (roll < 0.66) {
           // Rival smart price cut (undercuts slightly or cuts 20-40)
@@ -4506,6 +5412,14 @@
           nudgeStock(rival, 0.02);
           state.marketNewsSpec = { key: "newsRivalCut", vars: { name: rival.name, price: rival.price } };
           state.marketNews = t("newsRivalCut", { name: rival.name, price: rival.price });
+          pushNewsItem({
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalCut",
+            effectKey: "newsEffectRivalCut",
+            vars: { name: rival.name, price: rival.price, cityId: state.activeCityId },
+            breaking: false
+          });
           showToast(t("toastRivalCut", { name: rival.name, price: rival.price }), "info");
         } else if (roll < 0.80) {
           // Paid Ad Blitz: steals shoppers & slows player orders by 15%
@@ -4520,6 +5434,14 @@
           nudgeStock(rival, 0.045);
           state.marketNewsSpec = { key: "newsRivalAd", vars: { name: rival.name } };
           state.marketNews = t("newsRivalAd", { name: rival.name });
+          pushNewsItem({
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalGeneric",
+            effectKey: "newsEffectRivalGeneric",
+            vars: { textKey: "newsRivalAd", name: rival.name, cityId: state.activeCityId },
+            breaking: false
+          });
           showToast(t("toastRivalAd", { name: rival.name }), "bad");
           playSound("error");
         } else if (roll < 0.91) {
@@ -4530,6 +5452,14 @@
           nudgeStock(rival, 0.04);
           state.marketNewsSpec = { key: "newsRivalCopy", vars: { name: rival.name } };
           state.marketNews = t("newsRivalCopy", { name: rival.name });
+          pushNewsItem({
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalGeneric",
+            effectKey: "newsEffectRivalGeneric",
+            vars: { textKey: "newsRivalCopy", name: rival.name, cityId: state.activeCityId },
+            breaking: false
+          });
           showToast(t("toastRivalCopy", { name: rival.name, style: styleLabel }), "bad");
         } else {
           // Rival opens another branch & scales faster
@@ -4539,6 +5469,14 @@
           nudgeStock(rival, 0.075);
           state.marketNewsSpec = { key: "newsRivalExpand", vars: { name: rival.name } };
           state.marketNews = t("newsRivalExpand", { name: rival.name });
+          pushNewsItem({
+            tagType: "rival",
+            tagKey: "newsTagRival",
+            headlineKey: "newsHeadlineRivalGeneric",
+            effectKey: "newsEffectRivalGeneric",
+            vars: { textKey: "newsRivalExpand", name: rival.name, cityId: state.activeCityId },
+            breaking: false
+          });
           showToast(t("toastRivalExpand", { name: rival.name, n: rival.branchesCount }), "bad");
         }
 
@@ -4927,10 +5865,20 @@
         const salePenalty = (state.rivalSaleEvent && state.rivalSaleEvent.remainingSec > 0) ? 1.25 : 1.0;
         const adPenalty = (state.rivalAdEvent && state.rivalAdEvent.remainingSec > 0) ? 1.18 : 1.0;
 
-        const rawMin = CONFIG.BASE_ORDER_MIN_SEC * priceFactor * followerFactor * shareFactor * salePenalty * adPenalty;
-        const rawMax = CONFIG.BASE_ORDER_MAX_SEC * priceFactor * followerFactor * shareFactor * salePenalty * adPenalty;
-        const minS = Math.max(10, rawMin);
-        const maxS = Math.max(minS + 8, rawMax);
+        const dist = getDistrictConfig(state.activeCityId);
+        const cityDemandFactor = 1 / Math.max(0.75, dist.demandMult || 1.0);
+        const socialFactor = (state.socialTrendEffect && state.socialTrendEffect.remainingSec > 0)
+          ? (state.socialTrendEffect.kind === "hot" ? 0.78 : 1.26)
+          : 1.0;
+        const newsFactor = (state.newsDemandEffect && state.newsDemandEffect.remainingSec > 0)
+          ? (1 / Math.max(0.65, state.newsDemandEffect.mult || 1.0))
+          : 1.0;
+
+        const totalMult = priceFactor * followerFactor * shareFactor * salePenalty * adPenalty * cityDemandFactor * socialFactor * newsFactor;
+        const rawMin = CONFIG.BASE_ORDER_MIN_SEC * totalMult;
+        const rawMax = CONFIG.BASE_ORDER_MAX_SEC * totalMult;
+        const minS = Math.max(8, rawMin);
+        const maxS = Math.max(minS + 7, rawMax);
         return minS + Math.random() * (maxS - minS);
       }
 
@@ -5134,79 +6082,361 @@
       }
 
       // =========================================================================
-      // SOCIAL
+      // SOCIAL FEED, NEWS & NEW BRANDS
       // =========================================================================
-      function postSocialVideo(ideaId) {
-        const idea = CONFIG.VIDEO_IDEAS.find(v => v.id === ideaId);
-        if (!idea) return;
-        if (state.cash < idea.cost) {
-          showToast(t("toastNeedVideoCash", { cost: idea.cost }), "bad");
-          playSound("error");
-          return;
+      function pushNewsItem(item) {
+        if (!Array.isArray(state.newsFeed)) state.newsFeed = [];
+        state.newsFeed.unshift({
+          id: state.nextNewsId++,
+          tagType: item.tagType || "market",
+          tagKey: item.tagKey || "newsTagMarket",
+          headlineKey: item.headlineKey,
+          effectKey: item.effectKey,
+          vars: item.vars || {},
+          breaking: !!item.breaking
+        });
+        if (state.newsFeed.length > 24) {
+          state.newsFeed.length = 24;
+        }
+        if (state.activeTab !== "news") {
+          state.newsUnread = true;
+        }
+      }
+
+      function spawnNewRivalBrand() {
+        if (!Array.isArray(state.enteredNewBrandIds)) state.enteredNewBrandIds = [];
+        let spec = CONFIG.NEW_BRAND_POOL.find(b => state.enteredNewBrandIds.indexOf(b.id) === -1);
+        if (!spec) {
+          const extraIdx = state.enteredNewBrandIds.length + 1;
+          const dist = CONFIG.DISTRICTS[extraIdx % CONFIG.DISTRICTS.length];
+          const palette = [
+            { color: "#0f766e", accent: "#5eead4" },
+            { color: "#4338ca", accent: "#a5b4fc" },
+            { color: "#9f1239", accent: "#fda4af" },
+            { color: "#1d4ed8", accent: "#93c5fd" }
+          ][extraIdx % 4];
+          spec = {
+            id: "dyn_brand_" + extraIdx,
+            cityId: dist.id,
+            name: "Egypt Stitch " + extraIdx,
+            color: palette.color,
+            accent: palette.accent,
+            followers: 220 + extraIdx * 35,
+            price: 540 + (extraIdx % 3) * 40,
+            quality: 3.5,
+            sharePrice: 140 + extraIdx * 10
+          };
         }
 
-        state.cash -= idea.cost;
-        let gained = Math.floor(idea.minGain + Math.random() * (idea.maxGain - idea.minGain + 1));
-        const isViral = Math.random() < 0.10;
+        if (!state.cityRivals[spec.cityId]) state.cityRivals[spec.cityId] = [];
+        const newRival = {
+          id: spec.id,
+          cityId: spec.cityId,
+          isDynamic: true,
+          name: spec.name,
+          color: spec.color,
+          accent: spec.accent,
+          followers: Math.round(spec.followers * (1 + Math.min(1.0, (state.day - 1) * 0.08))),
+          price: spec.price,
+          quality: spec.quality,
+          plannedMoveIdx: Math.floor(Math.random() * CONFIG.RIVAL_MOVES.length),
+          plannedMove: CONFIG.RIVAL_MOVES[0],
+          spiedDay: 0,
+          branchesCount: 1,
+          adBoostDay: 0,
+          copiedStyle: null,
+          sharePrice: spec.sharePrice,
+          prevDayPrice: spec.sharePrice,
+          priceHistory: makeInitialHistory(spec.sharePrice)
+        };
+        newRival.plannedMove = CONFIG.RIVAL_MOVES[newRival.plannedMoveIdx];
+        state.cityRivals[spec.cityId].push(newRival);
+        state.enteredNewBrandIds.push(spec.id);
 
-        if (isViral) {
-          gained *= 5;
+        // New brand takes some customers from existing brands in that governorate
+        const br = state.branches[spec.cityId];
+        if (br && br.open && br.followers > 25) {
+          const taken = Math.max(3, Math.round(br.followers * 0.06));
+          br.followers = Math.max(20, br.followers - taken);
+          if (spec.cityId === state.activeCityId) {
+            state.followers = br.followers;
+          }
         }
 
-        state.followers += gained;
-        state.dayStats.followersGained += gained;
-        const br = getActiveBranch();
-        br.neglectedDays = 0;
-        br.managedToday = true;
-        syncActiveBranchFromState();
-        nudgeMyStock(isViral ? 0.05 : 0.015);
+        // New brand openings always appear first in News!
+        pushNewsItem({
+          tagType: "new-brand",
+          tagKey: "newsTagNewBrand",
+          headlineKey: "newsHeadlineNewBrand",
+          effectKey: "newsEffectNewBrand",
+          vars: { name: spec.name, cityId: spec.cityId },
+          breaking: true
+        });
+        state.marketNewsSpec = { key: "newsHeadlineNewBrand", vars: { name: spec.name, cityId: spec.cityId } };
+        state.marketNews = t("newsHeadlineNewBrand", { name: spec.name, city: getDistrictName(spec.cityId) });
 
-        state.socialStats.likes = Math.floor((isViral ? 4200 : 120) + state.followers * (isViral ? 4.5 : 1.3) + Math.random() * 140);
-        state.socialStats.comments = Math.floor(state.socialStats.likes * (0.08 + Math.random() * 0.06));
-        state.socialStats.videoId = idea.id;
-        state.socialStats.caption = idea.caption;
-
-        clearRivalSalePenalty("reasonVideo");
-        triggerSocialAnimation(isViral);
-
-        if (isViral) {
-          playSound("viral");
-          showToast(t("toastViralVideo", { n: formatNum(gained) }), "viral");
-          spawnOrder(true);
-          spawnOrder(true);
-          if (state.orders.length < CONFIG.MAX_ACTIVE_ORDERS) spawnOrder(true);
-        } else {
-          playSound("accept");
-          showToast(t("toastVideoPosted", { n: formatNum(gained) }), "info");
-        }
-
+        playSound("accept");
+        showToast(t("toastNewBrandEntered", { name: spec.name, city: getDistrictName(spec.cityId) }), "viral");
         checkRankChangeToast();
         saveGame();
         renderAll();
       }
 
-      function triggerSocialAnimation(isViral) {
-        const stage = document.getElementById("tiktokStage");
-        const heartsWrap = document.getElementById("floatingHearts");
-        if (stage) {
-          stage.classList.remove("posting", "viral");
-          void stage.offsetWidth;
-          stage.classList.add(isViral ? "viral" : "posting");
+      function tickNewBrands(dt) {
+        if (isGamePaused()) return;
+        state.nextNewBrandSec -= dt;
+        if (state.nextNewBrandSec <= 0) {
+          spawnNewRivalBrand();
+          state.nextNewBrandSec = 145 + Math.random() * 35;
         }
-        if (heartsWrap) {
-          const count = isViral ? 10 : 5;
-          for (let i = 0; i < count; i++) {
-            setTimeout(() => {
-              const span = document.createElement("span");
-              span.className = "float-heart";
-              span.textContent = isViral && i % 2 === 0 ? "🔥" : "❤️";
-              span.style.right = (Math.random() * 24) + "px";
-              heartsWrap.appendChild(span);
-              setTimeout(() => {
-                if (span.parentNode) span.parentNode.removeChild(span);
-              }, 1150);
-            }, i * 95);
+      }
+
+      function generateSocialPost() {
+        const handle = CONFIG.SOCIAL_HANDLES[Math.floor(Math.random() * CONFIG.SOCIAL_HANDLES.length)];
+        const avatarColor = CONFIG.AVATAR_COLORS[Math.floor(Math.random() * CONFIG.AVATAR_COLORS.length)];
+        const aboutMe = Math.random() < 0.62;
+
+        let post = null;
+        if (aboutMe) {
+          const myPrice = getEffectiveMyPrice();
+          const myRep = state.reputation;
+          const goodQual = myRep >= 3.3;
+          const badQual = myRep < 2.8;
+          const goodPrice = myPrice <= 650;
+          const highPrice = myPrice >= 760;
+
+          let isGood = true;
+          if (badQual || highPrice) {
+            isGood = Math.random() < 0.18;
+          } else if (goodQual && goodPrice) {
+            isGood = Math.random() < 0.90;
+          } else {
+            isGood = Math.random() < 0.68;
           }
+
+          const poolKey = isGood ? "socialVibeGood" : "socialVibeBad";
+          const tplArr = dict()[poolKey] || I18N.en[poolKey];
+          const tplIdx = Math.floor(Math.random() * tplArr.length);
+
+          let isTrending = false;
+          if (isGood && (goodQual || myPrice <= 580) && Math.random() < 0.28) {
+            isTrending = true;
+          } else if (!isGood && (badQual || highPrice) && Math.random() < 0.30) {
+            isTrending = true;
+          }
+
+          const baseHearts = isGood
+            ? Math.floor(95 + myRep * 48 + (goodPrice ? 90 : 20) + Math.random() * 140)
+            : Math.floor(14 + Math.random() * 55);
+          const hearts = isTrending && isGood ? Math.floor(baseHearts * 2.4 + 180) : baseHearts;
+          const comments = Math.max(4, Math.floor(hearts * (isGood ? 0.12 : 0.45) + Math.random() * 16));
+
+          post = {
+            id: state.nextSocialPostId++,
+            handle: handle,
+            avatarColor: avatarColor,
+            brandId: "me",
+            brandName: "VIBE",
+            brandColor: "#7a1f2b",
+            brandAccent: "#f5c443",
+            isMe: true,
+            sentiment: isGood ? "good" : "bad",
+            isTrending: isTrending,
+            tplKey: poolKey,
+            tplIdx: tplIdx,
+            priceSnap: myPrice,
+            hearts: hearts,
+            comments: comments,
+            liked: false
+          };
+
+          if (isTrending) {
+            if (isGood) {
+              const fGain = Math.floor(14 + Math.random() * 18);
+              state.followers += fGain;
+              state.dayStats.followersGained += fGain;
+              syncActiveBranchFromState();
+              state.socialTrendEffect = { kind: "hot", brandName: "VIBE", remainingSec: 70 };
+              nudgeMyStock(0.035);
+              clearRivalSalePenalty("reasonVideo");
+              showToast(t("toastSocialTrendUp"), "viral");
+              playSound("viral");
+            } else {
+              state.socialTrendEffect = { kind: "bad", brandName: "VIBE", remainingSec: 65 };
+              nudgeMyStock(-0.03);
+              showToast(t("toastSocialTrendDown"), "bad");
+              playSound("error");
+            }
+          }
+        } else {
+          const rivals = getActiveCityRivals(state.activeCityId);
+          const rival = rivals.length ? rivals[Math.floor(Math.random() * rivals.length)] : null;
+          if (!rival) return;
+          const isGood = rival.quality >= 3.3 && rival.price <= 720 ? Math.random() < 0.78 : Math.random() < 0.45;
+          const poolKey = isGood ? "socialRivalGood" : "socialRivalBad";
+          const tplArr = dict()[poolKey] || I18N.en[poolKey];
+          const tplIdx = Math.floor(Math.random() * tplArr.length);
+          const hearts = isGood ? Math.floor(70 + rival.quality * 32 + Math.random() * 120) : Math.floor(18 + Math.random() * 50);
+          const comments = Math.max(5, Math.floor(hearts * 0.14 + Math.random() * 12));
+
+          post = {
+            id: state.nextSocialPostId++,
+            handle: handle,
+            avatarColor: rival.color,
+            brandId: rival.id,
+            brandName: rival.name,
+            brandColor: rival.color,
+            brandAccent: rival.accent,
+            isMe: false,
+            sentiment: isGood ? "good" : "bad",
+            isTrending: false,
+            tplKey: poolKey,
+            tplIdx: tplIdx,
+            priceSnap: rival.price,
+            hearts: hearts,
+            comments: comments,
+            liked: false
+          };
+        }
+
+        if (post) {
+          if (!Array.isArray(state.socialPosts)) state.socialPosts = [];
+          state.socialPosts.unshift(post);
+          if (state.socialPosts.length > 18) state.socialPosts.length = 18;
+          saveGame();
+          if (state.activeTab === "social" || post.isTrending) {
+            renderSocialScreen();
+            renderHudAndNav();
+          }
+        }
+      }
+
+      function likeSocialPost(postId) {
+        const post = (state.socialPosts || []).find(p => p.id === postId);
+        if (!post) return;
+        post.liked = !post.liked;
+        post.hearts += post.liked ? 1 : -1;
+        if (post.liked && post.isMe && post.sentiment === "good" && !post.rewardedLike) {
+          post.rewardedLike = true;
+          state.followers += 1;
+          state.dayStats.followersGained += 1;
+          syncActiveBranchFromState();
+        }
+        playSound("accept");
+        saveGame();
+        renderSocialScreen();
+        renderHudAndNav();
+      }
+
+      function tickSocialFeed(dt) {
+        if (isGamePaused()) return;
+        if (state.socialTrendEffect && state.socialTrendEffect.remainingSec > 0) {
+          state.socialTrendEffect.remainingSec -= dt;
+          if (state.socialTrendEffect.remainingSec <= 0) {
+            state.socialTrendEffect = null;
+            if (state.activeTab === "social") renderSocialScreen();
+          }
+        }
+        state.nextSocialPostSec -= dt;
+        if (state.nextSocialPostSec <= 0) {
+          state.nextSocialPostSec = 24 + Math.random() * 14;
+          generateSocialPost();
+        }
+      }
+
+      function triggerNewsEvent() {
+        const roll = Math.random();
+        if (roll < 0.34) {
+          state.newsDemandEffect = {
+            headlineKey: "newsHeadlineOversized",
+            mult: 1.22,
+            kind: "hot",
+            remainingSec: 75
+          };
+          pushNewsItem({
+            tagType: "trend",
+            tagKey: "newsTagTrend",
+            headlineKey: "newsHeadlineOversized",
+            effectKey: "newsEffectOversized",
+            vars: {},
+            breaking: true
+          });
+          state.marketNewsSpec = { key: "newsHeadlineOversized", vars: {} };
+          state.marketNews = t("newsHeadlineOversized");
+          showToast(t("toastNewsOversized"), "viral");
+        } else if (roll < 0.64) {
+          const rivals = getActiveCityRivals(state.activeCityId);
+          if (rivals.length) {
+            const rival = rivals[Math.floor(Math.random() * rivals.length)];
+            rival.price = Math.max(380, rival.price - 40);
+            nudgeStock(rival, 0.025);
+            pushNewsItem({
+              tagType: "rival",
+              tagKey: "newsTagRival",
+              headlineKey: "newsHeadlineRivalCut",
+              effectKey: "newsEffectRivalCut",
+              vars: { name: rival.name, price: rival.price, cityId: state.activeCityId },
+              breaking: true
+            });
+            state.marketNewsSpec = { key: "newsRivalCut", vars: { name: rival.name, price: rival.price } };
+            state.marketNews = t("newsRivalCut", { name: rival.name, price: rival.price });
+            showToast(t("toastNewsRivalCut", { name: rival.name, price: rival.price }), "info");
+          }
+        } else if (roll < 0.84) {
+          state.newsDemandEffect = {
+            headlineKey: "newsHeadlineWinterChill",
+            mult: 1.18,
+            kind: "hot",
+            remainingSec: 70
+          };
+          pushNewsItem({
+            tagType: "trend",
+            tagKey: "newsTagTrend",
+            headlineKey: "newsHeadlineWinterChill",
+            effectKey: "newsEffectWinterChill",
+            vars: {},
+            breaking: false
+          });
+          state.marketNewsSpec = { key: "newsHeadlineWinterChill", vars: {} };
+          state.marketNews = t("newsHeadlineWinterChill");
+        } else {
+          state.newsDemandEffect = {
+            headlineKey: "newsHeadlineBudgetCrunch",
+            mult: 0.85,
+            kind: "cool",
+            remainingSec: 65
+          };
+          pushNewsItem({
+            tagType: "market",
+            tagKey: "newsTagMarket",
+            headlineKey: "newsHeadlineBudgetCrunch",
+            effectKey: "newsEffectBudgetCrunch",
+            vars: {},
+            breaking: false
+          });
+          state.marketNewsSpec = { key: "newsHeadlineBudgetCrunch", vars: {} };
+          state.marketNews = t("newsHeadlineBudgetCrunch");
+        }
+        saveGame();
+        renderNewsScreen();
+        renderHomeScreen();
+        renderHudAndNav();
+        if (state.activeTab === "rivals") renderRivalsScreen();
+      }
+
+      function tickNewsEvents(dt) {
+        if (isGamePaused()) return;
+        if (state.newsDemandEffect && state.newsDemandEffect.remainingSec > 0) {
+          state.newsDemandEffect.remainingSec -= dt;
+          if (state.newsDemandEffect.remainingSec <= 0) {
+            state.newsDemandEffect = null;
+            if (state.activeTab === "news") renderNewsScreen();
+          }
+        }
+        state.nextNewsEventSec -= dt;
+        if (state.nextNewsEventSec <= 0) {
+          state.nextNewsEventSec = 48 + Math.random() * 24;
+          triggerNewsEvent();
         }
       }
 
@@ -5304,8 +6534,9 @@
           }
 
           // Check non-HQ open branches for neglect / failure
+          const hqCity = getHqCityId();
           CONFIG.DISTRICTS.forEach(dist => {
-            if (dist.id === "cairo") return;
+            if (dist.id === hqCity) return;
             const br = state.branches[dist.id];
             if (!br || !br.open) return;
 
@@ -5319,9 +6550,9 @@
               br.failed = true;
               br.neglectedDays = 0;
               if (state.activeCityId === dist.id) {
-                state.activeCityId = "cairo";
-                state.followers = state.branches.cairo.followers;
-                state.reputation = state.branches.cairo.reputation;
+                state.activeCityId = hqCity;
+                state.followers = state.branches[hqCity].followers;
+                state.reputation = state.branches[hqCity].reputation;
               }
               nudgeMyStock(-0.05);
               state.marketNewsSpec = { key: "newsBranchFailed", vars: { cityId: dist.id } };
@@ -5397,6 +6628,7 @@
         renderOrdersScreen();
         renderDesignScreen();
         renderSocialScreen();
+        renderNewsScreen();
         renderRivalsScreen();
         renderMarketScreen();
         renderUpgradesScreen();
@@ -5429,6 +6661,8 @@
           (state.rivalAdEvent && state.rivalAdEvent.remainingSec > 0)
         );
         document.getElementById("rivalsNavDot").style.display = rivalAlertActive ? "block" : "none";
+        const newsDot = document.getElementById("newsNavDot");
+        if (newsDot) newsDot.style.display = state.newsUnread ? "block" : "none";
 
         let canBuyNextUpgrade = false;
         for (let i = 0; i < CONFIG.UPGRADES.length; i++) {
@@ -5676,57 +6910,210 @@
       }
 
       function renderSocialScreen() {
-        const prod = state.launchedProduct;
-        const c = CONFIG.COLORS[prod.color];
-        document.getElementById("socialHoodieBody").setAttribute("fill", c.hex);
-        const logoEl = document.getElementById("socialHoodieLogo");
-        const accent = (prod.color === "cream" || prod.color === "white") ? "#7a1f2b" : "#f5c443";
-        logoEl.textContent = "VIBE";
-        if (prod.logo === "OUTLINE") {
-          logoEl.setAttribute("fill", "none");
-          logoEl.setAttribute("stroke", accent);
-          logoEl.setAttribute("stroke-width", "1.6");
-          logoEl.removeAttribute("transform");
-          logoEl.setAttribute("font-style", "normal");
-        } else if (prod.logo === "STREET") {
-          logoEl.setAttribute("fill", (prod.color === "cream" || prod.color === "white") ? "#18181c" : "#fff7eb");
-          logoEl.setAttribute("stroke", accent);
-          logoEl.setAttribute("stroke-width", "0.8");
-          logoEl.setAttribute("transform", "rotate(-6 110 120)");
-          logoEl.setAttribute("font-style", "italic");
-        } else {
-          logoEl.setAttribute("fill", accent);
-          logoEl.removeAttribute("stroke");
-          logoEl.removeAttribute("transform");
-          logoEl.setAttribute("font-style", "normal");
-        }
+        const listEl = document.getElementById("socialFeedList");
+        if (!listEl) return;
 
         document.getElementById("socialFollowersChip").textContent = formatNum(state.followers) + " " + t("followersWord");
-        document.getElementById("socialLikes").textContent = formatNum(state.socialStats.likes);
-        document.getElementById("socialComments").textContent = formatNum(state.socialStats.comments);
-        document.getElementById("socialCaption").textContent = getSocialCaptionDisplay();
 
-        const container = document.getElementById("videoIdeasList");
-        container.innerHTML = "";
-        CONFIG.VIDEO_IDEAS.forEach(idea => {
-          const canAfford = state.cash >= idea.cost;
-          const vLoc = dict().videos[idea.id] || idea;
+        const banner = document.getElementById("socialTrendBanner");
+        const trendText = document.getElementById("socialTrendText");
+        const badge = document.getElementById("socialSentimentBadge");
+        const trend = state.socialTrendEffect;
+        if (trend && trend.remainingSec > 0) {
+          if (trend.kind === "hot") {
+            banner.classList.remove("bad");
+            trendText.textContent = t("socialTrendHot", { name: trend.brandName });
+            badge.textContent = t("socialBadgeHot");
+            badge.style.color = "var(--gold)";
+          } else {
+            banner.classList.add("bad");
+            trendText.textContent = t("socialTrendBad");
+            badge.textContent = t("socialBadgeBad");
+            badge.style.color = "var(--red)";
+          }
+        } else {
+          banner.classList.remove("bad");
+          trendText.textContent = t("socialTrendNeutral");
+          badge.textContent = t("socialBadgeSteady");
+          badge.style.color = "var(--cream-soft)";
+        }
+
+        listEl.innerHTML = "";
+        (state.socialPosts || []).forEach(post => {
+          const tplArr = dict()[post.tplKey] || I18N.en[post.tplKey] || [""];
+          let bodyText = tplArr[post.tplIdx % tplArr.length] || "";
+          bodyText = bodyText
+            .replace(/\{brand\}/g, post.brandName)
+            .replace(/\{price\}/g, formatNum(post.priceSnap || 550));
+
           const card = document.createElement("div");
-          card.className = "video-idea-card";
+          card.className = "social-post-card" +
+            (post.isMe ? " is-me" : "") +
+            (post.isTrending && post.sentiment === "good" ? " is-trending" : "") +
+            (post.sentiment === "bad" ? " is-angry" : "");
+
+          let statusPill = "";
+          if (post.isTrending && post.sentiment === "good") {
+            statusPill = '<span class="rival-tag you">' + t("trendingPostTag") + '</span>';
+          } else if (post.sentiment === "bad") {
+            statusPill = '<span class="rival-tag">' + t("angryPostTag") + '</span>';
+          }
+
+          const initial = (post.handle || "@u").replace("@", "").charAt(0).toUpperCase();
           card.innerHTML =
-            '<div class="video-idea-info">' +
-              '<span class="video-idea-title">' + vLoc.title + '</span>' +
-              '<span class="video-idea-meta">' + t("videoMeta", { min: idea.minGain, max: idea.maxGain, cost: idea.cost }) + '</span>' +
+            '<div class="social-post-head">' +
+              '<div class="social-post-user">' +
+                '<div class="social-avatar" style="background:' + post.avatarColor + '">' + escapeHtml(initial) + '</div>' +
+                '<span class="social-username">' + escapeHtml(post.handle) + '</span>' +
+                '<span class="social-brand-tag" style="background:' + post.brandColor + ';border-color:' + post.brandAccent + ';">' + escapeHtml(post.brandName) + '</span>' +
+              '</div>' +
+              statusPill +
             '</div>' +
-            '<button class="btn btn-gold btn-post-video" data-idea="' + idea.id + '"' + (canAfford ? '' : ' disabled') + ' style="min-width:112px;">' + t("postVideoCardBtn") + '</button>';
-          container.appendChild(card);
+            '<div class="social-post-text">' + escapeHtml(bodyText) + '</div>' +
+            '<div class="social-post-foot">' +
+              '<div class="social-counts">' +
+                '<button class="social-like-btn' + (post.liked ? ' liked' : '') + '" data-post-id="' + post.id + '">❤️ ' + formatNum(post.hearts) + '</button>' +
+                '<span>💬 ' + formatNum(post.comments) + '</span>' +
+              '</div>' +
+              '<span style="opacity:0.75;">' + t("justNow") + '</span>' +
+            '</div>';
+
+          listEl.appendChild(card);
         });
+      }
+
+      function renderNewsScreen() {
+        const listEl = document.getElementById("newsList");
+        if (!listEl) return;
+
+        const eff = state.newsDemandEffect;
+        const summaryEl = document.getElementById("newsDemandSummary");
+        const badgeEl = document.getElementById("newsDemandBadge");
+        if (eff && eff.remainingSec > 0) {
+          const hl = t(eff.headlineKey);
+          if (eff.kind === "hot") {
+            summaryEl.textContent = t("newsDemandHot", { headline: hl });
+            badgeEl.textContent = t("newsDemandBadgeHot");
+            badgeEl.className = "news-tag new-brand";
+          } else {
+            summaryEl.textContent = t("newsDemandCool", { headline: hl });
+            badgeEl.textContent = t("newsDemandBadgeCool");
+            badgeEl.className = "news-tag rival";
+          }
+        } else {
+          summaryEl.textContent = t("newsDemandNormal");
+          badgeEl.textContent = t("newsDemandBadgeNormal");
+          badgeEl.className = "news-tag";
+        }
+
+        listEl.innerHTML = "";
+        (state.newsFeed || []).forEach(item => {
+          const v = Object.assign({}, item.vars || {});
+          if (v.cityId) v.city = getDistrictName(v.cityId);
+          if (v.textKey) v.text = t(v.textKey, v);
+
+          const headline = t(item.headlineKey, v);
+          const effectText = t(item.effectKey, v);
+          const tagClass = item.tagType === "new-brand" ? "new-brand" : (item.tagType === "rival" ? "rival" : "");
+
+          const card = document.createElement("div");
+          card.className = "news-card" + (item.breaking ? " breaking" : "");
+          card.innerHTML =
+            '<div class="news-card-top">' +
+              '<span class="news-tag ' + tagClass + '">' + escapeHtml(t(item.tagKey)) + '</span>' +
+              '<span style="font-size:10.5px;font-weight:800;color:var(--cream-soft);opacity:0.8;">' + escapeHtml(v.city || "") + '</span>' +
+            '</div>' +
+            '<div class="news-headline">' + escapeHtml(headline) + '</div>' +
+            '<div class="news-effect">' + escapeHtml(effectText) + '</div>';
+
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderEgyptMap() {
+        const container = document.getElementById("egyptMapContainer");
+        if (!container) return;
+
+        let totalBrands = getOpenBranchCount() > 0 ? 1 : 0;
+        CONFIG.DISTRICTS.forEach(d => {
+          totalBrands += getActiveCityRivals(d.id).length;
+        });
+        const countLabel = document.getElementById("mapBrandsCountLabel");
+        if (countLabel) {
+          countLabel.textContent = t("mapGovernoratesCount", { n: totalBrands });
+        }
+
+        const isAr = getLang() === "ar";
+        const dotsSvgParts = [];
+
+        CONFIG.DISTRICTS.forEach(dist => {
+          const br = state.branches && state.branches[dist.id];
+          const hasVibe = !!(br && br.open);
+          const rivals = getActiveCityRivals(dist.id);
+          const dynamicBrands = rivals.filter(r => r.isDynamic);
+          const staticBrands = rivals.filter(r => !r.isDynamic);
+
+          // Governorate node ring
+          dotsSvgParts.push(
+            '<circle cx="' + dist.mapX + '" cy="' + dist.mapY + '" r="7" fill="rgba(255,247,235,0.08)" stroke="rgba(245,196,67,0.45)" stroke-width="1.2"/>'
+          );
+
+          // Static rivals tiny colored dots around hub
+          staticBrands.forEach((sr, idx) => {
+            const ang = ((idx + 1) / (staticBrands.length + 1)) * Math.PI * 1.4 - 0.5;
+            const sx = Math.max(14, Math.min(306, dist.mapX + Math.cos(ang) * 14));
+            const sy = Math.max(14, Math.min(186, dist.mapY + Math.sin(ang) * 12));
+            dotsSvgParts.push(
+              '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="3.2" fill="' + sr.accent + '" stroke="' + sr.color + '" stroke-width="1.2"/>'
+            );
+          });
+
+          // VIBE Branch Gold Dot
+          if (hasVibe) {
+            const vx = dist.mapX - 4;
+            const vy = dist.mapY - 3;
+            dotsSvgParts.push(
+              '<circle cx="' + vx + '" cy="' + vy + '" r="5.5" fill="#f5c443" stroke="#ffffff" stroke-width="1.6"/>' +
+              '<text x="' + (vx - 8) + '" y="' + (vy - 7) + '" text-anchor="middle" font-size="8.5" font-weight="900" fill="#f5c443" stroke="#120c0f" stroke-width="2.4" paint-order="stroke">VIBE</text>'
+            );
+          }
+
+          // Newly entered rival brands: colored dot with brand name!
+          dynamicBrands.forEach((db, idx) => {
+            const dxOffset = (idx % 2 === 0 ? 18 : -20) + idx * 4;
+            const dyOffset = -10 - Math.floor(idx / 2) * 14;
+            const bx = Math.max(28, Math.min(286, dist.mapX + dxOffset));
+            const by = Math.max(20, Math.min(176, dist.mapY + dyOffset));
+            dotsSvgParts.push(
+              '<line x1="' + dist.mapX + '" y1="' + dist.mapY + '" x2="' + bx + '" y2="' + by + '" stroke="' + db.accent + '" stroke-width="1" stroke-dasharray="2,2" opacity="0.65"/>' +
+              '<circle cx="' + bx + '" cy="' + by + '" r="4.6" fill="' + db.accent + '" stroke="#ffffff" stroke-width="1.2"/>' +
+              '<text x="' + bx + '" y="' + (by - 7) + '" text-anchor="middle" font-size="8.2" font-weight="900" fill="' + db.accent + '" stroke="#120c0f" stroke-width="2.5" paint-order="stroke">' + escapeHtml(db.name) + '</text>'
+            );
+          });
+
+          // Governorate Label
+          const labelY = dist.mapY + 19;
+          dotsSvgParts.push(
+            '<text x="' + dist.mapX + '" y="' + labelY + '" text-anchor="middle" font-size="' + (isAr ? '9' : '8.5') + '" font-weight="800" fill="#fff7eb" stroke="#120c0f" stroke-width="2.5" paint-order="stroke">' + escapeHtml(getDistrictName(dist.id)) + '</text>'
+          );
+        });
+
+        container.innerHTML =
+          '<svg class="egypt-map-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="190" fill="#130d10"/>' +
+            '<path d="M0 0 H320 V34 Q245 48 180 32 Q110 20 0 42 Z" fill="#113147" opacity="0.9"/>' +
+            '<path d="M272 52 L320 42 V190 H282 L262 110 Z" fill="#113147" opacity="0.75"/>' +
+            '<path d="M18 42 Q105 24 185 35 Q245 46 286 38 L266 86 L296 176 L34 176 L14 96 Z" fill="#3a1922" stroke="#f5c443" stroke-opacity="0.45" stroke-width="1.6"/>' +
+            '<path d="M174 186 Q165 138 168 96 Q142 62 96 42 M168 96 Q188 66 206 46 M168 96 Q220 72 266 42" fill="none" stroke="#2c7a8c" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>' +
+            dotsSvgParts.join("") +
+          '</svg>';
       }
 
       function renderBranchesGrid() {
         const grid = document.getElementById("branchesGrid");
         if (!grid) return;
         grid.innerHTML = "";
+        const hqCity = getHqCityId();
 
         document.getElementById("branchesSummaryLabel").textContent = t("branchesSummary", {
           open: getOpenBranchCount(),
@@ -5747,14 +7134,14 @@
           let pillHtml = "";
           if (isFailed) {
             pillHtml = '<span class="branch-status-pill warn">' + t("branchFailedBadge") + '</span>';
-          } else if (isOpen && br.neglectedDays > 0 && dist.id !== "cairo") {
+          } else if (isOpen && br.neglectedDays > 0 && dist.id !== hqCity) {
             pillHtml = '<span class="branch-status-pill warn">' + t("branchWarnText", { days: br.neglectedDays }) + '</span>';
           } else if (isActive) {
             pillHtml = '<span class="branch-status-pill">' + t("branchActiveBtn") + '</span>';
           }
 
           let metaText = "";
-          if (dist.id === "cairo") {
+          if (dist.id === hqCity) {
             metaText = t("branchHqText", { followers: formatNum(isActive ? state.followers : br.followers) });
           } else if (isOpen) {
             metaText = formatNum(isActive ? state.followers : br.followers) + " " + t("followersWord") + " · " + t("branchDailyCost", { cost: formatNum(dailyCost) });
@@ -5786,6 +7173,7 @@
       }
 
       function renderRivalsScreen() {
+        renderEgyptMap();
         renderBranchesGrid();
         document.getElementById("rivalsCityMarketTitle").textContent = t("cityMarketTitle", { city: getDistrictName(state.activeCityId) });
 
@@ -6128,6 +7516,10 @@
 
       function switchTab(tabName) {
         state.activeTab = tabName;
+        if (tabName === "news" && state.newsUnread) {
+          state.newsUnread = false;
+          renderHudAndNav();
+        }
         document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
         const target = document.getElementById("screen-" + tabName);
         if (target) target.classList.add("active");
@@ -6250,6 +7642,112 @@
         renderAll();
       }
 
+      // =========================================================================
+      // STORY INTRO & STARTING GOVERNORATE ENGINE
+      // =========================================================================
+      function renderStoryCard(animateFade) {
+        const cards = dict().storyCards || I18N.en.storyCards;
+        if (storyStepIdx >= cards.length) {
+          finishStory();
+          return;
+        }
+        const stage = document.getElementById("storyTextStage");
+        const textEl = document.getElementById("storyText");
+        const stepEl = document.getElementById("storyStepCounter");
+        const nextBtn = document.getElementById("btnStoryNext");
+        const skipBtn = document.getElementById("btnStorySkip");
+        const dots = document.querySelectorAll("#storyDots .story-dot");
+
+        const applyCardContent = () => {
+          textEl.textContent = cards[storyStepIdx];
+          stepEl.textContent = (storyStepIdx + 1) + " / " + cards.length;
+          skipBtn.textContent = t("skipBtn");
+          nextBtn.textContent = storyStepIdx === cards.length - 1
+            ? t("storyStartMissionBtn")
+            : t("nextBtn");
+          dots.forEach((d, idx) => d.classList.toggle("active", idx === storyStepIdx));
+        };
+
+        if (animateFade && stage) {
+          stage.classList.add("fading");
+          setTimeout(() => {
+            applyCardContent();
+            stage.classList.remove("fading");
+          }, 190);
+        } else {
+          if (stage) stage.classList.remove("fading");
+          applyCardContent();
+        }
+      }
+
+      function startStory(isReplay) {
+        storyReplayMode = !!isReplay;
+        storyStepIdx = 0;
+        document.getElementById("storyOverlay").classList.add("open");
+        renderStoryCard(false);
+      }
+
+      function finishStory() {
+        document.getElementById("storyOverlay").classList.remove("open");
+        if (storyReplayMode) {
+          storyReplayMode = false;
+          return;
+        }
+        state.storyDone = true;
+        saveGame();
+        if (!state.chosenStartCity) {
+          openStartCityPicker();
+        } else if (!state.tutorialDone) {
+          startTutorial();
+        }
+      }
+
+      function openStartCityPicker() {
+        const list = document.getElementById("startCityList");
+        if (!list) return;
+        document.getElementById("startCityTitle").textContent = t("startCityTitle");
+        document.getElementById("startCitySub").textContent = t("startCitySub");
+        list.innerHTML = "";
+
+        CONFIG.DISTRICTS.forEach(dist => {
+          const btn = document.createElement("button");
+          btn.className = "city-choice-btn";
+          btn.setAttribute("data-start-city", dist.id);
+          btn.innerHTML =
+            '<div>' +
+              '<div class="city-choice-title">' + escapeHtml(getDistrictName(dist.id)) + '</div>' +
+              '<div class="city-choice-meta">' + escapeHtml(t("cityChoiceMeta", { size: t(dist.sizeKey), rivals: dist.rivals.length })) + '</div>' +
+            '</div>' +
+            '<span class="city-choice-pill">' + escapeHtml(t("cityStartPill")) + '</span>';
+          list.appendChild(btn);
+        });
+
+        document.getElementById("startCityOverlay").classList.add("open");
+      }
+
+      function chooseStartingCity(cityId) {
+        const dist = getDistrictConfig(cityId);
+        state.chosenStartCity = dist.id;
+        state.activeCityId = dist.id;
+        state.marketCityId = dist.id;
+        state.branches = createDefaultBranches(dist.id);
+        state.rivals = state.cityRivals[dist.id] || state.cityRivals.cairo;
+        state.followers = state.branches[dist.id].followers;
+        state.reputation = state.branches[dist.id].reputation;
+        state.lastRank = getMyRankAndShare().myRank;
+        state.newsFeed = createStarterNewsFeed(dist.id);
+
+        document.getElementById("startCityOverlay").classList.remove("open");
+        playSound("viral");
+        showToast(t("toastStartCityPicked", { city: getDistrictName(dist.id) }), "viral");
+        saveGame();
+        renderAll();
+
+        if (!state.tutorialDone) {
+          startTutorial();
+        }
+      }
+
       function selectLanguage(lang, fromInitialScreen) {
         const cleanLang = lang === "ar" ? "ar" : "en";
         state.language = cleanLang;
@@ -6260,11 +7758,23 @@
 
         if (fromInitialScreen) {
           document.getElementById("languageOverlay").classList.remove("open");
-          if (!state.tutorialDone) {
+          if (!state.storyDone) {
+            startStory(false);
+          } else if (!state.chosenStartCity) {
+            openStartCityPicker();
+          } else if (!state.tutorialDone) {
             startTutorial();
           }
-        } else if (tutorialActive) {
-          renderTutorialStep();
+        } else {
+          if (document.getElementById("storyOverlay").classList.contains("open")) {
+            renderStoryCard(false);
+          }
+          if (document.getElementById("startCityOverlay").classList.contains("open")) {
+            openStartCityPicker();
+          }
+          if (tutorialActive) {
+            renderTutorialStep();
+          }
         }
       }
 
@@ -6308,10 +7818,31 @@
           saveGame();
           renderHudAndNav();
         });
+        document.getElementById("btnSettingsReplayStory").addEventListener("click", () => {
+          playSound("accept");
+          document.getElementById("settingsModal").classList.remove("open");
+          startStory(true);
+        });
         document.getElementById("btnSettingsReplayTut").addEventListener("click", () => {
           playSound("accept");
           document.getElementById("settingsModal").classList.remove("open");
           startTutorial();
+        });
+
+        document.getElementById("btnStoryNext").addEventListener("click", () => {
+          playSound("accept");
+          storyStepIdx += 1;
+          renderStoryCard(true);
+        });
+        document.getElementById("btnStorySkip").addEventListener("click", () => {
+          playSound("accept");
+          finishStory();
+        });
+        document.getElementById("startCityList").addEventListener("click", e => {
+          const btn = e.target.closest(".city-choice-btn");
+          if (!btn) return;
+          const cityId = btn.getAttribute("data-start-city");
+          if (cityId) chooseStartingCity(cityId);
         });
 
         document.getElementById("btnChooseEn").addEventListener("click", () => {
@@ -6341,6 +7872,10 @@
         document.getElementById("btnHomeGoOrders").addEventListener("click", () => switchTab("orders"));
         document.getElementById("btnHomeGoSocial").addEventListener("click", () => switchTab("social"));
         document.getElementById("btnHomeGoRivals").addEventListener("click", () => switchTab("rivals"));
+        document.getElementById("homeMarketNews").addEventListener("click", () => {
+          playSound("accept");
+          switchTab("news");
+        });
 
         document.getElementById("btnResetAsk").addEventListener("click", () => {
           document.getElementById("resetConfirmModal").classList.add("open");
@@ -6401,10 +7936,11 @@
           renderAll();
         });
 
-        document.getElementById("videoIdeasList").addEventListener("click", e => {
-          const btn = e.target.closest(".btn-post-video");
-          if (!btn || btn.disabled) return;
-          postSocialVideo(btn.getAttribute("data-idea"));
+        document.getElementById("socialFeedList").addEventListener("click", e => {
+          const btn = e.target.closest(".social-like-btn");
+          if (!btn) return;
+          const postId = parseInt(btn.getAttribute("data-post-id"), 10);
+          if (!isNaN(postId)) likeSocialPost(postId);
         });
 
         document.getElementById("btnPriceWar").addEventListener("click", startPriceWar);
@@ -6492,7 +8028,7 @@
           const snapshot =
             "Game snapshot for VIBE (Egyptian streetwear hoodie brand): " +
             "Day " + state.day + " (" + tier.name + ", total daily cost " + (tier.rent + getTotalBranchesDailyCost()) + " EGP/day), " +
-            "Active City: " + state.activeCityId + " (" + getOpenBranchCount() + "/4 branches open), " +
+            "Active City: " + state.activeCityId + " (" + getOpenBranchCount() + "/" + CONFIG.DISTRICTS.length + " branches open), " +
             "Cash " + Math.round(state.cash) + " EGP (Stock Portfolio: " + Math.round(getPortfolioValue()) + " EGP, VIBE share: " + (state.myStock ? state.myStock.price : 100) + " EGP), " +
             "Reputation " + state.reputation.toFixed(1) + "/5 stars, " +
             "Followers " + state.followers + ", " +
@@ -6611,6 +8147,15 @@
         });
 
         window.__vibeBackPress = function () {
+          if (document.getElementById("storyOverlay").classList.contains("open")) {
+            if (storyReplayMode) {
+              finishStory();
+            }
+            return true;
+          }
+          if (document.getElementById("startCityOverlay").classList.contains("open")) {
+            return true;
+          }
           if (tutorialActive) {
             finishTutorial();
             return true;
@@ -6662,6 +8207,10 @@
 
       if (!state.language) {
         document.getElementById("languageOverlay").classList.add("open");
+      } else if (!state.storyDone) {
+        startStory(false);
+      } else if (!state.chosenStartCity) {
+        openStartCityPicker();
       } else if (!state.tutorialDone) {
         startTutorial();
       }
@@ -6674,6 +8223,9 @@
         tickPrinting(dt);
         tickOrders(dt);
         tickRivals(dt);
+        tickSocialFeed(dt);
+        tickNewsEvents(dt);
+        tickNewBrands(dt);
         tickMarketPrices(dt);
         tickPassiveBranches(dt);
         tickOwnShop(dt);
