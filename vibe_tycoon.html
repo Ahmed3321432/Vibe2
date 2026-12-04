@@ -1244,6 +1244,12 @@
     .branch-card.closed {
       border-color: #3a232a;
       background: linear-gradient(160deg, #1d1417 0%, #130d10 100%);
+      opacity: 0.72;
+    }
+
+    .branch-card.closed.next-unlock {
+      border-color: rgba(245, 196, 67, 0.5);
+      opacity: 0.88;
     }
 
     .branch-head {
@@ -1267,6 +1273,12 @@
       background: rgba(245, 196, 67, 0.2);
       border: 1px solid var(--gold);
       color: var(--gold);
+    }
+
+    .branch-status-pill.locked-price {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(245, 196, 67, 0.42);
+      color: var(--cream-soft);
     }
 
     .branch-status-pill.warn {
@@ -1723,6 +1735,121 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* === IN-GAME HELPER TIP CARD === */
+    .helper-layer {
+      position: absolute;
+      top: calc(8px + var(--safe-top));
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 54;
+    }
+
+    .helper-card {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 448px;
+      background: linear-gradient(155deg, #421422 0%, #1d1015 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 9px 11px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+      pointer-events: auto;
+      animation: toastIn 0.22s ease-out;
+    }
+
+    .helper-card.open {
+      display: flex;
+    }
+
+    .helper-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--burgundy-light) 0%, var(--burgundy-dark) 100%);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .helper-text {
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--cream);
+    }
+
+    .helper-gotit-btn {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      border-radius: 12px;
+    }
+
+    .helper-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(24, 14, 18, 0.72);
+      border: 1.5px solid rgba(245, 196, 67, 0.35);
+    }
+
+    .helper-setting-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--cream);
+    }
+
+    .helper-switch {
+      width: 50px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(245, 196, 67, 0.5);
+      background: #3d141c;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .helper-switch.on {
+      background: linear-gradient(180deg, #ffe07d 0%, var(--gold) 70%);
+      border-color: #fff2b2;
+      justify-content: flex-end;
+    }
+
+    .helper-switch-thumb {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--cream);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .helper-switch.on .helper-switch-thumb {
+      background: #210c12;
+    }
+
     /* === MODALS (DAY SUMMARY & RESET CONFIRM) === */
     .modal-backdrop {
       position: absolute;
@@ -2006,7 +2133,7 @@
       border-radius: 16px;
     }
 
-    /* === FORCED INTERACTIVE TUTORIAL === */
+    /* === GUIDED TUTORIAL (PART A CARDS + PART B REAL SCREEN TOUR) === */
     .tutorial-overlay {
       position: absolute;
       top: 0;
@@ -2025,25 +2152,29 @@
 
     .tutorial-blocker-pane {
       position: absolute;
-      background: rgba(8, 5, 7, 0.8);
+      background: rgba(8, 5, 7, 0.78);
       pointer-events: auto;
       z-index: 94;
       display: none;
       touch-action: none;
     }
 
+    .tutorial-blocker-pane.fullscreen-bg {
+      background: linear-gradient(170deg, #58131f 0%, #220f15 55%, #110b0e 100%);
+    }
+
     .tutorial-spotlight {
       position: absolute;
       border-radius: 16px;
       border: 3px solid var(--gold);
-      box-shadow: 0 0 22px rgba(245, 196, 67, 0.7), inset 0 0 8px rgba(245, 196, 67, 0.25);
-      pointer-events: none;
+      box-shadow: 0 0 22px rgba(245, 196, 67, 0.75), inset 0 0 8px rgba(245, 196, 67, 0.25);
+      pointer-events: auto;
       z-index: 95;
-      transition: top 0.18s ease, left 0.18s ease, width 0.18s ease, height 0.18s ease;
+      transition: top 0.16s ease, left 0.16s ease, width 0.16s ease, height 0.16s ease;
     }
 
     .tutorial-spotlight.pulse {
-      animation: tutPulseGlow 0.38s ease-out;
+      animation: tutPulseGlow 0.36s ease-out;
     }
 
     @keyframes tutPulseGlow {
@@ -2055,19 +2186,35 @@
       position: absolute;
       left: 14px;
       right: 14px;
-      max-width: 390px;
+      max-width: 380px;
       margin: 0 auto;
       background: linear-gradient(170deg, #32161e 0%, #150e11 100%);
       border: 2.5px solid var(--gold);
       border-radius: 20px;
-      padding: 14px 15px;
+      padding: 13px 15px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.86);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       z-index: 96;
       pointer-events: auto;
-      transition: top 0.18s ease;
+      transition: top 0.16s ease;
+    }
+
+    .tutorial-box.fullscreen-card {
+      padding: 22px 18px;
+      gap: 14px;
+      border-width: 3px;
+      border-radius: 24px;
+    }
+
+    .tutorial-box.fullscreen-card .tutorial-title {
+      font-size: 18px;
+    }
+
+    .tutorial-box.fullscreen-card .tutorial-body {
+      font-size: 14.5px;
+      line-height: 1.55;
     }
 
     .tutorial-arrow {
@@ -2119,19 +2266,8 @@
       margin: 0;
       font-size: 13px;
       font-weight: 700;
-      line-height: 1.48;
+      line-height: 1.45;
       color: var(--cream);
-    }
-
-    .tutorial-tap-cue {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--gold);
-      background: rgba(245, 196, 67, 0.12);
-      border: 1px dashed rgba(245, 196, 67, 0.55);
-      border-radius: 10px;
-      padding: 6px 10px;
-      text-align: center;
     }
 
     .tutorial-actions {
@@ -2143,7 +2279,7 @@
     }
 
     .tutorial-actions .btn {
-      min-height: 42px;
+      min-height: 44px;
       flex: 1;
     }
 
@@ -2170,6 +2306,72 @@
 
     .story-overlay.open {
       display: flex;
+    }
+
+    /* === AD-BLOCKER FULL-SCREEN OVERLAY === */
+    .adblock-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: transparent;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      z-index: 120;
+    }
+
+    .adblock-overlay.pending {
+      display: flex;
+    }
+
+    .adblock-overlay.pending .adblock-card {
+      display: none;
+    }
+
+    .adblock-overlay.open {
+      display: flex;
+      background: linear-gradient(170deg, #58131f 0%, #220f15 55%, #110b0e 100%);
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .adblock-card {
+      width: 100%;
+      max-width: 365px;
+      background: linear-gradient(175deg, #32161f 0%, #160f12 100%);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .adblock-icon-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--burgundy-light) 0%, var(--burgundy-dark) 100%);
+      border: 2.5px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .adblock-msg {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.5;
+      color: var(--cream);
     }
 
     .story-card {
@@ -2303,29 +2505,32 @@
     }
 
     .start-city-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       overflow-y: auto;
-      padding-right: 2px;
+      max-height: 56vh;
+      padding: 2px;
     }
 
     .city-choice-btn {
       width: 100%;
       background: linear-gradient(160deg, #331821 0%, #191014 100%);
-      border: 1.5px solid rgba(245, 196, 67, 0.45);
-      border-radius: 16px;
-      padding: 11px 13px;
+      border: 1.5px solid rgba(245, 196, 67, 0.35);
+      border-radius: 15px;
+      padding: 10px 10px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 7px;
       text-align: start;
       color: var(--cream);
       font-family: inherit;
       cursor: pointer;
+      opacity: 0.78;
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
     .city-choice-btn:active {
@@ -2333,29 +2538,44 @@
       border-color: var(--gold);
     }
 
+    .city-choice-btn.selected {
+      border: 2px solid var(--gold);
+      background: linear-gradient(155deg, #541a29 0%, #241218 100%);
+      opacity: 1;
+      box-shadow: 0 0 14px rgba(245, 196, 67, 0.28), 0 3px 0 rgba(0, 0, 0, 0.45);
+    }
+
     .city-choice-title {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 900;
       color: var(--gold);
+      line-height: 1.2;
     }
 
     .city-choice-meta {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--cream-soft);
-      margin-top: 2px;
+      margin-top: 3px;
+      line-height: 1.25;
     }
 
     .city-choice-pill {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 900;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(245, 196, 67, 0.16);
-      border: 1px solid var(--gold);
+      background: rgba(245, 196, 67, 0.14);
+      border: 1px solid rgba(245, 196, 67, 0.65);
       color: var(--gold);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .city-choice-btn.selected .city-choice-pill {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #210c12;
     }
 
     /* === EGYPT MAP, SOCIAL FEED & NEWS === */
@@ -2793,6 +3013,58 @@
       gap: 10px;
       box-shadow: var(--shadow-pop);
     }
+
+    .upgrade-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .upgrade-segments {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .upgrade-seg {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: #3d141c;
+      border: 1px solid #662330;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .upgrade-seg.filled {
+      background: linear-gradient(180deg, #ffe07d 0%, var(--gold) 65%, var(--gold-dark) 100%);
+      border-color: #fff2b2;
+      box-shadow: 0 0 6px rgba(245, 196, 67, 0.35);
+    }
+
+    .upgrade-progress-text {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cream-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .upgrade-progress-text.maxed {
+      color: var(--gold);
+    }
+
+    .btn-maxed:disabled {
+      opacity: 0.8;
+      filter: none;
+      background: linear-gradient(180deg, #4b1822 0%, #310e15 100%);
+      color: var(--gold);
+      border-color: rgba(245, 196, 67, 0.65);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
   </style>
 </head>
 <body>
@@ -2835,6 +3107,15 @@
 
     <!-- TOAST LAYER -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- IN-GAME HELPER TIP LAYER -->
+    <div class="helper-layer" id="helperLayer" aria-live="polite">
+      <div class="helper-card" id="helperCard" role="status">
+        <div class="helper-avatar" aria-hidden="true">V</div>
+        <p class="helper-text" id="helperTipText"></p>
+        <button type="button" class="btn btn-gold btn-sm helper-gotit-btn" id="btnHelperGotIt">Got it</button>
+      </div>
+    </div>
 
     <!-- MAIN SCREENS -->
     <main class="main-viewport">
@@ -3052,12 +3333,10 @@
           </div>
         </div>
 
-        <div class="ad-reward-card" id="watchAdCard" style="display:none;">
+        <div class="ad-reward-card" id="watchAdCard">
           <div style="min-width:0;flex:1;">
             <div class="section-title" style="margin:0 0 2px 0;" data-i18n="watchAdTitle">Ad Rewards</div>
-            <div style="font-size:11.5px;font-weight:700;color:var(--cream-soft);line-height:1.3;" id="watchAdSub" data-i18n="watchAdDesc">
-              Watch a quick promo ad to earn +250 EGP & +10 followers!
-            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--cream-soft);line-height:1.3;" id="watchAdSub"></div>
           </div>
           <button class="btn btn-gold" id="btnWatchAd" style="min-width:122px;min-height:44px;font-size:12px;">Watch ad</button>
         </div>
@@ -3413,6 +3692,15 @@
       </div>
     </div>
 
+    <!-- AD REWARD EARNED MODAL -->
+    <div class="modal-backdrop" id="adRewardModal">
+      <div class="modal-card">
+        <h2 class="modal-title" id="adRewardModalTitle">Reward earned!</h2>
+        <p id="adRewardModalBody" style="margin:0;font-size:14px;color:var(--cream);font-weight:800;line-height:1.45;text-align:center;"></p>
+        <button class="btn btn-gold" id="btnAdRewardOk">OK</button>
+      </div>
+    </div>
+
     <!-- GEMINI AI ADVISOR MODAL -->
     <div class="modal-backdrop" id="aiAdvisorModal">
       <div class="modal-card ai-modal-card">
@@ -3492,6 +3780,12 @@
         <button class="btn btn-burgundy" id="btnSettingsReplayStory">Replay story</button>
         <button class="btn btn-burgundy" id="btnSettingsReplayTut">Replay Tutorial</button>
         <button class="btn btn-ghost" id="btnSettingsSound">Sound: ON</button>
+        <div class="helper-setting-row">
+          <span class="helper-setting-label" id="settingsHelperLabel">Helper tips</span>
+          <button type="button" class="helper-switch on" id="btnSettingsHelper" role="switch" aria-checked="true" aria-label="Helper tips">
+            <span class="helper-switch-thumb"></span>
+          </button>
+        </div>
         <button class="btn btn-gold" id="btnSettingsClose">CLOSE</button>
       </div>
     </div>
@@ -3503,6 +3797,17 @@
         <h1 class="lang-title">Choose your language<br>اختر لغتك</h1>
         <button class="btn btn-gold lang-big-btn" id="btnChooseEn">English</button>
         <button class="btn btn-burgundy lang-big-btn" id="btnChooseAr" style="border-color:var(--gold);color:var(--gold);">العربية</button>
+      </div>
+    </div>
+
+    <!-- AD-BLOCKER FULL-SCREEN OVERLAY -->
+    <div class="adblock-overlay pending" id="adBlockerOverlay" role="dialog" aria-modal="true" aria-labelledby="adBlockMsg">
+      <div class="adblock-card">
+        <div class="adblock-icon-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+        </div>
+        <p class="adblock-msg" id="adBlockMsg">Please turn off your ad-blocking DNS or ad blocker to play</p>
+        <button type="button" class="btn btn-gold" id="btnAdBlockRetry" style="width:100%;min-height:48px;">Try again</button>
       </div>
     </div>
 
@@ -3530,16 +3835,19 @@
 
     <!-- STARTING GOVERNORATE PICKER -->
     <div class="start-city-overlay" id="startCityOverlay">
-      <div class="start-city-card">
-        <h2 class="modal-title" id="startCityTitle">Pick Your Starting Governorate</h2>
+      <div class="start-city-card" id="startCityCard">
+        <h2 class="modal-title" id="startCityTitle">Choose your starting governorate</h2>
         <p id="startCitySub" style="margin:0;font-size:12px;color:var(--cream-soft);font-weight:700;line-height:1.4;text-align:center;">
           Big cities have more customers and stronger rivals. Choose where VIBE opens its first branch!
         </p>
         <div class="start-city-list" id="startCityList"></div>
+        <button class="btn btn-gold" id="btnConfirmStartCity" disabled style="width:100%;min-height:48px;">
+          Select a governorate
+        </button>
       </div>
     </div>
 
-    <!-- FORCED INTERACTIVE TUTORIAL OVERLAY -->
+    <!-- GUIDED TUTORIAL OVERLAY -->
     <div class="tutorial-overlay" id="tutorialOverlay">
       <div class="tutorial-blocker-pane" id="tutBlockFull"></div>
       <div class="tutorial-blocker-pane" id="tutBlockTop"></div>
@@ -3550,14 +3858,13 @@
       <div class="tutorial-box" id="tutorialBox">
         <div class="tutorial-arrow top" id="tutorialArrow"></div>
         <div class="tutorial-header">
-          <h3 class="tutorial-title" id="tutorialTitle">Welcome to VIBE!</h3>
-          <span class="tutorial-step-pill" id="tutorialStepCounter">Step 1 of 10</span>
+          <h3 class="tutorial-title" id="tutorialTitle">Welcome to VIBE</h3>
+          <span class="tutorial-step-pill" id="tutorialStepCounter">Step 1 of 14</span>
         </div>
         <p class="tutorial-body" id="tutorialBody"></p>
-        <div class="tutorial-tap-cue" id="tutorialTapCue" style="display:none;"></div>
         <div class="tutorial-actions" id="tutorialActions">
           <button class="btn btn-ghost" id="btnTutSkip">Skip</button>
-          <button class="btn btn-gold" id="btnTutNext">Start</button>
+          <button class="btn btn-gold" id="btnTutNext">Next</button>
         </div>
       </div>
     </div>
@@ -3570,6 +3877,7 @@
       // =========================================================================
       // CONFIG
       // =========================================================================
+      const REWARD_COINS = 5000;
       const CONFIG = {
         SAVE_KEY: "vibe_tycoon_save_v1",
         DAY_DURATION_SEC: 180,
@@ -3604,16 +3912,16 @@
           { id: "viral_challenge", title: "Viral Challenge", baseCost: 1100, minGain: 650, maxGain: 1200, flopChance: 0.32, cooldownSec: 30 }
         ],
         SHOP_ITEMS: [
-          { id: "stickers", price: 500, icon: "stickers", ratingBoost: 0.1, followersBoost: 15, salesPct: 2 },
-          { id: "flyers", price: 850, icon: "flyers", ratingBoost: 0.1, followersBoost: 30, salesPct: 3 },
-          { id: "packaging", price: 1300, icon: "box", ratingBoost: 0.2, followersBoost: 45, salesPct: 4 },
-          { id: "hangtags", price: 1900, icon: "tag", ratingBoost: 0.2, followersBoost: 70, salesPct: 5 },
-          { id: "photokit", price: 2700, icon: "camera", ratingBoost: 0.3, followersBoost: 110, salesPct: 7 },
-          { id: "popupbooth", price: 3800, icon: "booth", ratingBoost: 0.3, followersBoost: 165, salesPct: 9 },
-          { id: "influencerseed", price: 5000, icon: "gift", ratingBoost: 0.4, followersBoost: 240, salesPct: 11 },
-          { id: "billboard", price: 6500, icon: "billboard", ratingBoost: 0.4, followersBoost: 340, salesPct: 14 },
-          { id: "ambassador", price: 8200, icon: "crown", ratingBoost: 0.5, followersBoost: 480, salesPct: 17 },
-          { id: "flagshipdisplay", price: 10000, icon: "shop", ratingBoost: 0.6, followersBoost: 700, salesPct: 22 }
+          { id: "stickers", price: 500, icon: "stickers", ratingBoost: 0.1, followersBoost: 15, salesPct: 2, maxLevel: 5 },
+          { id: "flyers", price: 850, icon: "flyers", ratingBoost: 0.1, followersBoost: 30, salesPct: 3, maxLevel: 5 },
+          { id: "packaging", price: 1300, icon: "box", ratingBoost: 0.2, followersBoost: 45, salesPct: 4, maxLevel: 5 },
+          { id: "hangtags", price: 1900, icon: "tag", ratingBoost: 0.2, followersBoost: 70, salesPct: 5, maxLevel: 5 },
+          { id: "photokit", price: 2700, icon: "camera", ratingBoost: 0.3, followersBoost: 110, salesPct: 7, maxLevel: 5 },
+          { id: "popupbooth", price: 3800, icon: "booth", ratingBoost: 0.3, followersBoost: 165, salesPct: 9, maxLevel: 5 },
+          { id: "influencerseed", price: 5000, icon: "gift", ratingBoost: 0.4, followersBoost: 240, salesPct: 11, maxLevel: 5 },
+          { id: "billboard", price: 6500, icon: "billboard", ratingBoost: 0.4, followersBoost: 340, salesPct: 14, maxLevel: 5 },
+          { id: "ambassador", price: 8200, icon: "crown", ratingBoost: 0.5, followersBoost: 480, salesPct: 17, maxLevel: 5 },
+          { id: "flagshipdisplay", price: 10000, icon: "shop", ratingBoost: 0.6, followersBoost: 700, salesPct: 22, maxLevel: 5 }
         ],
         VIDEO_IDEAS: [
           { id: "unboxing", title: "Unboxing", cost: 50, minGain: 60, maxGain: 100, caption: "Unboxing our heaviest Egyptian cotton hoodie! 📦🔥" },
@@ -3621,10 +3929,10 @@
           { id: "street", title: "Street Shoot", cost: 100, minGain: 150, maxGain: 250, caption: "Downtown Cairo fit check in the new VIBE drop 🇪🇬👑" }
         ],
         UPGRADES: [
-          { id: "printer", name: "Better Printer", price: 7000, desc: "Printing becomes instant (0s).", icon: "printer" },
-          { id: "bulk", name: "Bulk Blanks", price: 15000, desc: "Blank cost locks at 140 EGP.", icon: "box" },
-          { id: "bike", name: "Delivery Motorbike", price: 32000, desc: "Order timers last twice as long.", icon: "bike" },
-          { id: "shop", name: "Own Shop", price: 75000, desc: "One automatic sale every 30s at your price.", icon: "shop" }
+          { id: "printer", name: "Better Printer", price: 7000, desc: "Printing becomes instant (0s).", icon: "printer", maxLevel: 1 },
+          { id: "bulk", name: "Bulk Blanks", price: 15000, desc: "Blank cost locks at 140 EGP.", icon: "box", maxLevel: 1 },
+          { id: "bike", name: "Delivery Motorbike", price: 32000, desc: "Order timers last twice as long.", icon: "bike", maxLevel: 1 },
+          { id: "shop", name: "Own Shop", price: 75000, desc: "One automatic sale every 30s at your price.", icon: "shop", maxLevel: 1 }
         ],
         MILESTONES: [
           { name: "Street Stall", revenue: 0, rent: 40 },
@@ -3955,6 +4263,37 @@
           ownedBtn: "OWNED",
           lockedBtn: "LOCKED",
           buyBtnHtml: "BUY<br>{price}",
+          upgradeMaxedLabel: "Maxed out",
+          upgradeMaxBtn: "MAX",
+          adBlockMsg: "Please turn off your ad-blocking DNS or ad blocker to play",
+          adBlockRetryBtn: "Try again",
+          adBlockCheckingBtn: "Checking...",
+          helperGotItBtn: "Got it",
+          helperSettingLabel: "Helper tips",
+          helperOrderReady: "New order ({qty})! Open {makeTab} and tap {deliverBtn} to earn {total} EGP.",
+          helperOrderReadyHere: "New order ({qty})! Tap {deliverBtn} to earn {total} EGP.",
+          helperOrderPrint: "New order ({qty})! Open {makeTab}, tap {printBtn}, then tap {deliverBtn}.",
+          helperOrderBuyBlanks: "New order needs {qty} hoodie(s), but you need blanks! Open {makeTab} and tap {blanksBtn}.",
+          helperOrderNeedBlanksCash: "New order ({qty}), but you need {cost} EGP for {blanksBtn} in {makeTab}!",
+          helperOrderNeedBlanksRescue: "Out of blanks and cash! Open {makeTab} and tap {rescueBtn} for +200 EGP.",
+          helperOrderNeedInkCash: "New order ({qty})! You need {cost} EGP to tap {printBtn} in {makeTab}.",
+          helperAffordBranch: "You have enough EGP! Open {mapTab} to unlock {city} for {cost} EGP.",
+          helperAffordUpgrade: "You can afford {name} ({cost} EGP)! Open {shopTab} to upgrade VIBE.",
+          helperIdleDeliver: "Orders are ready! Open {makeTab} and tap {deliverBtn} before timers run out.",
+          helperIdlePrintOrder: "Customers are waiting! Open {makeTab} and tap {printBtn} to make hoodies.",
+          helperIdleVideo: "Grow faster! Open {videosTab} and post a {videoTitle} for more followers.",
+          helperIdleStockUp: "Stay ready! Open {makeTab} and tap {printBtn} to stock up hoodies.",
+          helperIdleCheck: "Keep VIBE growing! Check {makeTab} for orders and print fresh hoodies.",
+          helperRivalAlert: "{name} is growing strong! Post in {videosTab} or launch a Price War in {mapTab}.",
+          helperNewsHotAlert: "Breaking news boosted demand! Open {makeTab} and print hoodies fast.",
+          helperNewsCoolAlert: "Market news alert! Check {newsTab} and post in {videosTab} or adjust price in {designTab}.",
+          helperStockCrashAlert: "Stock market dip! Check {stockTab} for lower rival share prices.",
+          helperGoalMilestone: "Day {day} goal: Reach {target} EGP total sales!",
+          helperGoalBranch: "Day {day} goal: Save {cost} EGP to unlock {city}!",
+          helperGoalRank: "Day {day} goal: Beat rivals and reach #1 in {city}!",
+          helperLevelGoalMilestone: "Brand Level {level}! Goal: Reach {target} EGP total sales!",
+          helperLevelGoalBranch: "Brand Level {level}! Next goal: Save {cost} EGP for {city}!",
+          helperLevelGoalRank: "Brand Level {level}! Next goal: Reach #1 in {city}!",
           brandMilestones: "Brand Milestones",
           navHome: "HOME",
           navOrders: "MAKE",
@@ -4011,6 +4350,7 @@
           branchSwitchBtn: "MANAGE",
           branchOpenBtn: "OPEN · {cost}",
           branchReopenBtn: "REOPEN · {cost}",
+          branchLockedPriceBadge: "🔒 {cost} EGP",
           toastUnlockPrevBranch: "Unlock {city} first (cheapest remaining)!",
           branchDailyCost: "{cost} EGP/day (Rent+Staff)",
           branchHqText: "HQ · {followers} followers",
@@ -4131,13 +4471,18 @@
             "Now it's your mission: build the brand and make it succeed. Beat the rivals, grow your shops, and survive the market."
           ],
           storyStartMissionBtn: "Start your mission",
-          startCityTitle: "Pick Your Starting Governorate",
+          startCityTitle: "Choose your starting governorate",
           startCitySub: "Big cities bring more customers, but more rival brands already compete there.",
           sizeHuge: "Huge City",
           sizeLarge: "Large City",
           sizeMedium: "Medium City",
           cityChoiceMeta: "{size} · {rivals} rival brands",
-          cityStartPill: "START HERE",
+          cityStartPill: "FREE · START",
+          citySelectedPill: "✓ SELECTED",
+          startCityPickBtnPlaceholder: "Select a governorate",
+          startCityConfirmBtn: "Start with {city}",
+          tutChosenCityTitle: "Your Starting Branch: {city}",
+          tutChosenCityBody: "VIBE opened its first free branch in {city}! Unlock the other 11 governorates on the Map as your brand grows.",
           toastStartCityPicked: "VIBE HQ opened in {city}!",
           egyptMapTitle: "Egypt Brand Map",
           mapLegendYou: "Gold = VIBE Branch",
@@ -4294,187 +4639,128 @@
           },
           toastShopItemBought: "Bought {name}!",
           watchAdTitle: "Ad Rewards",
-          watchAdDesc: "Watch a short reward ad for +250 EGP cash & +10 followers!",
+          watchAdDesc: "Watch a short reward ad to earn +{n} coins!",
           watchAdBtn: "Watch ad",
-          watchAdReadyBtn: "Watch ad (+250)",
+          watchAdReadyBtn: "Watch ad +{n}",
           watchAdWaitBtn: "Ad in {sec}s",
-          toastAdReward: "Ad reward claimed! +250 EGP & +10 followers!",
+          toastAdReward: "Reward earned! +{n} coins",
+          adRewardModalTitle: "Reward earned!",
+          adRewardModalBody: "You earned {n} coins",
+          okBtn: "OK",
           tutStepLabel: "Step {n} of {total}",
-          tutTapHighlightedCue: "Tap the highlighted item to continue",
-          tutStartBtn: "Start",
-          tutContinueBtn: "Continue",
           tutFinishBtn: "Start playing",
           tutorial: [
             {
-              key: "welcome",
-              stepNum: 1,
+              key: "intro_brand",
+              part: "intro",
               tab: "home",
               target: null,
-              fullBlock: true,
-              nextLabelKey: "tutStartBtn",
-              title: "Welcome to VIBE Tycoon!",
-              body: "Build your Egyptian hoodie brand from scratch! Design drops, print & deliver orders, post videos, and climb to Rank #1 across Egypt."
+              title: "Run VIBE Brand",
+              body: "You run a hoodie brand called VIBE. Make hoodies and sell them to customers across Egypt."
             },
             {
-              key: "pick_city",
-              stepNum: 2,
-              openStartCity: true,
-              target: "#startCityList .city-choice-btn[data-start-city='cairo']",
-              replayTab: "rivals",
-              replayTarget: "#branchesGrid .branch-card.active-city",
-              waitFor: "city_picked",
-              title: "Pick Your Starting Governorate",
-              body: "Tap the highlighted Cairo card to open VIBE's first branch! Larger cities bring more shoppers but stronger rivals."
-            },
-            {
-              key: "open_orders_make",
-              stepNum: 3,
+              key: "intro_grow",
+              part: "intro",
               tab: "home",
-              target: "#nav-orders",
-              waitFor: "tab:orders",
-              title: "Make and Sell Hoodies",
-              body: "Tap MAKE in the bottom bar to open your Print Station and receive customer orders."
+              target: null,
+              title: "Grow & Expand",
+              body: "Grow from a small stall into a famous brand, upgrade your studio, and expand to other governorates."
             },
             {
-              key: "print_hoodie",
-              stepNum: 3,
+              key: "intro_win",
+              part: "intro",
+              tab: "home",
+              target: null,
+              title: "Beat Rivals & Win",
+              body: "Beat rival clothing brands in your market and win by making VIBE the #1 brand in Egypt!"
+            },
+            {
+              key: "tour_hud",
+              part: "tour",
+              tab: "home",
+              target: ".hud-pills",
+              title: "Money & Followers",
+              body: "Shows your cash, brand star rating, and followers."
+            },
+            {
+              key: "tour_make",
+              part: "tour",
               tab: "orders",
               target: "#btnPrintOne",
-              waitFor: "printed_one",
               title: "Make Hoodies",
-              body: "Tap PRINT (20 EGP) to press a hoodie from your blank stock and trigger your first customer order!"
+              body: "Tap here to print blank hoodies for customer orders."
             },
             {
-              key: "deliver_first_order",
-              stepNum: 3,
+              key: "tour_orders",
+              part: "tour",
               tab: "orders",
-              target: "#ordersList .order-bubble",
-              waitFor: "delivered_order",
-              title: "Deliver Your First Order",
-              body: "An order just came in! Once printing finishes, tap Accept & Deliver inside the customer chat to earn your cash."
+              target: "#ordersList",
+              title: "Orders",
+              body: "Customer orders arrive here so you can deliver them for cash."
             },
             {
-              key: "open_shop",
-              stepNum: 4,
-              target: "#nav-upgrades",
-              waitFor: "tab:upgrades",
-              title: "Visit the Shop",
-              body: "Great sale! Now tap SHOP at the bottom right to buy brand items and studio upgrades."
-            },
-            {
-              key: "buy_shop_item",
-              stepNum: 4,
+              key: "tour_shop",
+              part: "tour",
               tab: "upgrades",
-              target: "#shopItemsList .shop-item-card:first-child .btn-buy-shop-item",
-              waitFor: "shop_bought",
-              title: "Buy an Item in Shop",
-              body: "Tap BUY on the highlighted item using your cash to boost VIBE's reputation and followers."
+              target: "#nav-upgrades",
+              title: "Shop",
+              body: "Buy store items and upgrades to grow VIBE faster."
             },
             {
-              key: "open_videos",
-              stepNum: 5,
+              key: "tour_videos",
+              part: "tour",
+              tab: "videos",
               target: "#nav-videos",
-              waitFor: "tab:videos",
-              title: "Brand Videos",
-              body: "Tap VIDEOS to promote your hoodie drops and grow your followers."
+              title: "Videos",
+              body: "Post brand videos to attract new followers and boost demand."
             },
             {
-              key: "post_quick_reel",
-              stepNum: 5,
-              tab: "videos",
-              target: "#videoTypesList .btn-post-brand-video[data-video-id='quick_reel']",
-              waitFor: "posted_video",
-              title: "Post a Quick Reel",
-              body: "Tap POST on Quick Reel! Notice how video prices scale up as your Brand Level grows."
-            },
-            {
-              key: "see_video_perf",
-              stepNum: 5,
-              tab: "videos",
-              target: "#videoPerfCard",
-              nextLabelKey: "tutContinueBtn",
-              title: "Video Performance",
-              body: "Here are your views, likes, comments, and new followers! Followers bring faster orders, and quality + fair prices earn bigger results."
-            },
-            {
-              key: "open_social",
-              stepNum: 6,
-              target: "#nav-social",
-              waitFor: "tab:social",
-              title: "Social Feed",
-              body: "Tap FEED to read live posts from customers reviewing VIBE and rival brands."
-            },
-            {
-              key: "tap_social_post",
-              stepNum: 6,
-              tab: "social",
-              target: "#socialFeedList .social-post-card:first-child",
-              waitFor: "tapped_social",
-              title: "Read Customer Comments",
-              body: "Read what shoppers are saying about quality & pricing, then tap this highlighted customer comment to engage!"
-            },
-            {
-              key: "open_stock",
-              stepNum: 7,
-              target: "#nav-market",
-              waitFor: "tab:market",
-              title: "Stock Market",
-              body: "Tap STOCK to trade shares in Egyptian & global clothing brands."
-            },
-            {
-              key: "pick_stock_brand",
-              stepNum: 7,
-              tab: "market",
-              target: "#marketLocalList .stock-card:not(.is-me)",
-              waitFor: "stock_modal_open",
-              title: "Inspect a Brand Share",
-              body: "Tap the highlighted local rival brand to view its share chart and trade."
-            },
-            {
-              key: "buy_one_share",
-              stepNum: 7,
-              tab: "market",
-              target: "#btnStockBuy1",
-              waitFor: "bought_share",
-              title: "Buy 1 Share",
-              body: "Tap Buy 1 to invest in a share of this rival brand."
-            },
-            {
-              key: "stock_warning",
-              stepNum: 7,
-              tab: "market",
-              target: null,
-              fullBlock: true,
-              closeStockModal: true,
-              nextLabelKey: "tutContinueBtn",
-              title: "Market Risk Warning",
-              body: "Nice trade! Remember: share prices rise and fall with sales, events, and price wars — market crashes can hurt your portfolio value!"
-            },
-            {
-              key: "open_map",
-              stepNum: 8,
-              target: "#nav-rivals",
-              waitFor: "tab:rivals",
-              title: "Egypt Brand Map",
-              body: "Tap MAP to see VIBE's gold dot, rival brands in your governorate, and expansion options."
-            },
-            {
-              key: "open_news",
-              stepNum: 8,
+              key: "tour_map",
+              part: "tour",
               tab: "rivals",
+              target: "#nav-rivals",
+              title: "Map",
+              body: "Watch rival brands across Egypt and unlock new governorates."
+            },
+            {
+              key: "tour_stock",
+              part: "tour",
+              tab: "market",
+              target: "#nav-market",
+              title: "Stock Market",
+              body: "Track brand share prices and trade rival shares."
+            },
+            {
+              key: "tour_news",
+              part: "tour",
+              tab: "news",
               target: "#nav-news",
-              waitFor: "tab:news",
-              title: "Rivals & Market News",
-              body: "Rivals appear on the map! Now tap NEWS to see new brand openings, fashion trends, and rival price cuts."
+              title: "News",
+              body: "Read market trends, rival moves, and new brand openings."
+            },
+            {
+              key: "tour_social",
+              part: "tour",
+              tab: "social",
+              target: "#nav-social",
+              title: "Social Feed",
+              body: "See customer posts and reviews about VIBE and rival brands."
+            },
+            {
+              key: "tour_watch_ad",
+              part: "tour",
+              tab: "orders",
+              target: "#btnWatchAd",
+              title: "Watch Ad",
+              body: "Watch a short rewarded ad when available to earn bonus cash."
             },
             {
               key: "finish",
-              stepNum: 9,
-              tab: "news",
+              part: "finish",
+              tab: "home",
               target: null,
-              fullBlock: true,
               nextLabelKey: "tutFinishBtn",
-              title: "Tutorial Complete!",
+              title: "You Are Ready!",
               body: "You are ready. Make VIBE the biggest brand in Egypt!"
             }
           ]
@@ -4562,6 +4848,37 @@
           ownedBtn: "مملوك",
           lockedBtn: "مقفول",
           buyBtnHtml: "شراء<br>{price}",
+          upgradeMaxedLabel: "الحد الأقصى",
+          upgradeMaxBtn: "مكتمل",
+          adBlockMsg: "يُرجى إيقاف DNS حجب الإعلانات أو مانع الإعلانات للعب",
+          adBlockRetryBtn: "حاول مرة أخرى",
+          adBlockCheckingBtn: "جاري التحقق...",
+          helperGotItBtn: "فهمت",
+          helperSettingLabel: "نصائح المساعد",
+          helperOrderReady: "طلب جديد ({qty})! افتح {makeTab} واضغط {deliverBtn} لربح {total} ج.م.",
+          helperOrderReadyHere: "طلب جديد ({qty})! اضغط {deliverBtn} لربح {total} ج.م.",
+          helperOrderPrint: "طلب جديد ({qty})! افتح {makeTab}، اضغط {printBtn}، ثم {deliverBtn}.",
+          helperOrderBuyBlanks: "طلب جديد يحتاج {qty} هودي ولا توجد خامات! افتح {makeTab} واضغط {blanksBtn}.",
+          helperOrderNeedBlanksCash: "طلب جديد ({qty}) وتحتاج {cost} ج.م لشراء {blanksBtn} في {makeTab}!",
+          helperOrderNeedBlanksRescue: "نفد المخزون والكاش! افتح {makeTab} واضغط {rescueBtn} (+٢٠٠ ج.م).",
+          helperOrderNeedInkCash: "طلب جديد ({qty})! تحتاج {cost} ج.م للضغط على {printBtn} في {makeTab}.",
+          helperAffordBranch: "معك كاش كافٍ! افتح {mapTab} لفتح {city} مقابل {cost} ج.م.",
+          helperAffordUpgrade: "يمكنك شراء {name} ({cost} ج.م)! افتح {shopTab} لتطوير VIBE.",
+          helperIdleDeliver: "طلبات جاهزة! افتح {makeTab} واضغط {deliverBtn} قبل انتهاء الوقت.",
+          helperIdlePrintOrder: "العملاء ينتظرون! افتح {makeTab} واضغط {printBtn} لتجهيز الهوديز.",
+          helperIdleVideo: "كبّر البراند! افتح {videosTab} وانشر {videoTitle} لزيادة المتابعين.",
+          helperIdleStockUp: "كن مستعدًا! افتح {makeTab} واضغط {printBtn} لتجهيز مخزون هوديز.",
+          helperIdleCheck: "استمر بالتقدم! تفقد {makeTab} للطلبات واطبع هوديز جديدة.",
+          helperRivalAlert: "{name} ينمو بقوة! انشر في {videosTab} أو فعّل حرب أسعار في {mapTab}.",
+          helperNewsHotAlert: "الأخبار العاجلة رفعت الطلب! افتح {makeTab} واطبع هوديز بسرعة.",
+          helperNewsCoolAlert: "تنبيه أخبار السوق! تفقد {newsTab} وانشر في {videosTab} أو عدّل السعر في {designTab}.",
+          helperStockCrashAlert: "هبوط في البورصة! تفقد {stockTab} لفرص شراء أسهم المنافسين بسعر أقل.",
+          helperGoalMilestone: "هدف اليوم {day}: الوصول إلى {target} ج.م إجمالي مبيعات!",
+          helperGoalBranch: "هدف اليوم {day}: جمع {cost} ج.م لفتح {city}!",
+          helperGoalRank: "هدف اليوم {day}: التفوق على المنافسين والوصول للمركز #١ في {city}!",
+          helperLevelGoalMilestone: "مستوى البراند {level}! الهدف: الوصول إلى {target} ج.م مبيعات!",
+          helperLevelGoalBranch: "مستوى البراند {level}! الهدف التالي: جمع {cost} ج.م لفتح {city}!",
+          helperLevelGoalRank: "مستوى البراند {level}! الهدف التالي: المركز #١ في {city}!",
           brandMilestones: "مراحل نمو البراند",
           navHome: "الرئيسية",
           navOrders: "التصنيع",
@@ -4618,6 +4935,7 @@
           branchSwitchBtn: "إدارة",
           branchOpenBtn: "فتح · {cost}",
           branchReopenBtn: "إعادة فتح · {cost}",
+          branchLockedPriceBadge: "🔒 {cost} ج.م",
           toastUnlockPrevBranch: "افتح محافظة {city} (الأرخص) أولاً!",
           branchDailyCost: "{cost} ج.م/يوم (إيجار+طاقم)",
           branchHqText: "المقر · {followers} متابع",
@@ -4744,7 +5062,12 @@
           sizeLarge: "مدينة كبيرة",
           sizeMedium: "مدينة متوسطة",
           cityChoiceMeta: "{size} · {rivals} براندات منافسة",
-          cityStartPill: "ابدأ هنا",
+          cityStartPill: "مجاني · البداية",
+          citySelectedPill: "✓ تم الاختيار",
+          startCityPickBtnPlaceholder: "اختر محافظة أولاً",
+          startCityConfirmBtn: "ابدأ في {city}",
+          tutChosenCityTitle: "محافظة البداية: {city}",
+          tutChosenCityBody: "افتتحت VIBE فرعها الأول مجانًا في {city}! يمكنك فتح الـ ١١ محافظة الأخرى من الخريطة مع نمو البراند.",
           toastStartCityPicked: "تم افتتاح مقر VIBE في {city}!",
           egyptMapTitle: "خريطة براندات مصر",
           mapLegendYou: "ذهبي = فرع VIBE",
@@ -4901,188 +5224,129 @@
           },
           toastShopItemBought: "تم شراء {name}!",
           watchAdTitle: "مكافآت الإعلانات",
-          watchAdDesc: "شاهد إعلانًا قصيرًا واحصل على +٢٥٠ ج.م و+١٠ متابعين!",
+          watchAdDesc: "شاهد إعلانًا قصيرًا واحصل على +{n} عملة!",
           watchAdBtn: "مشاهدة إعلان",
-          watchAdReadyBtn: "شاهد إعلان (+٢٥٠)",
+          watchAdReadyBtn: "شاهد إعلان +{n}",
           watchAdWaitBtn: "متاح بعد {sec}ث",
-          toastAdReward: "تمت المكافأة! +٢٥٠ ج.م و+١٠ متابعين!",
+          toastAdReward: "تم استلام المكافأة! +{n} عملة",
+          adRewardModalTitle: "تم استلام المكافأة!",
+          adRewardModalBody: "ربحت {n} عملة",
+          okBtn: "حسنًا",
           tutStepLabel: "الخطوة {n} من {total}",
-          tutTapHighlightedCue: "اضغط على العنصر المضيء للمتابعة",
-          tutStartBtn: "ابدأ",
-          tutContinueBtn: "متابعة",
           tutFinishBtn: "ابدأ اللعب",
           tutorial: [
             {
-              key: "welcome",
-              stepNum: 1,
+              key: "intro_brand",
+              part: "intro",
               tab: "home",
               target: null,
-              fullBlock: true,
-              nextLabelKey: "tutStartBtn",
-              title: "أهلاً بك في VIBE Tycoon!",
-              body: "ابنِ براند الهوديز المصري من الصفر! صمّم الإصدارات، اطبع وسلّم الطلبات، انشر فيديوهات، وتصدر السوق في مصر."
+              title: "أدِر براند VIBE",
+              body: "أنت تدير براند هوديز اسمه VIBE. اصنع الهوديز وبِعها للعملاء في مصر."
             },
             {
-              key: "pick_city",
-              stepNum: 2,
-              openStartCity: true,
-              target: "#startCityList .city-choice-btn[data-start-city='cairo']",
-              replayTab: "rivals",
-              replayTarget: "#branchesGrid .branch-card.active-city",
-              waitFor: "city_picked",
-              title: "اختر محافظة البداية",
-              body: "اضغط على بطاقة القاهرة المضيئة لفتح أول فرع لـ VIBE! المدن الكبيرة فيها عملاء أكثر لكن منافسة أقوى."
-            },
-            {
-              key: "open_orders_make",
-              stepNum: 3,
+              key: "intro_grow",
+              part: "intro",
               tab: "home",
-              target: "#nav-orders",
-              waitFor: "tab:orders",
-              title: "تصنيع وبيع الهوديز",
-              body: "اضغط على تبويب التصنيع بالأسفل لفتح محطة الطباعة واستقبال طلبات العملاء."
+              target: null,
+              title: "اكبر وتوسّع",
+              body: "اكبر من كشك صغير إلى براند مشهور، طوّر الاستوديو، وتوسّع إلى باقي المحافظات."
             },
             {
-              key: "print_hoodie",
-              stepNum: 3,
+              key: "intro_win",
+              part: "intro",
+              tab: "home",
+              target: null,
+              title: "اهزم المنافسين واربح",
+              body: "تغلّب على البراندات المنافسة واربح بجعل VIBE البراند رقم ١ في مصر!"
+            },
+            {
+              key: "tour_hud",
+              part: "tour",
+              tab: "home",
+              target: ".hud-pills",
+              title: "الفلوس والمتابعون",
+              body: "يعرض رصيدك الحالي وتقييم البراند وعدد المتابعين."
+            },
+            {
+              key: "tour_make",
+              part: "tour",
               tab: "orders",
               target: "#btnPrintOne",
-              waitFor: "printed_one",
-              title: "اطبع أول هودي",
-              body: "اضغط اطبع (٢٠ ج.م) لتجهيز هودي واستقبال أول طلب من العملاء!"
+              title: "تصنيع الهوديز",
+              body: "اضغط هنا لطباعة الهوديز السادة لتجهيزها لطلبات العملاء."
             },
             {
-              key: "deliver_first_order",
-              stepNum: 3,
+              key: "tour_orders",
+              part: "tour",
               tab: "orders",
-              target: "#ordersList .order-bubble",
-              waitFor: "delivered_order",
-              title: "سلّم أول طلب",
-              body: "وصل طلب جديد! فور انتهاء الطباعة اضغط قبول وتسليم داخل الطلب لتكسب أول أرباحك."
+              target: "#ordersList",
+              title: "الطلبات",
+              body: "تصل طلبات العملاء هنا لتقبلها وتسلّمها مقابل الأرباح."
             },
             {
-              key: "open_shop",
-              stepNum: 4,
-              target: "#nav-upgrades",
-              waitFor: "tab:upgrades",
-              title: "افتح المتجر",
-              body: "عمل رائع! الآن اضغط على المتجر في الشريط السفلي لشراء عناصر وتطويرات الاستوديو."
-            },
-            {
-              key: "buy_shop_item",
-              stepNum: 4,
+              key: "tour_shop",
+              part: "tour",
               tab: "upgrades",
-              target: "#shopItemsList .shop-item-card:first-child .btn-buy-shop-item",
-              waitFor: "shop_bought",
-              title: "اشترِ من المتجر",
-              body: "اضغط شراء على العنصر المضيء برصيدك لرفع تقييم البراند وزيادة المتابعين."
+              target: "#nav-upgrades",
+              title: "المتجر",
+              body: "اشترِ عناصر وتطويرات الاستوديو لزيادة مبيعات VIBE."
             },
             {
-              key: "open_videos",
-              stepNum: 5,
+              key: "tour_videos",
+              part: "tour",
+              tab: "videos",
               target: "#nav-videos",
-              waitFor: "tab:videos",
-              title: "فيديوهات البراند",
-              body: "اضغط على تبويب فيديوهات للترويج لملابس VIBE وجذب المزيد من المتابعين."
+              title: "الفيديوهات",
+              body: "انشر فيديوهات للبراند لجذب متابعين جدد وزيادة الطلبات."
             },
             {
-              key: "post_quick_reel",
-              stepNum: 5,
-              tab: "videos",
-              target: "#videoTypesList .btn-post-brand-video[data-video-id='quick_reel']",
-              waitFor: "posted_video",
-              title: "انشر ريل سريع",
-              body: "اضغط نشر على ريل سريع! لاحظ أن أسعار الفيديوهات ترتفع مع ارتفاع مستوى البراند."
-            },
-            {
-              key: "see_video_perf",
-              stepNum: 5,
-              tab: "videos",
-              target: "#videoPerfCard",
-              nextLabelKey: "tutContinueBtn",
-              title: "أداء الفيديو",
-              body: "هنا تظهر المشاهدات والإعجابات والتعليقات والمتابعون الجدد! الجودة العالية والسعر العادل يزيدان التفاعل والطلبات."
-            },
-            {
-              key: "open_social",
-              stepNum: 6,
-              target: "#nav-social",
-              waitFor: "tab:social",
-              title: "السوشيال فيد",
-              body: "اضغط على الفيد لقراءة تعليقات العملاء وآرائهم في VIBE والمنافسين."
-            },
-            {
-              key: "tap_social_post",
-              stepNum: 6,
-              tab: "social",
-              target: "#socialFeedList .social-post-card:first-child",
-              waitFor: "tapped_social",
-              title: "اقرأ تعليقات العملاء",
-              body: "اقرأ آراء العملاء حول الجودة والسعر، ثم اضغط على هذا التعليق المضيء للتفاعل!"
-            },
-            {
-              key: "open_stock",
-              stepNum: 7,
-              target: "#nav-market",
-              waitFor: "tab:market",
-              title: "البورصة",
-              body: "اضغط على البورصة لتداول أسهم براندات الملابس المحلية والعالمية."
-            },
-            {
-              key: "pick_stock_brand",
-              stepNum: 7,
-              tab: "market",
-              target: "#marketLocalList .stock-card:not(.is-me)",
-              waitFor: "stock_modal_open",
-              title: "اختر سهم براند",
-              body: "اضغط على البراند المنافس المضيء لعرض الرسم البياني وشراء أسهمه."
-            },
-            {
-              key: "buy_one_share",
-              stepNum: 7,
-              tab: "market",
-              target: "#btnStockBuy1",
-              waitFor: "bought_share",
-              title: "اشترِ سهمًا واحدًا",
-              body: "اضغط شراء ١ للاستثمار في سهم هذا البراند."
-            },
-            {
-              key: "stock_warning",
-              stepNum: 7,
-              tab: "market",
-              target: null,
-              fullBlock: true,
-              closeStockModal: true,
-              nextLabelKey: "tutContinueBtn",
-              title: "تنبيه مخاطر البورصة",
-              body: "صفقة موفقة! تذكر أن أسعار الأسهم تتحرك مع المبيعات والأخبار، والهبوط المفاجئ قد يقلل قيمة محفظتك!"
-            },
-            {
-              key: "open_map",
-              stepNum: 8,
-              target: "#nav-rivals",
-              waitFor: "tab:rivals",
-              title: "خريطة براندات مصر",
-              body: "اضغط على الخريطة لرؤية نقطة VIBE الذهبية والبراندات المنافسة في محافظتك."
-            },
-            {
-              key: "open_news",
-              stepNum: 8,
+              key: "tour_map",
+              part: "tour",
               tab: "rivals",
+              target: "#nav-rivals",
+              title: "الخريطة",
+              body: "تابع المنافسين في مصر وافتح فروعًا في محافظات جديدة."
+            },
+            {
+              key: "tour_stock",
+              part: "tour",
+              tab: "market",
+              target: "#nav-market",
+              title: "البورصة",
+              body: "تابع أسعار أسهم البراندات وتداول أسهم المنافسين."
+            },
+            {
+              key: "tour_news",
+              part: "tour",
+              tab: "news",
               target: "#nav-news",
-              waitFor: "tab:news",
-              title: "الخريطة والأخبار",
-              body: "شاهدت المنافسين على الخريطة! الآن اضغط على الأخبار لمتابعة افتتاح البراندات الجديدة والترندات."
+              title: "الأخبار",
+              body: "اقرأ ترندات السوق وتحركات المنافسين وافتتاح البراندات الجديدة."
+            },
+            {
+              key: "tour_social",
+              part: "tour",
+              tab: "social",
+              target: "#nav-social",
+              title: "السوشيال فيد",
+              body: "شاهد تعليقات العملاء وآراءهم حول VIBE والبراندات المنافسة."
+            },
+            {
+              key: "tour_watch_ad",
+              part: "tour",
+              tab: "orders",
+              target: "#btnWatchAd",
+              title: "مشاهدة إعلان",
+              body: "شاهد إعلانًا قصيرًا عند توفره للحصول على كاش إضافي."
             },
             {
               key: "finish",
-              stepNum: 9,
-              tab: "news",
+              part: "finish",
+              tab: "home",
               target: null,
-              fullBlock: true,
               nextLabelKey: "tutFinishBtn",
-              title: "انتهى الشرح!",
-              body: "أنت جاهز الآن. اجعل VIBE أكبر براند في مصر!"
+              title: "أنت جاهز الآن!",
+              body: "أنت جاهز. اجعل VIBE أكبر براند في مصر!"
             }
           ]
         }
@@ -5156,11 +5420,36 @@
         document.getElementById("btnSettingsReplayStory").textContent = t("replayStoryBtn");
         document.getElementById("btnSettingsReplayTut").textContent = t("replayTutorialBtn");
         document.getElementById("btnSettingsSound").textContent = state.muted ? t("soundOffText") : t("soundOnText");
+        const helperLabelEl = document.getElementById("settingsHelperLabel");
+        if (helperLabelEl) helperLabelEl.textContent = t("helperSettingLabel");
+        const helperSwitchEl = document.getElementById("btnSettingsHelper");
+        if (helperSwitchEl) {
+          const helperOn = state.helperTipsEnabled !== false;
+          helperSwitchEl.classList.toggle("on", helperOn);
+          helperSwitchEl.setAttribute("aria-checked", helperOn ? "true" : "false");
+          helperSwitchEl.setAttribute("aria-label", t("helperSettingLabel"));
+        }
+        const helperGotItEl = document.getElementById("btnHelperGotIt");
+        if (helperGotItEl) helperGotItEl.textContent = t("helperGotItBtn");
+        const adBlockMsgEl = document.getElementById("adBlockMsg");
+        if (adBlockMsgEl) adBlockMsgEl.textContent = t("adBlockMsg");
+        const adBlockRetryEl = document.getElementById("btnAdBlockRetry");
+        if (adBlockRetryEl && !adBlockRetryEl.disabled) {
+          adBlockRetryEl.textContent = t("adBlockRetryBtn");
+        }
         document.getElementById("btnSettingsClose").textContent = t("closeBtn");
         document.getElementById("btnSettingsLangEn").classList.toggle("active", !isAr);
         document.getElementById("btnSettingsLangAr").classList.toggle("active", isAr);
         document.getElementById("startCityTitle").textContent = t("startCityTitle");
         document.getElementById("startCitySub").textContent = t("startCitySub");
+        const watchAdSub = document.getElementById("watchAdSub");
+        if (watchAdSub) watchAdSub.textContent = t("watchAdDesc", { n: REWARD_COINS });
+        const adModalTitle = document.getElementById("adRewardModalTitle");
+        if (adModalTitle) adModalTitle.textContent = t("adRewardModalTitle");
+        const adModalBody = document.getElementById("adRewardModalBody");
+        if (adModalBody) adModalBody.textContent = t("adRewardModalBody", { n: REWARD_COINS });
+        const adOkBtn = document.getElementById("btnAdRewardOk");
+        if (adOkBtn) adOkBtn.textContent = t("okBtn");
       }
 
       function getDistrictConfig(cityId) {
@@ -5511,7 +5800,8 @@
           lastVideoPerf: null,
           adCooldownSec: 0,
           shopItemsBought: {},
-          shopSalesBonus: 0
+          shopSalesBonus: 0,
+          helperTipsEnabled: true
         };
       }
 
@@ -5524,12 +5814,286 @@
       let storyStepIdx = 0;
       let storyReplayMode = false;
       let openStockKey = null;
+      let selectedStartCityId = null;
+      let adRewardPending = false;
+      const HELPER_COOLDOWN_MS = 90000;
+      const HELPER_AUTO_HIDE_MS = 8000;
+      const HELPER_IDLE_MS = 60000;
+      const helperLastShownAt = {};
+      let helperActive = false;
+      let helperAutoTimer = null;
+      let helperCheckAccSec = 0;
+      let lastPlayerActionMs = Date.now();
+      let lastHelperBrandLevel = null;
+      let adBlockCheckPending = true;
+      let adBlockerBlocked = false;
+      let adBlockFailsafeTimer = null;
+      let hasSavedProgress = false;
 
       function isGamePaused() {
         const langOpen = document.getElementById("languageOverlay").classList.contains("open");
         const storyOpen = document.getElementById("storyOverlay").classList.contains("open");
         const startCityOpen = document.getElementById("startCityOverlay").classList.contains("open");
-        return !!(state.daySummaryOpen || tutorialActive || langOpen || storyOpen || startCityOpen);
+        return !!(state.daySummaryOpen || tutorialActive || langOpen || storyOpen || startCityOpen || adBlockCheckPending || adBlockerBlocked);
+      }
+
+      function hasOpenDialogForHelper() {
+        const ids = ["settingsModal", "resetConfirmModal", "adRewardModal", "aiAdvisorModal", "stockBrandModal"];
+        for (let i = 0; i < ids.length; i++) {
+          const el = document.getElementById(ids[i]);
+          if (el && el.classList.contains("open")) return true;
+        }
+        return false;
+      }
+
+      function dismissHelperTip() {
+        if (helperAutoTimer) {
+          clearTimeout(helperAutoTimer);
+          helperAutoTimer = null;
+        }
+        helperActive = false;
+        const card = document.getElementById("helperCard");
+        if (card) card.classList.remove("open");
+      }
+
+      function triggerHelperTip(tipType, textOrBuilder) {
+        try {
+          if (!state || !state.tutorialDone || state.helperTipsEnabled === false) return false;
+          if (isGamePaused() || hasOpenDialogForHelper()) return false;
+          if (helperActive) return false;
+          const now = Date.now();
+          if (helperLastShownAt[tipType] && (now - helperLastShownAt[tipType]) < HELPER_COOLDOWN_MS) {
+            return false;
+          }
+          const msg = typeof textOrBuilder === "function" ? textOrBuilder() : textOrBuilder;
+          if (!msg || typeof msg !== "string") return false;
+          const card = document.getElementById("helperCard");
+          const textEl = document.getElementById("helperTipText");
+          const gotItBtn = document.getElementById("btnHelperGotIt");
+          if (!card || !textEl || !gotItBtn) return false;
+
+          textEl.textContent = msg;
+          gotItBtn.textContent = t("helperGotItBtn");
+          card.classList.add("open");
+          helperActive = true;
+          helperLastShownAt[tipType] = now;
+          if (helperAutoTimer) clearTimeout(helperAutoTimer);
+          helperAutoTimer = setTimeout(dismissHelperTip, HELPER_AUTO_HIDE_MS);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function getCleanBtnName(str) {
+        return String(str || "").split("·")[0].split("(")[0].split("—")[0].trim();
+      }
+
+      function buildOrderHelperTip(order) {
+        if (!order || typeof order.qty !== "number") return null;
+        const needQty = Math.max(1, order.qty);
+        const printed = Math.max(0, state.printed || 0);
+        const blanks = Math.max(0, state.blanks || 0);
+        const cash = Math.max(0, state.cash || 0);
+        const makeTab = t("navOrders");
+        const deliverBtn = getCleanBtnName(t("acceptDeliver", { n: formatNum(order.total || 0) }));
+        const printBtn = state.upgrades && state.upgrades.printer
+          ? t("instantPrintBtn")
+          : t("printBtn", { n: CONFIG.PRINT_COST });
+        const blanksBtn = getCleanBtnName(t("fiveBlanksBtn", { n: "" }));
+
+        if (printed >= needQty) {
+          return state.activeTab === "orders"
+            ? t("helperOrderReadyHere", { qty: needQty, deliverBtn: deliverBtn, total: formatNum(order.total || 0) })
+            : t("helperOrderReady", { qty: needQty, makeTab: makeTab, deliverBtn: deliverBtn, total: formatNum(order.total || 0) });
+        }
+
+        const needPrint = Math.max(1, needQty - printed);
+        const inkCostNeeded = needPrint * CONFIG.PRINT_COST;
+        if (blanks >= needPrint && cash >= inkCostNeeded) {
+          return t("helperOrderPrint", { qty: needQty, makeTab: makeTab, printBtn: printBtn, deliverBtn: deliverBtn });
+        }
+
+        if (blanks < needPrint) {
+          const packCost = getBlankCost() * CONFIG.BLANK_PACK_SIZE;
+          if (cash >= packCost) {
+            return t("helperOrderBuyBlanks", { qty: needQty, makeTab: makeTab, blanksBtn: blanksBtn });
+          }
+          const stuckNoStock = cash < packCost && blanks === 0 && printed === 0 && !(state.printing && state.printing.active);
+          if (stuckNoStock) {
+            return t("helperOrderNeedBlanksRescue", { makeTab: makeTab, rescueBtn: getCleanBtnName(t("rescueHustle")) });
+          }
+          return t("helperOrderNeedBlanksCash", { qty: needQty, cost: formatNum(packCost), blanksBtn: blanksBtn, makeTab: makeTab });
+        }
+
+        return t("helperOrderNeedInkCash", { qty: needQty, cost: formatNum(inkCostNeeded), printBtn: printBtn, makeTab: makeTab });
+      }
+
+      function buildAffordHelperTip() {
+        const cash = state.cash || 0;
+        let cheapestUpg = null;
+
+        if (Array.isArray(CONFIG.SHOP_ITEMS)) {
+          CONFIG.SHOP_ITEMS.forEach(item => {
+            const maxLevel = item.maxLevel || 5;
+            const bought = (state.shopItemsBought && state.shopItemsBought[item.id]) || 0;
+            if (bought < maxLevel && cash >= item.price) {
+              if (!cheapestUpg || item.price < cheapestUpg.price) {
+                const loc = (dict().shopItems && dict().shopItems[item.id]) || { name: item.id };
+                cheapestUpg = { price: item.price, name: loc.name };
+              }
+            }
+          });
+        }
+
+        if (Array.isArray(CONFIG.UPGRADES)) {
+          for (let idx = 0; idx < CONFIG.UPGRADES.length; idx++) {
+            const upg = CONFIG.UPGRADES[idx];
+            const owned = !!(state.upgrades && state.upgrades[upg.id]);
+            const prevOwned = idx === 0 || !!(state.upgrades && state.upgrades[CONFIG.UPGRADES[idx - 1].id]);
+            if (!owned && prevOwned && cash >= upg.price) {
+              if (!cheapestUpg || upg.price < cheapestUpg.price) {
+                const uLoc = (dict().upgrades && dict().upgrades[upg.id]) || upg;
+                cheapestUpg = { price: upg.price, name: uLoc.name };
+              }
+            }
+          }
+        }
+
+        let nextBranch = null;
+        const plan = typeof getBranchUnlockPlan === "function" ? getBranchUnlockPlan() : null;
+        if (plan && plan.nextUnlockCityId) {
+          const cost = plan.costMap[plan.nextUnlockCityId];
+          if (typeof cost === "number" && cash >= cost) {
+            nextBranch = { cityId: plan.nextUnlockCityId, city: getDistrictName(plan.nextUnlockCityId), cost: cost };
+          }
+        }
+
+        if (nextBranch && (!cheapestUpg || nextBranch.cost <= cheapestUpg.price)) {
+          return t("helperAffordBranch", { mapTab: t("navRivals"), city: nextBranch.city, cost: formatNum(nextBranch.cost) });
+        }
+        if (cheapestUpg) {
+          return t("helperAffordUpgrade", { name: cheapestUpg.name, cost: formatNum(cheapestUpg.price), shopTab: t("navUpgrades") });
+        }
+        return null;
+      }
+
+      function buildIdleHelperTip() {
+        const makeTab = t("navOrders");
+        const deliverBtn = getCleanBtnName(t("acceptDeliver", { n: "0" }));
+        const printBtn = state.upgrades && state.upgrades.printer
+          ? t("instantPrintBtn")
+          : t("printBtn", { n: CONFIG.PRINT_COST });
+
+        if (Array.isArray(state.orders) && state.orders.length > 0) {
+          const first = state.orders[0];
+          if ((state.printed || 0) >= (first.qty || 1)) {
+            return t("helperIdleDeliver", { makeTab: makeTab, deliverBtn: deliverBtn });
+          }
+          if ((state.blanks || 0) > 0 && (state.cash || 0) >= CONFIG.PRINT_COST && !(state.printing && state.printing.active)) {
+            return t("helperIdlePrintOrder", { makeTab: makeTab, printBtn: printBtn });
+          }
+        }
+
+        if (Array.isArray(CONFIG.VIDEO_TYPES)) {
+          for (let i = 0; i < CONFIG.VIDEO_TYPES.length; i++) {
+            const vt = CONFIG.VIDEO_TYPES[i];
+            const remCd = (state.videoCooldowns && state.videoCooldowns[vt.id]) || 0;
+            const price = getVideoTypePrice(vt);
+            if (remCd <= 0 && (state.cash || 0) >= price) {
+              const vtTitle = (dict().videoTypes && dict().videoTypes[vt.id] && dict().videoTypes[vt.id].title) || vt.title;
+              return t("helperIdleVideo", { videosTab: t("navVideos"), videoTitle: vtTitle });
+            }
+          }
+        }
+
+        if ((state.printed || 0) < 3 && (state.blanks || 0) > 0 && (state.cash || 0) >= CONFIG.PRINT_COST && !(state.printing && state.printing.active)) {
+          return t("helperIdleStockUp", { makeTab: makeTab, printBtn: printBtn });
+        }
+        return t("helperIdleCheck", { makeTab: makeTab });
+      }
+
+      function buildMarketNewsHelperTip(kind, brandName) {
+        if (kind === "rival") {
+          if (!brandName) return null;
+          return t("helperRivalAlert", { name: brandName, videosTab: t("navVideos"), mapTab: t("navRivals") });
+        }
+        if (kind === "news_hot") {
+          return t("helperNewsHotAlert", { makeTab: t("navOrders") });
+        }
+        if (kind === "news_cool") {
+          return t("helperNewsCoolAlert", { newsTab: t("navNews"), videosTab: t("navVideos"), designTab: t("navDesign") });
+        }
+        if (kind === "stock_crash") {
+          return t("helperStockCrashAlert", { stockTab: t("navMarket") });
+        }
+        return null;
+      }
+
+      function buildDayGoalHelperTip(isLevelUp, levelNum) {
+        const nextM = Array.isArray(CONFIG.MILESTONES)
+          ? CONFIG.MILESTONES.find(m => m.revenue > (state.lifetimeRevenue || 0))
+          : null;
+        const plan = typeof getBranchUnlockPlan === "function" ? getBranchUnlockPlan() : null;
+        const nextCityId = plan && plan.nextUnlockCityId;
+
+        if (isLevelUp && levelNum > 1) {
+          if (nextM) {
+            return t("helperLevelGoalMilestone", { level: levelNum, target: formatNum(nextM.revenue) });
+          }
+          if (nextCityId) {
+            return t("helperLevelGoalBranch", {
+              level: levelNum,
+              cost: formatNum(plan.costMap[nextCityId] || 0),
+              city: getDistrictName(nextCityId)
+            });
+          }
+          return t("helperLevelGoalRank", { level: levelNum, city: getDistrictName(state.activeCityId || "cairo") });
+        }
+
+        if (nextM) {
+          return t("helperGoalMilestone", { day: state.day || 1, target: formatNum(nextM.revenue) });
+        }
+        if (nextCityId) {
+          return t("helperGoalBranch", {
+            day: state.day || 1,
+            cost: formatNum(plan.costMap[nextCityId] || 0),
+            city: getDistrictName(nextCityId)
+          });
+        }
+        return t("helperGoalRank", { day: state.day || 1, city: getDistrictName(state.activeCityId || "cairo") });
+      }
+
+      function tickHelper(dt) {
+        try {
+          if (!state || !state.tutorialDone || state.helperTipsEnabled === false) return;
+          if (isGamePaused() || hasOpenDialogForHelper()) {
+            lastPlayerActionMs = Date.now();
+            return;
+          }
+
+          const lvlInfo = typeof getBrandLevelInfo === "function" ? getBrandLevelInfo() : null;
+          if (lvlInfo && typeof lvlInfo.level === "number") {
+            if (lastHelperBrandLevel === null) {
+              lastHelperBrandLevel = lvlInfo.level;
+            } else if (lvlInfo.level > lastHelperBrandLevel) {
+              lastHelperBrandLevel = lvlInfo.level;
+              triggerHelperTip("day_goal", () => buildDayGoalHelperTip(true, lvlInfo.level));
+            }
+          }
+
+          if ((Date.now() - lastPlayerActionMs) >= HELPER_IDLE_MS) {
+            triggerHelperTip("idle", () => buildIdleHelperTip());
+          }
+
+          helperCheckAccSec += dt;
+          if (helperCheckAccSec >= 2.2) {
+            helperCheckAccSec = 0;
+            triggerHelperTip("afford", () => buildAffordHelperTip());
+          }
+        } catch (err) {
+          // Never crash or freeze the game loop from helper checks
+        }
       }
 
       // =========================================================================
@@ -5644,6 +6208,7 @@
 
       function loadGame() {
         try {
+          hasSavedProgress = false;
           let raw = null;
           if (typeof window !== "undefined" && window.localStorage) {
             raw = window.localStorage.getItem(CONFIG.SAVE_KEY);
@@ -5656,6 +6221,7 @@
 
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== "object") return;
+          hasSavedProgress = true;
 
           const base = createInitialState();
           state = Object.assign({}, base, parsed);
@@ -5738,6 +6304,7 @@
             state.shopSalesBonus = Math.min(120, retroSales);
           }
           if (typeof state.adCooldownSec !== "number" || isNaN(state.adCooldownSec)) state.adCooldownSec = 0;
+          state.helperTipsEnabled = typeof parsed.helperTipsEnabled === "boolean" ? parsed.helperTipsEnabled : true;
           const savedLang = parsed.language || getSavedLang();
           state.language = (savedLang === "en" || savedLang === "ar") ? savedLang : null;
           state.tutorialDone = typeof parsed.tutorialDone === "boolean" ? parsed.tutorialDone : true;
@@ -5767,13 +6334,21 @@
         state.storyDone = true;
         state.chosenStartCity = null;
         state.tutorialDone = false;
+        dismissHelperTip();
+        Object.keys(helperLastShownAt).forEach(k => delete helperLastShownAt[k]);
+        lastHelperBrandLevel = 1;
+        lastPlayerActionMs = Date.now();
         saveLangChoice(preservedLang);
         saveGame();
         applyLanguageDirectionAndStaticText();
         switchTab("home");
         renderAll();
         showToast(t("toastFreshStudio"), "info");
-        startTutorial(false);
+        if (!state.chosenStartCity) {
+          openStartCityPicker(false);
+        } else if (!state.tutorialDone) {
+          startTutorial(false);
+        }
       }
 
       function escapeHtml(str) {
@@ -6096,6 +6671,7 @@
                   breaking: true
                 });
                 showToast(t("toastIntlEnter", { name: wb.name, city: getDistrictName(targetCity) }), "bad");
+                triggerHelperTip("market_news", () => buildMarketNewsHelperTip("rival", wb.name));
               }
             }
           }
@@ -6335,6 +6911,7 @@
         checkRankChangeToast();
         saveGame();
         renderAll();
+        triggerHelperTip("market_news", () => buildMarketNewsHelperTip("rival", rival && rival.name));
       }
 
       function advanceRivalsDaily() {
@@ -6624,17 +7201,30 @@
         state.nextMarketTickSec = 8 + Math.random() * 5;
 
         // Subtle live market fluctuation across all exchanges
+        let crashedStock = false;
         CONFIG.DISTRICTS.forEach(dist => {
           getActiveCityRivals(dist.id).forEach(r => {
             const drift = (Math.random() - 0.48) * 0.035;
             nudgeStock(r, drift);
+            if (r.prevDayPrice > 0 && ((r.sharePrice - r.prevDayPrice) / r.prevDayPrice) <= -0.07) {
+              crashedStock = true;
+            }
           });
         });
         (state.worldBrands || []).forEach(wb => {
           const drift = (Math.random() - 0.47) * 0.03;
           nudgeStock(wb, drift);
+          if (wb.prevDayPrice > 0 && ((wb.sharePrice - wb.prevDayPrice) / wb.prevDayPrice) <= -0.07) {
+            crashedStock = true;
+          }
         });
         nudgeMyStock((Math.random() - 0.49) * 0.02);
+        if (state.myStock && state.myStock.prevDayPrice > 0 && ((state.myStock.price - state.myStock.prevDayPrice) / state.myStock.prevDayPrice) <= -0.07) {
+          crashedStock = true;
+        }
+        if (crashedStock) {
+          triggerHelperTip("market_news", () => buildMarketNewsHelperTip("stock_crash"));
+        }
 
         if (state.activeTab === "market") {
           renderMarketScreen();
@@ -6782,6 +7372,9 @@
         saveGame();
         renderOrdersScreen();
         renderHudAndNav();
+        if (!isBurst) {
+          triggerHelperTip("order", () => buildOrderHelperTip(order));
+        }
         return true;
       }
 
@@ -6814,7 +7407,6 @@
 
         saveGame();
         renderAll();
-        notifyTutorialEvent("delivered_order");
       }
 
       function tickOrders(dt) {
@@ -6875,36 +7467,24 @@
         if (state.upgrades.printer) {
           state.printed += 1;
           showToast(t("toastInstantPrint"), "info");
-          if (tutorialActive && state.orders.length === 0) {
-            spawnOrder(false);
-          }
           saveGame();
           renderAll();
-          notifyTutorialEvent("printed_one");
           return;
         }
 
         state.printing.active = true;
         state.printing.progressSec = 0;
-        if (tutorialActive && state.orders.length === 0) {
-          spawnOrder(false);
-        }
         saveGame();
         renderOrdersScreen();
         renderHomeScreen();
         renderHudAndNav();
-        notifyTutorialEvent("printed_one");
       }
 
       function tickPrinting(dt) {
         if (!state.printing.active) return;
-        // Allow active print progress to finish during Step 3 deliver wait so player isn't blocked
-        const step = getCurrentTutorialStep();
-        const allowTutorialPrint = tutorialActive && step && step.waitFor === "delivered_order";
-        if (isGamePaused() && !allowTutorialPrint) return;
+        if (isGamePaused()) return;
 
-        const speedMult = allowTutorialPrint ? 2.4 : 1.0;
-        state.printing.progressSec += dt * speedMult;
+        state.printing.progressSec += dt;
         if (state.printing.progressSec >= CONFIG.PRINT_TIME_SEC) {
           state.printing.active = false;
           state.printing.progressSec = 0;
@@ -6913,9 +7493,6 @@
           saveGame();
           renderOrdersScreen();
           renderHomeScreen();
-          if (tutorialActive) {
-            requestAnimationFrame(positionTutorialStep);
-          }
         } else {
           updatePrintRingDOM();
         }
@@ -7092,25 +7669,55 @@
         checkRankChangeToast();
         saveGame();
         renderAll();
-        notifyTutorialEvent("posted_video", typeId);
       }
 
-      function watchRewardedAd() {
+      function openAdRewardModal() {
+        const modal = document.getElementById("adRewardModal");
+        if (!modal) return;
+        document.getElementById("adRewardModalTitle").textContent = t("adRewardModalTitle");
+        document.getElementById("adRewardModalBody").textContent = t("adRewardModalBody", { n: REWARD_COINS });
+        document.getElementById("btnAdRewardOk").textContent = t("okBtn");
+        modal.classList.add("open");
+      }
+
+      function grantAdReward() {
         if ((state.adCooldownSec || 0) > 0) return;
         state.adCooldownSec = 45;
-        state.cash += 250;
-        state.followers += 10;
-        state.dayStats.followersGained += 10;
+        state.cash += REWARD_COINS;
         syncActiveBranchFromState();
         playSound("cash");
-        showToast(t("toastAdReward"), "viral");
+        showToast(t("toastAdReward", { n: REWARD_COINS }), "viral");
         saveGame();
         renderAll();
-        notifyTutorialEvent("watched_ad");
+        openAdRewardModal();
       }
 
+      window.onAdRewarded = function() {
+        if (!adRewardPending) return;
+        adRewardPending = false;
+        grantAdReward();
+      };
+
+      window.onAdFailed = function() {
+        adRewardPending = false;
+        playSound("error");
+        showToast("الإعلان مش جاهز، جرب كمان شوية", "bad");
+      };
+
       function showAd() {
-        return watchRewardedAd();
+        if ((state.adCooldownSec || 0) > 0) return;
+        if (typeof window.AndroidAds !== "undefined" && window.AndroidAds && typeof window.AndroidAds.showRewardedAd === "function") {
+          adRewardPending = true;
+          window.AndroidAds.showRewardedAd();
+          return;
+        }
+        adRewardPending = true;
+        window.onAdRewarded();
+      }
+      window.showAd = showAd;
+
+      function watchRewardedAd() {
+        return showAd();
       }
 
       function tickVideoAndAdCooldowns(dt) {
@@ -7241,6 +7848,7 @@
         checkRankChangeToast();
         saveGame();
         renderAll();
+        triggerHelperTip("market_news", () => buildMarketNewsHelperTip("rival", spec && spec.name));
       }
 
       function tickNewBrands(dt) {
@@ -7389,7 +7997,6 @@
         saveGame();
         renderSocialScreen();
         renderHudAndNav();
-        notifyTutorialEvent("tapped_social");
       }
 
       function tickSocialFeed(dt) {
@@ -7486,6 +8093,8 @@
         renderHomeScreen();
         renderHudAndNav();
         if (state.activeTab === "rivals") renderRivalsScreen();
+        const isHotNews = !!(state.newsDemandEffect && state.newsDemandEffect.kind === "hot");
+        triggerHelperTip("market_news", () => buildMarketNewsHelperTip(isHotNews ? "news_hot" : "news_cool"));
       }
 
       function tickNewsEvents(dt) {
@@ -7510,14 +8119,19 @@
       function buyShopItem(itemId) {
         const item = CONFIG.SHOP_ITEMS.find(i => i.id === itemId);
         if (!item) return;
+        const maxLevel = item.maxLevel || 5;
+        if (!state.shopItemsBought) state.shopItemsBought = {};
+        const prevCount = state.shopItemsBought[item.id] || 0;
+        if (prevCount >= maxLevel) {
+          showToast(t("upgradeMaxedLabel"), "good");
+          return;
+        }
         if (state.cash < item.price) {
           showToast(t("toastNeedUpgradeCash", { cost: formatNum(item.price) }), "bad");
           playSound("error");
           return;
         }
         state.cash -= item.price;
-        if (!state.shopItemsBought) state.shopItemsBought = {};
-        const prevCount = state.shopItemsBought[item.id] || 0;
         state.shopItemsBought[item.id] = prevCount + 1;
 
         const repAdd = item.ratingBoost || 0.1;
@@ -7540,7 +8154,6 @@
         checkRankChangeToast();
         saveGame();
         renderAll();
-        notifyTutorialEvent("shop_bought");
       }
 
       function buyUpgrade(upgradeId) {
@@ -7580,7 +8193,6 @@
         showToast(t("toastUpgraded", { name: dict().upgrades[upg.id].name }), "viral");
         saveGame();
         renderAll();
-        notifyTutorialEvent("shop_bought");
       }
 
       function tickOwnShop(dt) {
@@ -7718,6 +8330,7 @@
         saveGame();
         renderAll();
         showToast(t("toastDayStarted", { day: state.day }), "info");
+        triggerHelperTip("day_goal", () => buildDayGoalHelperTip(false, state.day));
       }
 
       // =========================================================================
@@ -8016,13 +8629,15 @@
       function renderWatchAdCard() {
         const btn = document.getElementById("btnWatchAd");
         if (!btn) return;
+        const sub = document.getElementById("watchAdSub");
+        if (sub) sub.textContent = t("watchAdDesc", { n: REWARD_COINS });
         const rem = Math.ceil(state.adCooldownSec || 0);
         if (rem > 0) {
           btn.disabled = true;
           btn.textContent = t("watchAdWaitBtn", { sec: rem });
         } else {
           btn.disabled = false;
-          btn.textContent = t("watchAdReadyBtn");
+          btn.textContent = t("watchAdReadyBtn", { n: REWARD_COINS });
         }
       }
 
@@ -8327,7 +8942,7 @@
           const isNextUnlock = !isOpen && !isFailed && (dist.id === plan.nextUnlockCityId);
 
           const card = document.createElement("div");
-          card.className = "branch-card" + (isActive ? " active-city" : !isOpen ? " closed" : "");
+          card.className = "branch-card" + (isActive ? " active-city" : !isOpen ? (" closed" + (isNextUnlock ? " next-unlock" : "")) : "");
 
           let pillHtml = "";
           if (isFailed) {
@@ -8336,6 +8951,8 @@
             pillHtml = '<span class="branch-status-pill warn">' + t("branchWarnText", { days: br.neglectedDays }) + '</span>';
           } else if (isActive) {
             pillHtml = '<span class="branch-status-pill">' + t("branchActiveBtn") + '</span>';
+          } else if (!isOpen) {
+            pillHtml = '<span class="branch-status-pill locked-price">' + t("branchLockedPriceBadge", { cost: formatNum(openCost) }) + '</span>';
           }
 
           let metaText = "";
@@ -8565,7 +9182,6 @@
         playSound("accept");
         renderStockModal();
         document.getElementById("stockBrandModal").classList.add("open");
-        notifyTutorialEvent("stock_modal_open");
       }
 
       function closeStockModal() {
@@ -8671,25 +9287,49 @@
         return '<svg viewBox="0 0 24 24" width="24" height="24" fill="#f5c443"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>';
       }
 
+      function buildUpgradeProgressHtml(boughtCount, maxLevel) {
+        const safeMax = Math.max(1, maxLevel || 5);
+        const rawCount = Math.max(0, Number(boughtCount) || 0);
+        const filled = Math.min(safeMax, rawCount);
+        const isMaxed = rawCount >= safeMax;
+        let segsHtml = "";
+        for (let i = 0; i < safeMax; i++) {
+          segsHtml += '<span class="upgrade-seg' + (i < filled ? ' filled' : '') + '"></span>';
+        }
+        const label = isMaxed ? t("upgradeMaxedLabel") : (filled + "/" + safeMax);
+        return (
+          '<div class="upgrade-progress-row">' +
+            '<div class="upgrade-segments">' + segsHtml + '</div>' +
+            '<span class="upgrade-progress-text' + (isMaxed ? ' maxed' : '') + '">' + escapeHtml(label) + '</span>' +
+          '</div>'
+        );
+      }
+
       function renderUpgradesScreen() {
         const shopList = document.getElementById("shopItemsList");
         if (shopList) {
           shopList.innerHTML = "";
           CONFIG.SHOP_ITEMS.forEach(item => {
             const loc = (dict().shopItems && dict().shopItems[item.id]) || { name: item.id, desc: "" };
+            const maxLevel = item.maxLevel || 5;
             const count = (state.shopItemsBought && state.shopItemsBought[item.id]) || 0;
-            const canAfford = state.cash >= item.price;
+            const isMaxed = count >= maxLevel;
+            const canAfford = !isMaxed && state.cash >= item.price;
             const card = document.createElement("div");
             card.className = "shop-item-card";
+            const btnHtml = isMaxed
+              ? '<button class="btn btn-maxed" disabled style="min-width:92px;min-height:42px;font-size:12px;">' + escapeHtml(t("upgradeMaxBtn")) + '</button>'
+              : '<button class="btn btn-gold btn-buy-shop-item" data-shop-item="' + item.id + '"' + (canAfford ? '' : ' disabled') + ' style="min-width:92px;min-height:42px;font-size:12px;">' +
+                  t("buyBtnHtml", { price: formatNum(item.price) }) +
+                '</button>';
             card.innerHTML =
               '<div class="upgrade-icon-box">' + getUpgradeIconSvg(item.icon) + '</div>' +
               '<div class="upgrade-info">' +
                 '<div class="upgrade-name">' + escapeHtml(loc.name) + (count > 0 ? ' ×' + count : '') + '</div>' +
                 '<div class="upgrade-desc">' + escapeHtml(loc.desc) + '</div>' +
+                buildUpgradeProgressHtml(count, maxLevel) +
               '</div>' +
-              '<button class="btn btn-gold btn-buy-shop-item" data-shop-item="' + item.id + '"' + (canAfford ? '' : ' disabled') + ' style="min-width:92px;min-height:42px;font-size:12px;">' +
-                t("buyBtnHtml", { price: formatNum(item.price) }) +
-              '</button>';
+              btnHtml;
             shopList.appendChild(card);
           });
         }
@@ -8698,6 +9338,7 @@
         list.innerHTML = "";
 
         CONFIG.UPGRADES.forEach((upg, idx) => {
+          const maxLevel = upg.maxLevel || 1;
           const owned = !!state.upgrades[upg.id];
           const prevOwned = idx === 0 || !!state.upgrades[CONFIG.UPGRADES[idx - 1].id];
           const locked = !owned && !prevOwned;
@@ -8709,7 +9350,7 @@
 
           let btnHtml = "";
           if (owned) {
-            btnHtml = '<button class="btn btn-green" disabled style="min-width:92px;min-height:42px;font-size:12px;">' + t("ownedBtn") + '</button>';
+            btnHtml = '<button class="btn btn-maxed" disabled style="min-width:92px;min-height:42px;font-size:12px;">' + escapeHtml(t("upgradeMaxBtn")) + '</button>';
           } else if (locked) {
             btnHtml = '<button class="btn btn-ghost" disabled style="min-width:92px;min-height:42px;font-size:12px;">' + t("lockedBtn") + '</button>';
           } else {
@@ -8721,6 +9362,7 @@
             '<div class="upgrade-info">' +
               '<div class="upgrade-name">' + uLoc.name + '</div>' +
               '<div class="upgrade-desc">' + uLoc.desc + '</div>' +
+              buildUpgradeProgressHtml(owned ? maxLevel : 0, maxLevel) +
             '</div>' +
             btnHtml;
 
@@ -8778,36 +9420,58 @@
           btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
         });
         saveGame();
-        notifyTutorialEvent("tab:" + tabName);
       }
 
       // =========================================================================
-      // FORCED INTERACTIVE TUTORIAL ENGINE (10 GUIDED STEPS)
+      // 2-PART TUTORIAL ENGINE (PART A CARDS + PART B REAL UI GUIDED TOUR)
       // =========================================================================
+      function isTutorialTargetUsable(selector) {
+        if (!selector || typeof document === "undefined") return false;
+        const el = document.querySelector(selector);
+        if (!el) return false;
+        let cur = el;
+        while (cur && cur.id !== "appShell") {
+          if (cur.classList && cur.classList.contains("screen")) {
+            cur = cur.parentElement;
+            continue;
+          }
+          if (cur.hidden) return false;
+          if (cur.style && cur.style.display === "none") return false;
+          if (typeof window !== "undefined" && window.getComputedStyle) {
+            const st = window.getComputedStyle(cur);
+            if (st && (st.display === "none" || st.visibility === "hidden")) return false;
+          }
+          cur = cur.parentElement;
+        }
+        return true;
+      }
+
+      function getActiveTutorialSteps() {
+        const raw = dict().tutorial || I18N.en.tutorial || [];
+        return raw.filter(step => step.part !== "tour" || isTutorialTargetUsable(step.target));
+      }
+
       function getCurrentTutorialStep() {
         if (!tutorialActive) return null;
-        const steps = dict().tutorial || I18N.en.tutorial;
+        const steps = getActiveTutorialSteps();
         return steps[tutorialStepIdx] || null;
       }
 
-      function getEffectiveStepTargetSelector(step) {
-        if (!step) return null;
-        if (step.openStartCity && state.chosenStartCity && step.replayTarget) {
-          return step.replayTarget;
-        }
-        return step.target;
+      function hideTutorialPanes() {
+        ["tutBlockFull", "tutBlockTop", "tutBlockRight", "tutBlockBottom", "tutBlockLeft"].forEach(id => {
+          const pane = document.getElementById(id);
+          if (pane) {
+            pane.style.display = "none";
+            pane.classList.remove("fullscreen-bg");
+          }
+        });
       }
 
-      function setTutorialFullBlockers(boxTop, boxBottom) {
+      function setTutorialFullScreenBackdrop(isCardBg) {
+        hideTutorialPanes();
         const bFull = document.getElementById("tutBlockFull");
-        const bTop = document.getElementById("tutBlockTop");
-        const bRight = document.getElementById("tutBlockRight");
-        const bBottom = document.getElementById("tutBlockBottom");
-        const bLeft = document.getElementById("tutBlockLeft");
-        bTop.style.display = "none";
-        bRight.style.display = "none";
-        bBottom.style.display = "none";
-        bLeft.style.display = "none";
+        if (!bFull) return;
+        bFull.classList.toggle("fullscreen-bg", !!isCardBg);
         bFull.style.display = "block";
         bFull.style.top = "0px";
         bFull.style.right = "0px";
@@ -8830,32 +9494,26 @@
         const bBottom = document.getElementById("tutBlockBottom");
         const bLeft = document.getElementById("tutBlockLeft");
 
-        const targetSel = getEffectiveStepTargetSelector(step);
-        const targetEl = (!step.fullBlock && targetSel) ? document.querySelector(targetSel) : null;
+        const isFullCard = step.part === "intro" || step.part === "finish" || !step.target;
+        box.classList.toggle("fullscreen-card", isFullCard);
 
-        if (!targetEl) {
+        if (isFullCard) {
           spotlight.style.display = "none";
           arrow.style.display = "none";
-          setTutorialFullBlockers();
+          setTutorialFullScreenBackdrop(true);
           const shellH = shell.clientHeight || 640;
-          const boxH = box.offsetHeight || 190;
+          const boxH = box.offsetHeight || 220;
           box.style.top = Math.max(24, Math.round((shellH - boxH) / 2)) + "px";
-          // Safety guard: never allow a dead-end if a dynamic target element is absent
-          if (step.waitFor) {
-            document.getElementById("tutorialActions").style.display = "flex";
-            document.getElementById("btnTutNext").style.display = "inline-flex";
-            document.getElementById("btnTutNext").textContent = t("tutContinueBtn");
-          }
           return;
         }
 
+        const targetEl = document.querySelector(step.target);
         const shellRect = shell.getBoundingClientRect();
-        const elRect = targetEl.getBoundingClientRect();
-        if (elRect.width < 2 || elRect.height < 2) {
-          spotlight.style.display = "none";
-          arrow.style.display = "none";
-          setTutorialFullBlockers();
-          box.style.top = "30%";
+        const elRect = targetEl ? targetEl.getBoundingClientRect() : null;
+        if (!targetEl || !elRect || elRect.width < 2 || elRect.height < 2) {
+          // Element missing or hidden at runtime: skip step so tutorial never blocks the game
+          tutorialStepIdx += 1;
+          renderTutorialStep();
           return;
         }
 
@@ -8873,7 +9531,7 @@
         spotlight.style.width = spWidth + "px";
         spotlight.style.height = spHeight + "px";
 
-        // Position 4 blocking scrim panes around the cutout so ONLY the spotlighted target can be tapped
+        bFull.classList.remove("fullscreen-bg");
         bFull.style.display = "none";
 
         bTop.style.display = spTop > 0 ? "block" : "none";
@@ -8900,13 +9558,14 @@
         bRight.style.width = Math.max(0, shellRect.width - spRight) + "px";
         bRight.style.height = spHeight + "px";
 
-        const boxHeight = box.offsetHeight || 165;
+        const boxHeight = box.offsetHeight || 145;
         const spaceBelow = shellRect.height - spBottom;
-        const placeBelow = spaceBelow >= boxHeight + 20 || spTop < boxHeight + 18;
+        const spaceAbove = spTop;
+        const placeBelow = spaceBelow >= boxHeight + 18 || (spaceAbove < boxHeight + 18 && spaceBelow >= spaceAbove);
 
         let boxTop = placeBelow
-          ? (spBottom + 12)
-          : Math.max(10, spTop - boxHeight - 12);
+          ? (spBottom + 10)
+          : Math.max(10, spTop - boxHeight - 10);
         if (boxTop + boxHeight > shellRect.height - 10) {
           boxTop = Math.max(10, shellRect.height - boxHeight - 10);
         }
@@ -8921,143 +9580,59 @@
       }
 
       function renderTutorialStep() {
-        const steps = dict().tutorial || I18N.en.tutorial;
+        const steps = getActiveTutorialSteps();
         if (tutorialStepIdx >= steps.length) {
           finishTutorial();
           return;
         }
         const step = steps[tutorialStepIdx];
 
-        if (step.closeStockModal && openStockKey) {
+        if (openStockKey) {
           closeStockModal();
         }
-
-        if (step.openStartCity && !state.chosenStartCity) {
-          openStartCityPicker();
-        } else if (step.openStartCity && state.chosenStartCity && step.replayTab) {
-          if (state.activeTab !== step.replayTab) switchTab(step.replayTab);
-        } else if (step.tab && state.activeTab !== step.tab) {
+        if (step.tab && state.activeTab !== step.tab) {
           switchTab(step.tab);
         }
 
-        // Ensure tutorial never soft-locks on low cash/blanks or missing order/cooldown
-        if (step.key === "print_hoodie") {
-          if (state.blanks < 1) state.blanks = 2;
-          if (state.cash < CONFIG.PRINT_COST) state.cash = 100;
-          renderOrdersScreen();
-        } else if (step.key === "deliver_first_order") {
-          if (state.orders.length === 0) {
-            spawnOrder(false);
+        if (step.part === "tour") {
+          const activeScreen = document.getElementById("screen-" + state.activeTab);
+          const targetEl = step.target ? document.querySelector(step.target) : null;
+          if (!targetEl) {
+            tutorialStepIdx += 1;
+            renderTutorialStep();
+            return;
           }
-          if (state.orders[0] && state.orders[0].qty > 1) {
-            state.orders[0].qty = 1;
-            state.orders[0].total = state.orders[0].unitPrice;
-          }
-          if (state.orders[0]) {
-            state.orders[0].remainingSec = Math.max(60, state.orders[0].remainingSec);
-            state.orders[0].maxSec = Math.max(60, state.orders[0].maxSec);
-          }
-          renderOrdersScreen();
-        } else if (step.key === "buy_shop_item") {
-          const firstItemPrice = (CONFIG.SHOP_ITEMS[0] && CONFIG.SHOP_ITEMS[0].price) || 500;
-          if (state.cash < firstItemPrice) state.cash = firstItemPrice + 50;
-          renderUpgradesScreen();
-        } else if (step.key === "post_quick_reel") {
-          if (state.videoCooldowns) state.videoCooldowns.quick_reel = 0;
-          const reelCost = getVideoTypePrice(CONFIG.VIDEO_TYPES[0]);
-          if (state.cash < reelCost) state.cash = reelCost + 40;
-          renderVideosScreen();
-        } else if (step.key === "pick_stock_brand") {
-          state.marketCityId = state.activeCityId;
-          renderMarketScreen();
-        } else if (step.key === "buy_one_share") {
-          const rec = openStockKey ? getStockRecordByKey(openStockKey) : null;
-          if (rec && state.cash < rec.sharePrice) {
-            state.cash = rec.sharePrice + 50;
-            renderStockModal();
+          if (activeScreen && activeScreen.contains(targetEl)) {
+            try {
+              targetEl.scrollIntoView({ block: "center", behavior: "instant" });
+            } catch (e) {
+              targetEl.scrollIntoView(false);
+            }
           }
         }
 
-        const targetSel = getEffectiveStepTargetSelector(step);
-        const activeScreen = document.getElementById("screen-" + state.activeTab);
-        const targetEl = targetSel ? document.querySelector(targetSel) : null;
-        if (activeScreen && targetEl && activeScreen.contains(targetEl)) {
-          try {
-            targetEl.scrollIntoView({ block: "center", behavior: "instant" });
-          } catch (e) {
-            targetEl.scrollIntoView(false);
-          }
-        }
-
-        const totalStepsCount = steps.reduce((mx, s) => Math.max(mx, s.stepNum || 1), 1);
         document.getElementById("tutorialTitle").textContent = step.title;
         document.getElementById("tutorialBody").textContent = step.body;
         document.getElementById("tutorialStepCounter").textContent = t("tutStepLabel", {
-          n: step.stepNum || (tutorialStepIdx + 1),
-          total: totalStepsCount
+          n: tutorialStepIdx + 1,
+          total: steps.length
         });
 
         const actionsEl = document.getElementById("tutorialActions");
         const skipBtn = document.getElementById("btnTutSkip");
         const nextBtn = document.getElementById("btnTutNext");
-        const cueEl = document.getElementById("tutorialTapCue");
 
+        actionsEl.style.display = "flex";
         actionsEl.classList.toggle("no-skip", !tutorialReplayMode);
         skipBtn.textContent = t("skipBtn");
+        nextBtn.style.display = "inline-flex";
+        nextBtn.textContent = step.nextLabelKey ? t(step.nextLabelKey) : t("nextBtn");
 
-        const requiresTapAction = !!step.waitFor && !(step.openStartCity && state.chosenStartCity && !step.replayTarget);
-        if (step.openStartCity && state.chosenStartCity) {
-          // On replay from settings, don't force re-picking HQ city; allow tapping Continue or card
-          nextBtn.style.display = "inline-flex";
-          nextBtn.textContent = t("tutContinueBtn");
-          cueEl.style.display = "none";
-          actionsEl.style.display = "flex";
-        } else if (requiresTapAction) {
-          nextBtn.style.display = "none";
-          cueEl.style.display = "block";
-          cueEl.textContent = t("tutTapHighlightedCue");
-          actionsEl.style.display = tutorialReplayMode ? "flex" : "none";
-        } else {
-          cueEl.style.display = "none";
-          actionsEl.style.display = "flex";
-          nextBtn.style.display = "inline-flex";
-          nextBtn.textContent = step.nextLabelKey ? t(step.nextLabelKey) : t("nextBtn");
-        }
-
+        positionTutorialStep();
         requestAnimationFrame(() => {
           positionTutorialStep();
           setTimeout(positionTutorialStep, 75);
         });
-      }
-
-      function notifyTutorialEvent(evtName, detail) {
-        if (!tutorialActive) return;
-        const step = getCurrentTutorialStep();
-        if (!step || !step.waitFor) return;
-
-        let matched = false;
-        if (step.waitFor === evtName) {
-          matched = true;
-        }
-        // Handle sub-events naturally
-        if (step.key === "post_quick_reel" && evtName === "posted_video") {
-          matched = (detail === "quick_reel");
-        }
-        if (step.key === "open_orders_make" && state.activeTab === "orders") matched = true;
-        if (step.key === "open_shop" && state.activeTab === "upgrades") matched = true;
-        if (step.key === "open_videos" && state.activeTab === "videos") matched = true;
-        if (step.key === "open_orders_for_ad" && state.activeTab === "orders") matched = true;
-        if (step.key === "open_social" && state.activeTab === "social") matched = true;
-        if (step.key === "open_stock" && state.activeTab === "market") matched = true;
-        if (step.key === "open_map" && state.activeTab === "rivals") matched = true;
-        if (step.key === "open_news" && state.activeTab === "news") matched = true;
-
-        if (matched) {
-          tutorialStepIdx += 1;
-          setTimeout(() => {
-            if (tutorialActive) renderTutorialStep();
-          }, 90);
-        }
       }
 
       function startTutorial(isReplay) {
@@ -9072,7 +9647,13 @@
         tutorialActive = false;
         tutorialReplayMode = false;
         state.tutorialDone = true;
-        document.getElementById("tutorialOverlay").classList.remove("open");
+        const overlay = document.getElementById("tutorialOverlay");
+        if (overlay) overlay.classList.remove("open");
+        const spotlight = document.getElementById("tutorialSpotlight");
+        if (spotlight) spotlight.style.display = "none";
+        const arrow = document.getElementById("tutorialArrow");
+        if (arrow) arrow.style.display = "none";
+        hideTutorialPanes();
         if (openStockKey) closeStockModal();
         switchTab("home");
         saveGame();
@@ -9132,38 +9713,74 @@
         }
         state.storyDone = true;
         saveGame();
-        if (!state.tutorialDone) {
+        if (!state.chosenStartCity) {
+          openStartCityPicker(false);
+        } else if (!state.tutorialDone) {
           startTutorial(false);
-        } else if (!state.chosenStartCity) {
-          openStartCityPicker();
         }
       }
 
-      function openStartCityPicker() {
+      function updateStartCityConfirmButton() {
+        const confirmBtn = document.getElementById("btnConfirmStartCity");
+        if (!confirmBtn) return;
+        if (selectedStartCityId) {
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = t("startCityConfirmBtn", { city: getDistrictName(selectedStartCityId) });
+        } else {
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = t("startCityPickBtnPlaceholder");
+        }
+      }
+
+      function selectStartCityCard(cityId) {
+        const dist = CONFIG.DISTRICTS.find(d => d.id === cityId);
+        if (!dist) return;
+        selectedStartCityId = dist.id;
+        const buttons = document.querySelectorAll("#startCityList .city-choice-btn");
+        buttons.forEach(btn => {
+          const id = btn.getAttribute("data-start-city");
+          const isSel = id === selectedStartCityId;
+          btn.classList.toggle("selected", isSel);
+          const pill = btn.querySelector(".city-choice-pill");
+          if (pill) {
+            pill.textContent = isSel ? t("citySelectedPill") : t("cityStartPill");
+          }
+        });
+        updateStartCityConfirmButton();
+      }
+
+      function openStartCityPicker(preserveSelection) {
         const list = document.getElementById("startCityList");
         if (!list) return;
+        if (!preserveSelection) {
+          selectedStartCityId = null;
+        }
         document.getElementById("startCityTitle").textContent = t("startCityTitle");
         document.getElementById("startCitySub").textContent = t("startCitySub");
         list.innerHTML = "";
 
         CONFIG.DISTRICTS.forEach(dist => {
+          const isSel = selectedStartCityId === dist.id;
           const btn = document.createElement("button");
-          btn.className = "city-choice-btn";
+          btn.type = "button";
+          btn.className = "city-choice-btn" + (isSel ? " selected" : "");
           btn.setAttribute("data-start-city", dist.id);
           btn.innerHTML =
             '<div>' +
               '<div class="city-choice-title">' + escapeHtml(getDistrictName(dist.id)) + '</div>' +
               '<div class="city-choice-meta">' + escapeHtml(t("cityChoiceMeta", { size: t(dist.sizeKey), rivals: dist.rivals.length })) + '</div>' +
             '</div>' +
-            '<span class="city-choice-pill">' + escapeHtml(t("cityStartPill")) + '</span>';
+            '<span class="city-choice-pill">' + escapeHtml(isSel ? t("citySelectedPill") : t("cityStartPill")) + '</span>';
           list.appendChild(btn);
         });
 
+        updateStartCityConfirmButton();
         document.getElementById("startCityOverlay").classList.add("open");
       }
 
       function chooseStartingCity(cityId) {
         const dist = getDistrictConfig(cityId);
+        selectedStartCityId = null;
         state.chosenStartCity = dist.id;
         state.activeCityId = dist.id;
         state.marketCityId = dist.id;
@@ -9180,9 +9797,7 @@
         saveGame();
         renderAll();
 
-        if (tutorialActive) {
-          notifyTutorialEvent("city_picked");
-        } else if (!state.tutorialDone) {
+        if (!state.tutorialDone && !tutorialActive) {
           startTutorial(false);
         }
       }
@@ -9199,17 +9814,17 @@
           document.getElementById("languageOverlay").classList.remove("open");
           if (!state.storyDone) {
             startStory(false);
+          } else if (!state.chosenStartCity) {
+            openStartCityPicker(false);
           } else if (!state.tutorialDone) {
             startTutorial(false);
-          } else if (!state.chosenStartCity) {
-            openStartCityPicker();
           }
         } else {
           if (document.getElementById("storyOverlay").classList.contains("open")) {
             renderStoryCard(false);
           }
           if (document.getElementById("startCityOverlay").classList.contains("open")) {
-            openStartCityPicker();
+            openStartCityPicker(true);
           }
           if (tutorialActive) {
             renderTutorialStep();
@@ -9257,6 +9872,161 @@
           saveGame();
           renderHudAndNav();
         });
+        document.getElementById("btnSettingsHelper").addEventListener("click", () => {
+          state.helperTipsEnabled = state.helperTipsEnabled === false ? true : false;
+          playSound("accept");
+          if (!state.helperTipsEnabled) dismissHelperTip();
+          saveGame();
+          applyLanguageDirectionAndStaticText();
+        });
+        document.getElementById("btnHelperGotIt").addEventListener("click", () => {
+          playSound("accept");
+          dismissHelperTip();
+        });
+        const recordPlayerActivity = () => { lastPlayerActionMs = Date.now(); };
+        document.addEventListener("pointerdown", recordPlayerActivity, { passive: true });
+        document.addEventListener("keydown", recordPlayerActivity, { passive: true });
+
+        function applyAdBlockerResult(blocked) {
+          try {
+            if (adBlockFailsafeTimer) {
+              clearTimeout(adBlockFailsafeTimer);
+              adBlockFailsafeTimer = null;
+            }
+            adBlockCheckPending = false;
+            adBlockerBlocked = !!blocked;
+            const overlay = document.getElementById("adBlockerOverlay");
+            const msgEl = document.getElementById("adBlockMsg");
+            const retryBtn = document.getElementById("btnAdBlockRetry");
+            if (msgEl) msgEl.textContent = t("adBlockMsg");
+            if (retryBtn) {
+              retryBtn.disabled = false;
+              retryBtn.textContent = t("adBlockRetryBtn");
+            }
+            if (overlay) {
+              overlay.classList.remove("pending");
+              overlay.classList.toggle("open", adBlockerBlocked);
+            }
+            if (adBlockerBlocked) {
+              dismissHelperTip();
+            }
+          } catch (err) {
+            adBlockCheckPending = false;
+            adBlockerBlocked = false;
+            const overlay = document.getElementById("adBlockerOverlay");
+            if (overlay) overlay.classList.remove("pending", "open");
+          }
+        }
+
+        window.__onAdBlockerCheckResult = function (blocked) {
+          applyAdBlockerResult(!!blocked);
+        };
+
+        window.__vibeIsAppOpenEligible = function () {
+          try {
+            return !!(hasSavedProgress && state && state.tutorialDone === true && state.chosenStartCity && !tutorialActive);
+          } catch (err) {
+            return false;
+          }
+        };
+
+        window.__onAppOpenAdShowing = function () {
+          if (adBlockFailsafeTimer) {
+            clearTimeout(adBlockFailsafeTimer);
+            adBlockFailsafeTimer = null;
+          }
+        };
+
+        function runFallbackBrowserAdCheck() {
+          try {
+            if (typeof navigator !== "undefined" && navigator.onLine === false) {
+              applyAdBlockerResult(false);
+              return;
+            }
+            if (typeof fetch !== "function") {
+              applyAdBlockerResult(false);
+              return;
+            }
+            const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+            const timer = setTimeout(() => {
+              if (ctrl) ctrl.abort();
+            }, 5000);
+            fetch("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", {
+              method: "GET",
+              mode: "no-cors",
+              cache: "no-store",
+              signal: ctrl ? ctrl.signal : undefined
+            }).then(() => {
+              clearTimeout(timer);
+              applyAdBlockerResult(false);
+            }).catch(() => {
+              clearTimeout(timer);
+              if (typeof navigator !== "undefined" && navigator.onLine === false) {
+                applyAdBlockerResult(false);
+                return;
+              }
+              const ctrl2 = typeof AbortController === "function" ? new AbortController() : null;
+              const timer2 = setTimeout(() => {
+                if (ctrl2) ctrl2.abort();
+              }, 3000);
+              fetch("https://clients3.google.com/generate_204", {
+                method: "GET",
+                mode: "no-cors",
+                cache: "no-store",
+                signal: ctrl2 ? ctrl2.signal : undefined
+              }).then(() => {
+                clearTimeout(timer2);
+                applyAdBlockerResult(true);
+              }).catch(() => {
+                clearTimeout(timer2);
+                applyAdBlockerResult(false);
+              });
+            });
+          } catch (err) {
+            applyAdBlockerResult(false);
+          }
+        }
+
+        function requestAdBlockerCheck(fromButton) {
+          try {
+            const retryBtn = document.getElementById("btnAdBlockRetry");
+            if (fromButton && retryBtn) {
+              retryBtn.disabled = true;
+              retryBtn.textContent = t("adBlockCheckingBtn");
+            }
+            if (adBlockFailsafeTimer) clearTimeout(adBlockFailsafeTimer);
+            adBlockFailsafeTimer = setTimeout(() => {
+              applyAdBlockerResult(false);
+            }, 9000);
+
+            if (window.AndroidAds && typeof window.AndroidAds.checkAdService === "function") {
+              window.AndroidAds.checkAdService();
+            } else {
+              runFallbackBrowserAdCheck();
+            }
+          } catch (err) {
+            applyAdBlockerResult(false);
+          }
+        }
+
+        document.getElementById("btnAdBlockRetry").addEventListener("click", () => {
+          playSound("accept");
+          requestAdBlockerCheck(true);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && !(window.AndroidAds && typeof window.AndroidAds.checkAdService === "function")) {
+            requestAdBlockerCheck(false);
+          }
+        });
+
+        if (window.AndroidAds && typeof window.AndroidAds.checkAdService === "function") {
+          adBlockFailsafeTimer = setTimeout(() => {
+            applyAdBlockerResult(false);
+          }, 11000);
+        } else {
+          requestAdBlockerCheck(false);
+        }
         document.getElementById("btnSettingsReplayStory").addEventListener("click", () => {
           playSound("accept");
           document.getElementById("settingsModal").classList.remove("open");
@@ -9281,7 +10051,14 @@
           const btn = e.target.closest(".city-choice-btn");
           if (!btn) return;
           const cityId = btn.getAttribute("data-start-city");
-          if (cityId) chooseStartingCity(cityId);
+          if (cityId) {
+            playSound("accept");
+            selectStartCityCard(cityId);
+          }
+        });
+        document.getElementById("btnConfirmStartCity").addEventListener("click", () => {
+          if (!selectedStartCityId) return;
+          chooseStartingCity(selectedStartCityId);
         });
 
         document.getElementById("btnChooseEn").addEventListener("click", () => {
@@ -9293,7 +10070,7 @@
           selectLanguage("ar", true);
         });
 
-        document.querySelectorAll(".tutorial-blocker-pane").forEach(pane => {
+        document.querySelectorAll(".tutorial-blocker-pane, #tutorialSpotlight").forEach(pane => {
           pane.addEventListener("click", e => {
             e.preventDefault();
             e.stopPropagation();
@@ -9312,7 +10089,7 @@
           renderTutorialStep();
         });
         document.getElementById("btnTutSkip").addEventListener("click", () => {
-          if (!tutorialReplayMode && !state.tutorialDone) return;
+          if (!tutorialReplayMode) return;
           playSound("accept");
           finishTutorial();
         });
@@ -9345,6 +10122,10 @@
         document.getElementById("btnBuyBlanks").addEventListener("click", buyBlanksPack);
         document.getElementById("btnRescueCash").addEventListener("click", rescueCash);
         document.getElementById("btnWatchAd").addEventListener("click", watchRewardedAd);
+        document.getElementById("btnAdRewardOk").addEventListener("click", () => {
+          playSound("accept");
+          document.getElementById("adRewardModal").classList.remove("open");
+        });
 
         document.getElementById("videoTypesList").addEventListener("click", e => {
           const btn = e.target.closest(".btn-post-brand-video");
@@ -9403,16 +10184,6 @@
             if (!isNaN(postId)) likeSocialPost(postId, false);
             return;
           }
-          const card = e.target.closest(".social-post-card");
-          if (card && tutorialActive) {
-            const likeBtn = card.querySelector(".social-like-btn");
-            if (likeBtn) {
-              const postId = parseInt(likeBtn.getAttribute("data-post-id"), 10);
-              if (!isNaN(postId)) likeSocialPost(postId, true);
-            } else {
-              notifyTutorialEvent("tapped_social");
-            }
-          }
         });
 
         document.getElementById("btnPriceWar").addEventListener("click", startPriceWar);
@@ -9458,11 +10229,7 @@
 
         document.getElementById("btnStockBuy1").addEventListener("click", () => {
           if (openStockKey) {
-            const prevOwned = state.portfolio[openStockKey] || 0;
             buyShares(openStockKey, 1);
-            if ((state.portfolio[openStockKey] || 0) > prevOwned) {
-              notifyTutorialEvent("bought_share");
-            }
           }
         });
         document.getElementById("btnStockBuy5").addEventListener("click", () => {
@@ -9631,6 +10398,9 @@
         });
 
         window.__vibeBackPress = function () {
+          if (adBlockerBlocked || adBlockCheckPending) {
+            return false;
+          }
           if (document.getElementById("storyOverlay").classList.contains("open")) {
             if (storyReplayMode) {
               finishStory();
@@ -9659,6 +10429,11 @@
           const aiModal = document.getElementById("aiAdvisorModal");
           if (aiModal.classList.contains("open")) {
             closeAiModal();
+            return true;
+          }
+          const adRewardModal = document.getElementById("adRewardModal");
+          if (adRewardModal && adRewardModal.classList.contains("open")) {
+            adRewardModal.classList.remove("open");
             return true;
           }
           const resetModal = document.getElementById("resetConfirmModal");
@@ -9695,11 +10470,12 @@
         document.getElementById("languageOverlay").classList.add("open");
       } else if (!state.storyDone) {
         startStory(false);
+      } else if (!state.chosenStartCity) {
+        openStartCityPicker(false);
       } else if (!state.tutorialDone) {
         startTutorial(false);
-      } else if (!state.chosenStartCity) {
-        openStartCityPicker();
       }
+      lastHelperBrandLevel = getBrandLevelInfo().level;
 
       let lastTickMs = Date.now();
       setInterval(() => {
@@ -9717,6 +10493,7 @@
         tickPassiveBranches(dt);
         tickOwnShop(dt);
         tickDay(dt);
+        tickHelper(dt);
       }, 150);
     })();
   </script>
